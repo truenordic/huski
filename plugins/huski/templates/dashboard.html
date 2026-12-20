@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="huski-vorlage" content="0.9.5">
+<meta name="huski-vorlage" content="0.9.6">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>HusKI · Übersicht</title>
 <meta name="claude:search" content="Vermieter-Dashboard von HusKI für mehrere Immobilien. Zeigt Quellen, acht Agenten und deren Ergebnisse als animierten Fluss, eine Monatsbilanz, ein Live-Protokoll, offene Punkte, WEG-Beschlüsse und Mieteingänge, mit Auswahl nach Objekt und Mietvertrag und einem Knopf Frag HusKI. Im True-Nordic-Design.">
@@ -2437,13 +2437,24 @@ const $a=id=>document.getElementById(id);
 let SAMPLE=null,DICT=null,TTS=null,HIST=[],BUSY=false,LASTQ='';
 const capP=(n)=>{try{return (window.claude&&claude.use)?claude.use(n).catch(()=>null):Promise.resolve(null)}catch(e){return Promise.resolve(null)}};
 setTimeout(()=>{capP('sample').then(x=>{SAMPLE=x});
-  capP('dictation').then(x=>{DICT=x;if(!x)return;$a('askmic').hidden=false;
+  capP('dictation').then(x=>{DICT=x;if(!x){webSpeech();return}$a('askmic').hidden=false;
     let base='',was=false;
     x.onPartial(({text})=>{$a('askt').value=(base+' '+text).trim()});
     x.onFinal(({text})=>{base=(base+' '+text).trim();$a('askt').value=base});
     x.onState(({state})=>{const on=state==='listening';$a('askmic').classList.toggle('on',on);
       if(on){was=true;base=$a('askt').value.trim()}else if(was){was=false;const q=$a('askt').value.trim();base='';if(q)send(q)}});});
   capP('tts').then(x=>{TTS=x;if(!x)return;$a('askttsl').hidden=false;const c=$a('asktts');try{const v=localStorage.getItem('huski-vorlesen');if(v!==null)c.checked=v==='1'}catch(e){}c.onchange=()=>{try{localStorage.setItem('huski-vorlesen',c.checked?'1':'0')}catch(e){}if(!c.checked&&TTS.stop)TTS.stop()}});},0);
+let WS=null;
+function webSpeech(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return;
+  $a('askmic').hidden=false;let base='',on=false;
+  $a('askmic').onclick=()=>{if(on){try{WS&&WS.stop()}catch(e){}return}
+    try{TTS&&TTS.stop&&TTS.stop()}catch(e){}
+    WS=new SR();WS.lang='de-DE';WS.interimResults=true;WS.continuous=false;base=$a('askt').value.trim();
+    WS.onstart=()=>{on=true;$a('askmic').classList.add('on')};
+    WS.onresult=ev=>{let fin='',tmp='';for(let i=ev.resultIndex;i<ev.results.length;i++){const r=ev.results[i];(r.isFinal?(fin+=r[0].transcript):(tmp+=r[0].transcript))}if(fin)base=(base+' '+fin).trim();$a('askt').value=(base+' '+tmp).trim()};
+    WS.onerror=ev=>{if(ev.error==='not-allowed'||ev.error==='service-not-allowed'){$a('askmic').hidden=true;bub('e','Das Mikrofon ist in diesem Browser für die Seite gesperrt. Tipp: Ins Eingabefeld klicken und zweimal die fn- bzw. Globus-Taste drücken, dann diktiert der Mac.')}};
+    WS.onend=()=>{const was=on;on=false;$a('askmic').classList.remove('on');const q=$a('askt').value.trim();if(was&&q)send(q)};
+    try{WS.start()}catch(e){}};}
 function bub(cls,txt){const d=document.createElement('div');d.className='b '+cls;d.textContent=txt;$a('asklog').appendChild(d);$a('asklog').scrollTop=1e6;return d}
 function brief(){return `Du bist HusKI, der Assistent eines privaten Vermieters, und antwortest im Chatfenster seines HusKI-Dashboards. Antworte auf Deutsch, per Du, kurz und klar (höchstens fünf Sätze oder eine kurze Liste), in reinem Text ohne Markdown, gut vorlesbar. Nutze nur die Dashboard-Daten unten; was dort nicht steht, sagst du ehrlich und schlägst vor, über „Im Chat weitermachen“ in Claude weiterzuarbeiten (dort hat HusKI Zugriff auf Ablage und Postfach). Beträge in Euro, Daten als TT.MM.JJJJ. Nenne nie Konto-, Ausweis- oder Steuernummern. Du sendest, bezahlst oder änderst nichts. Heute ist ${new Date().toLocaleDateString('de-DE')}. Aktueller Bezug im Dashboard: ${ctx()}.\n\nDashboard-Daten (JSON):\n${JSON.stringify(D)}`}
 async function send(q){q=(q||'').trim();if(!q||BUSY)return;LASTQ=q;$a('askt').value='';$a('askq').innerHTML='';$a('askgo').href=url(q);
