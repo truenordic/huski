@@ -9,7 +9,7 @@
       "name": "huski",
       "source": "./plugins/huski",
       "description": "HusKI – der kluge Helfer für dein Haus: Verwaltung vermieteter Wohn- und Gewerbeimmobilien in Deutschland.",
-      "version": "0.9.4"
+      "version": "0.9.5"
     }
   ],
   "description": "True Nordic – HusKI, der kluge Helfer für private Vermieter"

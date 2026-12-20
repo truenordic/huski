@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="huski-vorlage" content="0.9.4">
+<meta name="huski-vorlage" content="0.9.5">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>HusKI · Übersicht</title>
 <meta name="claude:search" content="Vermieter-Dashboard von HusKI für mehrere Immobilien. Zeigt Quellen, acht Agenten und deren Ergebnisse als animierten Fluss, eine Monatsbilanz, ein Live-Protokoll, offene Punkte, WEG-Beschlüsse und Mieteingänge, mit Auswahl nach Objekt und Mietvertrag und einem Knopf Frag HusKI. Im True-Nordic-Design.">
@@ -2147,7 +2147,7 @@ details.donebox{margin-top:10px}details.donebox summary{cursor:pointer;font-size
 </script>
 <div class="wrap" id="app"></div>
 <button class="fab" id="fab" aria-label="Frag HusKI"><span class="mic"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span><span class="t">Frag HusKI</span></button>
-<div class="ask" id="ask" hidden role="dialog" aria-label="Frag HusKI"><button class="x" id="askx" aria-label="Schließen">×</button><h3>Frag HusKI</h3><p id="askctx"></p><div class="log" id="asklog" aria-live="polite"></div><div class="chips" id="askq"></div><div class="row"><textarea id="askt" rows="1" placeholder="Frage stellen …"></textarea><button class="ib" id="askmic" hidden aria-label="Frage sprechen" title="Frage sprechen"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><button class="ib send" id="asksend" aria-label="Frage senden" title="Senden"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div><div class="opts"><label id="askttsl" hidden><input type="checkbox" id="asktts"> Antworten vorlesen</label><a id="askgo" target="_blank" rel="noopener">Im Chat weitermachen</a></div></div>
+<div class="ask" id="ask" hidden role="dialog" aria-label="Frag HusKI"><button class="x" id="askx" aria-label="Schließen">×</button><h3>Frag HusKI</h3><p id="askctx"></p><div class="log" id="asklog" aria-live="polite"></div><div class="chips" id="askq"></div><div class="row"><textarea id="askt" rows="1" placeholder="Frage stellen …"></textarea><button class="ib" id="askmic" hidden aria-label="Frage sprechen" title="Frage sprechen"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><button class="ib send" id="asksend" aria-label="Frage senden" title="Senden"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div><div class="opts"><label id="askttsl" hidden><input type="checkbox" id="asktts" checked> Antworten vorlesen</label><a id="askgo" target="_blank" rel="noopener">Im Chat weitermachen</a></div></div>
 <script>
 (function(){
 const D=JSON.parse(document.getElementById('data').textContent);
@@ -2443,7 +2443,7 @@ setTimeout(()=>{capP('sample').then(x=>{SAMPLE=x});
     x.onFinal(({text})=>{base=(base+' '+text).trim();$a('askt').value=base});
     x.onState(({state})=>{const on=state==='listening';$a('askmic').classList.toggle('on',on);
       if(on){was=true;base=$a('askt').value.trim()}else if(was){was=false;const q=$a('askt').value.trim();base='';if(q)send(q)}});});
-  capP('tts').then(x=>{TTS=x;if(x)$a('askttsl').hidden=false});},0);
+  capP('tts').then(x=>{TTS=x;if(!x)return;$a('askttsl').hidden=false;const c=$a('asktts');try{const v=localStorage.getItem('huski-vorlesen');if(v!==null)c.checked=v==='1'}catch(e){}c.onchange=()=>{try{localStorage.setItem('huski-vorlesen',c.checked?'1':'0')}catch(e){}if(!c.checked&&TTS.stop)TTS.stop()}});},0);
 function bub(cls,txt){const d=document.createElement('div');d.className='b '+cls;d.textContent=txt;$a('asklog').appendChild(d);$a('asklog').scrollTop=1e6;return d}
 function brief(){return `Du bist HusKI, der Assistent eines privaten Vermieters, und antwortest im Chatfenster seines HusKI-Dashboards. Antworte auf Deutsch, per Du, kurz und klar (höchstens fünf Sätze oder eine kurze Liste), in reinem Text ohne Markdown, gut vorlesbar. Nutze nur die Dashboard-Daten unten; was dort nicht steht, sagst du ehrlich und schlägst vor, über „Im Chat weitermachen“ in Claude weiterzuarbeiten (dort hat HusKI Zugriff auf Ablage und Postfach). Beträge in Euro, Daten als TT.MM.JJJJ. Nenne nie Konto-, Ausweis- oder Steuernummern. Du sendest, bezahlst oder änderst nichts. Heute ist ${new Date().toLocaleDateString('de-DE')}. Aktueller Bezug im Dashboard: ${ctx()}.\n\nDashboard-Daten (JSON):\n${JSON.stringify(D)}`}
 async function send(q){q=(q||'').trim();if(!q||BUSY)return;LASTQ=q;$a('askt').value='';$a('askq').innerHTML='';$a('askgo').href=url(q);
