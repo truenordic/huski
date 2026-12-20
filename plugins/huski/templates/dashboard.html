@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="huski-vorlage" content="0.9.7">
+<meta name="huski-vorlage" content="0.9.8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>HusKI · Übersicht</title>
 <meta name="claude:search" content="Vermieter-Dashboard von HusKI für mehrere Immobilien. Zeigt Quellen, acht Agenten und deren Ergebnisse als animierten Fluss, eine Monatsbilanz, ein Live-Protokoll, offene Punkte, WEG-Beschlüsse und Mieteingänge, mit Auswahl nach Objekt und Mietvertrag und einem Knopf Frag HusKI. Im True-Nordic-Design.">
@@ -2447,7 +2447,11 @@ setTimeout(()=>{capP('sample').then(x=>{SAMPLE=x});
 let WS=null;
 function webTTS(){const ss=window.speechSynthesis;if(!ss||!window.SpeechSynthesisUtterance)return null;
   const pick=()=>(ss.getVoices()||[]).find(v=>/^de/i.test(v.lang))||null;
-  return {speak:t=>new Promise(res=>{ss.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='de-DE';const v=pick();if(v)u.voice=v;u.onend=res;u.onerror=res;ss.speak(u)}),stop(){ss.cancel()},onState(){}}}
+  try{ss.getVoices();ss.onvoiceschanged=()=>ss.getVoices()}catch(e){}
+  return {web:true,
+    prime(){try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;u.lang='de-DE';ss.speak(u)}catch(e){}},
+    speak:t=>new Promise(res=>{try{if(ss.speaking||ss.pending)ss.cancel();setTimeout(()=>{const u=new SpeechSynthesisUtterance(t);u.lang='de-DE';const v=pick();if(v)u.voice=v;u.rate=1;u.onend=res;u.onerror=res;ss.speak(u);try{ss.resume()}catch(e){}},60)}catch(e){res()}}),
+    stop(){try{ss.cancel()}catch(e){}},onState(){}}}
 function webSpeech(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return;
   $a('askmic').hidden=false;let base='',on=false;
   $a('askmic').onclick=()=>{if(on){try{WS&&WS.stop()}catch(e){}return}
@@ -2461,7 +2465,7 @@ function webSpeech(){const SR=window.SpeechRecognition||window.webkitSpeechRecog
     try{WS.start()}catch(e){}};}
 function bub(cls,txt){const d=document.createElement('div');d.className='b '+cls;d.textContent=txt;$a('asklog').appendChild(d);$a('asklog').scrollTop=1e6;return d}
 function brief(){return `Du bist HusKI, der Assistent eines privaten Vermieters, und antwortest im Chatfenster seines HusKI-Dashboards. Antworte auf Deutsch, per Du, kurz und klar (höchstens fünf Sätze oder eine kurze Liste), in reinem Text ohne Markdown, gut vorlesbar. Nutze nur die Dashboard-Daten unten; was dort nicht steht, sagst du ehrlich und schlägst vor, über „Im Chat weitermachen“ in Claude weiterzuarbeiten (dort hat HusKI Zugriff auf Ablage und Postfach). Beträge in Euro, Daten als TT.MM.JJJJ. Nenne nie Konto-, Ausweis- oder Steuernummern. Du sendest, bezahlst oder änderst nichts. Heute ist ${new Date().toLocaleDateString('de-DE')}. Aktueller Bezug im Dashboard: ${ctx()}.\n\nDashboard-Daten (JSON):\n${JSON.stringify(D)}`}
-async function send(q){q=(q||'').trim();if(!q||BUSY)return;LASTQ=q;$a('askt').value='';$a('askq').innerHTML='';$a('askgo').href=url(q);
+async function send(q){q=(q||'').trim();if(!q||BUSY)return;if(TTS&&TTS.prime&&$a('asktts').checked)TTS.prime();LASTQ=q;$a('askt').value='';$a('askq').innerHTML='';$a('askgo').href=url(q);
   bub('u',q);
   if(!SAMPLE){const d=bub('e','Antworten direkt hier gehen in dieser Ansicht nicht. ');const l=document.createElement('a');l.href=url(q);l.target='_blank';l.rel='noopener';l.textContent='In Claude fragen';d.appendChild(l);return}
   BUSY=true;const out=bub('a','…');
