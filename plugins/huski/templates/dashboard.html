@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="huski-vorlage" content="0.9.11">
+<meta name="huski-vorlage" content="0.9.12">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>HusKI · Übersicht</title>
 <meta name="claude:search" content="Vermieter-Dashboard von HusKI für mehrere Immobilien. Zeigt Quellen, acht Agenten und deren Ergebnisse als animierten Fluss, eine Monatsbilanz, ein Live-Protokoll, offene Punkte, WEG-Beschlüsse und Mieteingänge, mit Auswahl nach Objekt und Mietvertrag und einem Knopf Frag HusKI. Im True-Nordic-Design.">
@@ -2146,8 +2146,8 @@ details.donebox{margin-top:10px}details.donebox summary{cursor:pointer;font-size
 }
 </script>
 <div class="wrap" id="app"></div>
-<button class="fab" id="fab" aria-label="Frag HusKI"><span class="mic"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span><span class="t">Frag HusKI</span></button>
-<div class="ask" id="ask" hidden role="dialog" aria-label="Frag HusKI"><button class="x" id="askx" aria-label="Schließen">×</button><h3>Frag HusKI</h3><p id="askctx"></p><div class="log" id="asklog" aria-live="polite"></div><div class="chips" id="askq"></div><div class="row"><textarea id="askt" rows="1" placeholder="Frage stellen …"></textarea><button class="ib" id="askmic" hidden aria-label="Frage sprechen" title="Frage sprechen"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><button class="ib send" id="asksend" aria-label="Frage senden" title="Senden"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div><div class="opts"><label id="askttsl" hidden><input type="checkbox" id="asktts" checked> Antworten vorlesen</label><a id="askgo" target="_blank" rel="noopener">Im Chat weitermachen</a></div></div>
+<button class="fab" id="fab" aria-label="Frag HusKI"><span class="mic"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg></span><span class="t">Frag HusKI</span></button>
+<div class="ask" id="ask" hidden role="dialog" aria-label="Frag HusKI"><button class="x" id="askx" aria-label="Schließen">×</button><h3>Frag HusKI</h3><p id="askctx"></p><div class="log" id="asklog" aria-live="polite"></div><div class="chips" id="askq"></div><div class="row"><textarea id="askt" rows="1" placeholder="Frage eintippen …"></textarea><button class="ib send" id="asksend" aria-label="Frage senden" title="Senden"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div><div class="opts"><span></span><a id="askgo" target="_blank" rel="noopener">Im Chat weitermachen</a></div></div>
 <script>
 (function(){
 const D=JSON.parse(document.getElementById('data').textContent);
@@ -2434,18 +2434,12 @@ addEventListener('resize',()=>requestAnimationFrame(draw));
 const ctx=()=>mie!=='alle'?`Mietvertrag ${M(mie).name} (${O(obj).kurzname})`:obj!=='alle'?`Objekt ${O(obj).kurzname}`:'alle meine Objekte';
 const url=q=>'https://claude.ai/new?q='+encodeURIComponent(`HusKI: ${q} – Bezug: ${ctx()}.`);
 const $a=id=>document.getElementById(id);
-let SAMPLE=null,DICT=null,TTS=null,HIST=[],BUSY=false,LASTQ='';
+let SAMPLE=null,HIST=[],BUSY=false,LASTQ='';
 const capP=(n)=>{try{return (window.claude&&claude.use)?claude.use(n).catch(()=>null):Promise.resolve(null)}catch(e){return Promise.resolve(null)}};
 setTimeout(()=>{capP('sample').then(x=>{SAMPLE=x});
-  capP('dictation').then(x=>{DICT=x;if(!x)return;$a('askmic').hidden=false;
-    let base='',was=false;
-    x.onPartial(({text})=>{$a('askt').value=(base+' '+text).trim()});
-    x.onFinal(({text})=>{base=(base+' '+text).trim();$a('askt').value=base});
-    x.onState(({state})=>{const on=state==='listening';$a('askmic').classList.toggle('on',on);
-      if(on){was=true;base=$a('askt').value.trim()}else if(was){was=false;const q=$a('askt').value.trim();base='';if(q)send(q)}});});
-  capP('tts').then(x=>{TTS=x;if(!TTS)return;$a('askttsl').hidden=false;const c=$a('asktts');try{const v=localStorage.getItem('huski-vorlesen');if(v!==null)c.checked=v==='1'}catch(e){}c.onchange=()=>{try{localStorage.setItem('huski-vorlesen',c.checked?'1':'0')}catch(e){}if(!c.checked&&TTS.stop)TTS.stop()}});},0);
+},0);
 function bub(cls,txt){const d=document.createElement('div');d.className='b '+cls;d.textContent=txt;$a('asklog').appendChild(d);$a('asklog').scrollTop=1e6;return d}
-function brief(){return `Du bist HusKI, der Assistent eines privaten Vermieters, und antwortest im Chatfenster seines HusKI-Dashboards. Antworte auf Deutsch, per Du, kurz und klar (höchstens fünf Sätze oder eine kurze Liste), in reinem Text ohne Markdown, gut vorlesbar. Nutze nur die Dashboard-Daten unten; was dort nicht steht, sagst du ehrlich und schlägst vor, über „Im Chat weitermachen“ in Claude weiterzuarbeiten (dort hat HusKI Zugriff auf Ablage und Postfach). Beträge in Euro, Daten als TT.MM.JJJJ. Interne Kennungen wie Rechnungs- oder Vorgangsnummern (z. B. GB23-2026-01) nennst du nicht, sondern beschreibst den Vorgang mit Worten („die Rechnung über die Betriebskosten“). Nenne nie Konto-, Ausweis- oder Steuernummern. Du sendest, bezahlst oder änderst nichts. Heute ist ${new Date().toLocaleDateString('de-DE')}. Aktueller Bezug im Dashboard: ${ctx()}.\n\nDashboard-Daten (JSON):\n${JSON.stringify(D)}`}
+function brief(){return `Du bist HusKI, der Assistent eines privaten Vermieters, und antwortest im Chatfenster seines HusKI-Dashboards. Antworte auf Deutsch, per Du, kurz und klar (höchstens fünf Sätze oder eine kurze Liste), in reinem Text ohne Markdown, Nutze nur die Dashboard-Daten unten; was dort nicht steht, sagst du ehrlich und schlägst vor, über „Im Chat weitermachen“ in Claude weiterzuarbeiten (dort hat HusKI Zugriff auf Ablage und Postfach). Beträge in Euro, Daten als TT.MM.JJJJ. Interne Kennungen wie Rechnungs- oder Vorgangsnummern (z. B. GB23-2026-01) nennst du nicht, sondern beschreibst den Vorgang mit Worten („die Rechnung über die Betriebskosten“). Nenne nie Konto-, Ausweis- oder Steuernummern. Du sendest, bezahlst oder änderst nichts. Heute ist ${new Date().toLocaleDateString('de-DE')}. Aktueller Bezug im Dashboard: ${ctx()}.\n\nDashboard-Daten (JSON):\n${JSON.stringify(D)}`}
 async function send(q){q=(q||'').trim();if(!q||BUSY)return;LASTQ=q;$a('askt').value='';$a('askq').innerHTML='';$a('askgo').href=url(q);
   bub('u',q);
   if(!SAMPLE){const d=bub('e','Antworten direkt hier gehen in dieser Ansicht nicht. ');const l=document.createElement('a');l.href=url(q);l.target='_blank';l.rel='noopener';l.textContent='In Claude fragen';d.appendChild(l);return}
@@ -2454,7 +2448,6 @@ async function send(q){q=(q||'').trim();if(!q||BUSY)return;LASTQ=q;$a('askt').va
   try{const r=await SAMPLE(msgs,{cache:false,modelTier:'default',onText:({text})=>{out.textContent=text;$a('asklog').scrollTop=1e6}});
     out.textContent=r.text;HIST=[...msgs,{role:'assistant',content:r.text}].slice(-12);if(HIST[0].role!=='user')HIST=HIST.slice(1);
     if(HIST.length&&!HIST[0].content.startsWith('Du bist HusKI'))HIST=[{role:'user',content:brief()+'\n\nFrage: '+HIST[0].content},...HIST.slice(1)];
-    if(TTS&&$a('asktts').checked)TTS.speak(r.text.slice(0,2000)).catch(()=>{});
   }catch(e){out.className='b e';out.textContent=e&&e.code==='rate_limited'?'HusKI braucht eine kurze Pause. Bitte gleich noch einmal versuchen.':e&&e.code==='not_granted'?'Du hast der Seite das Fragen nicht erlaubt. Über „Im Chat weitermachen“ geht es in Claude weiter.':'Das hat gerade nicht geklappt. Über „Im Chat weitermachen“ geht es in Claude weiter.';if(e&&e.code==='not_granted')SAMPLE=null}
   BUSY=false}
 function askOpen(){const ask=$a('ask');$a('askctx').textContent='Bezug: '+ctx();
@@ -2465,7 +2458,6 @@ function askOpen(){const ask=$a('ask');$a('askctx').textContent='Bezug: '+ctx();
   const t=$a('askt'),g=$a('askgo');const upd=()=>{g.href=url(t.value.trim()||LASTQ||'Gib mir einen kurzen Überblick.')};t.oninput=upd;upd();ask.hidden=false;setTimeout(()=>t.focus(),50)}
 $a('asksend').onclick=()=>send($a('askt').value);
 $a('askt').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send($a('askt').value)}};
-$a('askmic').onclick=()=>{if(!DICT)return;const on=$a('askmic').classList.contains('on');if(on){DICT.stop().catch(()=>{})}else{TTS&&TTS.stop&&TTS.stop();DICT.start().catch(()=>{})}};
 document.getElementById('fab').onclick=()=>{const a=document.getElementById('ask');a.hidden?askOpen():a.hidden=true};
 document.getElementById('askx').onclick=()=>document.getElementById('ask').hidden=true;
 render();
