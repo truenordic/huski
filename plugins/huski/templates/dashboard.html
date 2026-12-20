@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="huski-vorlage" content="0.9.10">
+<meta name="huski-vorlage" content="0.9.11">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>HusKI · Übersicht</title>
 <meta name="claude:search" content="Vermieter-Dashboard von HusKI für mehrere Immobilien. Zeigt Quellen, acht Agenten und deren Ergebnisse als animierten Fluss, eine Monatsbilanz, ein Live-Protokoll, offene Punkte, WEG-Beschlüsse und Mieteingänge, mit Auswahl nach Objekt und Mietvertrag und einem Knopf Frag HusKI. Im True-Nordic-Design.">
@@ -209,7 +209,7 @@ header .mtn path:first-child{fill:#cfdbe4}
 .ask .ib.send{background:var(--fjord);border-color:var(--fjord)}.ask .ib.send svg{stroke:#fff}
 .ask .ib.on{background:var(--nord);border-color:var(--nord);animation:fabp2 1.2s ease-in-out infinite}
 @keyframes fabp2{50%{box-shadow:0 0 0 6px rgba(4,217,166,.25)}}
-.ask .ib[hidden]{display:none}.ask .opts{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;font-size:12px;color:var(--muted)}
+.ask [hidden]{display:none!important}.ask .opts{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;font-size:12px;color:var(--muted)}
 .ask .opts label{display:flex;align-items:center;gap:6px;cursor:pointer}.ask .opts a{color:var(--muted)}
 .ask .chips{display:flex;flex-direction:column}.ask .q{cursor:pointer;font:inherit}
 @media(max-width:600px){.fab span.t{display:none}.fab{padding:6px}}
@@ -2437,35 +2437,16 @@ const $a=id=>document.getElementById(id);
 let SAMPLE=null,DICT=null,TTS=null,HIST=[],BUSY=false,LASTQ='';
 const capP=(n)=>{try{return (window.claude&&claude.use)?claude.use(n).catch(()=>null):Promise.resolve(null)}catch(e){return Promise.resolve(null)}};
 setTimeout(()=>{capP('sample').then(x=>{SAMPLE=x});
-  capP('dictation').then(x=>{DICT=x;if(!x){webSpeech();return}$a('askmic').hidden=false;
+  capP('dictation').then(x=>{DICT=x;if(!x)return;$a('askmic').hidden=false;
     let base='',was=false;
     x.onPartial(({text})=>{$a('askt').value=(base+' '+text).trim()});
     x.onFinal(({text})=>{base=(base+' '+text).trim();$a('askt').value=base});
     x.onState(({state})=>{const on=state==='listening';$a('askmic').classList.toggle('on',on);
       if(on){was=true;base=$a('askt').value.trim()}else if(was){was=false;const q=$a('askt').value.trim();base='';if(q)send(q)}});});
-  capP('tts').then(x=>{TTS=x||webTTS();if(!TTS)return;$a('askttsl').hidden=false;const c=$a('asktts');try{const v=localStorage.getItem('huski-vorlesen');if(v!==null)c.checked=v==='1'}catch(e){}c.onchange=()=>{try{localStorage.setItem('huski-vorlesen',c.checked?'1':'0')}catch(e){}if(!c.checked&&TTS.stop)TTS.stop()}});},0);
-let WS=null;
-function webTTS(){const ss=window.speechSynthesis;if(!ss||!window.SpeechSynthesisUtterance)return null;
-  const pick=()=>{const de=(ss.getVoices()||[]).filter(v=>/^de/i.test(v.lang));const sc=v=>(/premium/i.test(v.name)?40:0)+(/(enhanced|erweitert|verbessert)/i.test(v.name)?30:0)+(/siri/i.test(v.name)?20:0)+(/^(anna|petra|helena|markus|yannick)/i.test(v.name)?5:0)+(/(grandma|grandpa|eddy|flo|reed|rocko|sandy|shelley|albert|bad news|bahh|bells|boing|bubbles|cellos|good news|jester|organ|superstar|trinoids|whisper|wobble|zarvox)/i.test(v.name)?-50:0)+(v.localService?1:0);de.sort((a,b)=>sc(b)-sc(a));return de[0]||null};
-  try{ss.getVoices();ss.onvoiceschanged=()=>ss.getVoices()}catch(e){}
-  return {web:true,
-    prime(){try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;u.lang='de-DE';ss.speak(u)}catch(e){}},
-    speak:t=>new Promise(res=>{try{if(ss.speaking||ss.pending)ss.cancel();setTimeout(()=>{const u=new SpeechSynthesisUtterance(t);u.lang='de-DE';const v=pick();if(v)u.voice=v;u.rate=1;u.onend=res;u.onerror=res;ss.speak(u);try{ss.resume()}catch(e){}},60)}catch(e){res()}}),
-    stop(){try{ss.cancel()}catch(e){}},onState(){}}}
-function webSpeech(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return;
-  $a('askmic').hidden=false;let base='',on=false;
-  $a('askmic').onclick=()=>{if(on){try{WS&&WS.stop()}catch(e){}return}
-    try{TTS&&TTS.stop&&TTS.stop()}catch(e){}
-    WS=new SR();WS.lang='de-DE';WS.interimResults=true;WS.continuous=false;base=$a('askt').value.trim();
-    WS.onstart=()=>{on=true;$a('askmic').classList.add('on')};
-    WS.onresult=ev=>{heard=true;let fin='',tmp='';for(let i=ev.resultIndex;i<ev.results.length;i++){const r=ev.results[i];(r.isFinal?(fin+=r[0].transcript):(tmp+=r[0].transcript))}if(fin)base=(base+' '+fin).trim();$a('askt').value=(base+' '+tmp).trim()};
-    let heard=false;const fail=()=>{$a('askmic').hidden=true;bub('e','Das Mikrofon klappt in diesem Browser auf der Seite nicht. So geht es trotzdem: ins Eingabefeld klicken und zweimal die fn- bzw. Globus-Taste drücken, dann diktiert der Mac. Mit Enter abschicken.');$a('askt').focus()};
-    WS.onerror=ev=>{if(ev.error!=='aborted'&&ev.error!=='no-speech')fail()};
-    WS.onend=()=>{const was=on;on=false;$a('askmic').classList.remove('on');const q=$a('askt').value.trim();if(was&&q)send(q);else if(!heard)fail()};
-    try{WS.start()}catch(e){}};}
+  capP('tts').then(x=>{TTS=x;if(!TTS)return;$a('askttsl').hidden=false;const c=$a('asktts');try{const v=localStorage.getItem('huski-vorlesen');if(v!==null)c.checked=v==='1'}catch(e){}c.onchange=()=>{try{localStorage.setItem('huski-vorlesen',c.checked?'1':'0')}catch(e){}if(!c.checked&&TTS.stop)TTS.stop()}});},0);
 function bub(cls,txt){const d=document.createElement('div');d.className='b '+cls;d.textContent=txt;$a('asklog').appendChild(d);$a('asklog').scrollTop=1e6;return d}
 function brief(){return `Du bist HusKI, der Assistent eines privaten Vermieters, und antwortest im Chatfenster seines HusKI-Dashboards. Antworte auf Deutsch, per Du, kurz und klar (höchstens fünf Sätze oder eine kurze Liste), in reinem Text ohne Markdown, gut vorlesbar. Nutze nur die Dashboard-Daten unten; was dort nicht steht, sagst du ehrlich und schlägst vor, über „Im Chat weitermachen“ in Claude weiterzuarbeiten (dort hat HusKI Zugriff auf Ablage und Postfach). Beträge in Euro, Daten als TT.MM.JJJJ. Interne Kennungen wie Rechnungs- oder Vorgangsnummern (z. B. GB23-2026-01) nennst du nicht, sondern beschreibst den Vorgang mit Worten („die Rechnung über die Betriebskosten“). Nenne nie Konto-, Ausweis- oder Steuernummern. Du sendest, bezahlst oder änderst nichts. Heute ist ${new Date().toLocaleDateString('de-DE')}. Aktueller Bezug im Dashboard: ${ctx()}.\n\nDashboard-Daten (JSON):\n${JSON.stringify(D)}`}
-async function send(q){q=(q||'').trim();if(!q||BUSY)return;if(TTS&&TTS.prime&&$a('asktts').checked)TTS.prime();LASTQ=q;$a('askt').value='';$a('askq').innerHTML='';$a('askgo').href=url(q);
+async function send(q){q=(q||'').trim();if(!q||BUSY)return;LASTQ=q;$a('askt').value='';$a('askq').innerHTML='';$a('askgo').href=url(q);
   bub('u',q);
   if(!SAMPLE){const d=bub('e','Antworten direkt hier gehen in dieser Ansicht nicht. ');const l=document.createElement('a');l.href=url(q);l.target='_blank';l.rel='noopener';l.textContent='In Claude fragen';d.appendChild(l);return}
   BUSY=true;const out=bub('a','…');
