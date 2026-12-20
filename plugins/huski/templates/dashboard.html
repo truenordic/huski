@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="huski-vorlage" content="0.9.6">
+<meta name="huski-vorlage" content="0.9.7">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>HusKI · Übersicht</title>
 <meta name="claude:search" content="Vermieter-Dashboard von HusKI für mehrere Immobilien. Zeigt Quellen, acht Agenten und deren Ergebnisse als animierten Fluss, eine Monatsbilanz, ein Live-Protokoll, offene Punkte, WEG-Beschlüsse und Mieteingänge, mit Auswahl nach Objekt und Mietvertrag und einem Knopf Frag HusKI. Im True-Nordic-Design.">
@@ -2443,17 +2443,21 @@ setTimeout(()=>{capP('sample').then(x=>{SAMPLE=x});
     x.onFinal(({text})=>{base=(base+' '+text).trim();$a('askt').value=base});
     x.onState(({state})=>{const on=state==='listening';$a('askmic').classList.toggle('on',on);
       if(on){was=true;base=$a('askt').value.trim()}else if(was){was=false;const q=$a('askt').value.trim();base='';if(q)send(q)}});});
-  capP('tts').then(x=>{TTS=x;if(!x)return;$a('askttsl').hidden=false;const c=$a('asktts');try{const v=localStorage.getItem('huski-vorlesen');if(v!==null)c.checked=v==='1'}catch(e){}c.onchange=()=>{try{localStorage.setItem('huski-vorlesen',c.checked?'1':'0')}catch(e){}if(!c.checked&&TTS.stop)TTS.stop()}});},0);
+  capP('tts').then(x=>{TTS=x||webTTS();if(!TTS)return;$a('askttsl').hidden=false;const c=$a('asktts');try{const v=localStorage.getItem('huski-vorlesen');if(v!==null)c.checked=v==='1'}catch(e){}c.onchange=()=>{try{localStorage.setItem('huski-vorlesen',c.checked?'1':'0')}catch(e){}if(!c.checked&&TTS.stop)TTS.stop()}});},0);
 let WS=null;
+function webTTS(){const ss=window.speechSynthesis;if(!ss||!window.SpeechSynthesisUtterance)return null;
+  const pick=()=>(ss.getVoices()||[]).find(v=>/^de/i.test(v.lang))||null;
+  return {speak:t=>new Promise(res=>{ss.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='de-DE';const v=pick();if(v)u.voice=v;u.onend=res;u.onerror=res;ss.speak(u)}),stop(){ss.cancel()},onState(){}}}
 function webSpeech(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return;
   $a('askmic').hidden=false;let base='',on=false;
   $a('askmic').onclick=()=>{if(on){try{WS&&WS.stop()}catch(e){}return}
     try{TTS&&TTS.stop&&TTS.stop()}catch(e){}
     WS=new SR();WS.lang='de-DE';WS.interimResults=true;WS.continuous=false;base=$a('askt').value.trim();
     WS.onstart=()=>{on=true;$a('askmic').classList.add('on')};
-    WS.onresult=ev=>{let fin='',tmp='';for(let i=ev.resultIndex;i<ev.results.length;i++){const r=ev.results[i];(r.isFinal?(fin+=r[0].transcript):(tmp+=r[0].transcript))}if(fin)base=(base+' '+fin).trim();$a('askt').value=(base+' '+tmp).trim()};
-    WS.onerror=ev=>{if(ev.error==='not-allowed'||ev.error==='service-not-allowed'){$a('askmic').hidden=true;bub('e','Das Mikrofon ist in diesem Browser für die Seite gesperrt. Tipp: Ins Eingabefeld klicken und zweimal die fn- bzw. Globus-Taste drücken, dann diktiert der Mac.')}};
-    WS.onend=()=>{const was=on;on=false;$a('askmic').classList.remove('on');const q=$a('askt').value.trim();if(was&&q)send(q)};
+    WS.onresult=ev=>{heard=true;let fin='',tmp='';for(let i=ev.resultIndex;i<ev.results.length;i++){const r=ev.results[i];(r.isFinal?(fin+=r[0].transcript):(tmp+=r[0].transcript))}if(fin)base=(base+' '+fin).trim();$a('askt').value=(base+' '+tmp).trim()};
+    let heard=false;const fail=()=>{$a('askmic').hidden=true;bub('e','Das Mikrofon klappt in diesem Browser auf der Seite nicht. So geht es trotzdem: ins Eingabefeld klicken und zweimal die fn- bzw. Globus-Taste drücken, dann diktiert der Mac. Mit Enter abschicken.');$a('askt').focus()};
+    WS.onerror=ev=>{if(ev.error!=='aborted'&&ev.error!=='no-speech')fail()};
+    WS.onend=()=>{const was=on;on=false;$a('askmic').classList.remove('on');const q=$a('askt').value.trim();if(was&&q)send(q);else if(!heard)fail()};
     try{WS.start()}catch(e){}};}
 function bub(cls,txt){const d=document.createElement('div');d.className='b '+cls;d.textContent=txt;$a('asklog').appendChild(d);$a('asklog').scrollTop=1e6;return d}
 function brief(){return `Du bist HusKI, der Assistent eines privaten Vermieters, und antwortest im Chatfenster seines HusKI-Dashboards. Antworte auf Deutsch, per Du, kurz und klar (höchstens fünf Sätze oder eine kurze Liste), in reinem Text ohne Markdown, gut vorlesbar. Nutze nur die Dashboard-Daten unten; was dort nicht steht, sagst du ehrlich und schlägst vor, über „Im Chat weitermachen“ in Claude weiterzuarbeiten (dort hat HusKI Zugriff auf Ablage und Postfach). Beträge in Euro, Daten als TT.MM.JJJJ. Nenne nie Konto-, Ausweis- oder Steuernummern. Du sendest, bezahlst oder änderst nichts. Heute ist ${new Date().toLocaleDateString('de-DE')}. Aktueller Bezug im Dashboard: ${ctx()}.\n\nDashboard-Daten (JSON):\n${JSON.stringify(D)}`}
