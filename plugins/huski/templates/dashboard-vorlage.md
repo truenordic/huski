@@ -1,3 +1,8 @@
+# Dashboard-Vorlage (HTML)
+
+Diese Datei enthält die feste HTML-Vorlage des HusKI-Dashboards. Verwendung: den gesamten Inhalt des Codeblocks unten **unverändert** übernehmen (ohne die Zeilen mit den Zäunen), nur den JSON-Inhalt im Block `<script id="data">` ersetzen und das Ergebnis als `HusKI/dashboard.html` speichern. Einzelheiten im Skill `huski-dashboard`.
+
+~~~~html
 <!DOCTYPE html>
 <html lang="de">
 <head>
@@ -2465,3 +2470,4 @@ render();
 </script>
 </body>
 </html>
+~~~~
