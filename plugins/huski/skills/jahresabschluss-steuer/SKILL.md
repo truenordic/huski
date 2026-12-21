@@ -26,6 +26,7 @@ Es gelten die `huski-grundregeln`. Prüfe zuerst in der Objektakte die Nutzungsa
 - **Wohnen:** AfA für Wohngebäude je nach Fertigstellung 2 %, 2,5 % oder 3 % (ab 2023 fertiggestellt). Für Neubauten ggf. degressive AfA bzw. Sonder-AfA, „→ Steuerberater prüfen“. Option, Erhaltungsaufwand nach § 82b EStDV zu verteilen. Keine Umsatzsteuer.
 - **Gewerbe:** wie oben beschrieben.
 - **Abgabe:** HusKI gibt keine Steuererklärung ab. Das Ergebnis ist ein Paket mit Ausfüllhilfe für die Anlage V. Abgeben tut der Vermieter (ELSTER) oder sein Steuerberater.
+- **Hinweis in jeder Ausgabe:** Übersicht Anlage V, Chat-Antwort und Kundenbereich beginnen mit dem Satz „Eingabehilfe, keine Steuerberatung: HusKI ist kein Steuerberater. Die Werte sind ein Vorschlag aus Ihren Belegen; Sie prüfen jede Zahl selbst.“
 
 ## Abschluss
 LOG-Eintrag, neue Fristen in `FRISTEN.md`, `dashboard.json` aktualisieren (Skill `huski-dashboard`).
