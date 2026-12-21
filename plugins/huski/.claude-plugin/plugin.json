@@ -1,8 +1,8 @@
 {
   "name": "huski",
   "displayName": "HusKI",
-  "version": "0.9.18",
-  "description": "HusKI – der kluge Helfer für dein Haus. Verwaltet vermietete Wohn- und Gewerbeimmobilien in Deutschland: Belege, Mieterpost, Zahlungseingänge, Nebenkosten, Fristen, Instandhaltung und Anlage V. Erstellt nur Entwürfe, du gibst frei.",
+  "version": "0.9.19",
+  "description": "HusKI – der kluge Helfer für Ihr Haus. Verwaltet vermietete Wohn- und Gewerbeimmobilien in Deutschland: Belege, Mieterpost, Zahlungseingänge, Nebenkosten, Fristen, Instandhaltung und Anlage V. Erstellt nur Entwürfe, Sie geben frei.",
   "author": {
     "name": "True Nordic UG (haftungsbeschränkt)",
     "url": "https://truenordic.de",
@@ -18,5 +18,10 @@
     "anlage-v",
     "mietrecht",
     "deutschland"
-  ]
+  ],
+  "repository": "https://github.com/truenordic/huski",
+  "privacyPolicyUrl": "https://truenordic.de/datenschutz.html",
+  "termsOfServiceUrl": "https://truenordic.de/agb.html",
+  "documentationUrl": "https://github.com/truenordic/huski/blob/main/plugins/huski/README.md",
+  "supportUrl": "https://truenordic.de/huski"
 }
