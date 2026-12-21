@@ -95,6 +95,14 @@ Fehlen Vorauszahlungen, die laut Mietvertrag geschuldet waren, sind sie eine **F
 - Optional `grenzsteuersatz` (nur wenn der Vermieter ihn nennt) für eine grobe Euro-Schätzung der Steuerwirkung.
 - Bei Vermietung an Angehörige die 66-%-Grenze der ortsüblichen Miete prüfen und als offenen Punkt anlegen, wenn unklar. Immer „Prognose, keine Steuerberatung“.
 
+## Mein HusKI: immer dieselben Zahlen
+Mit Lizenz gibt es den Kundenbereich mein.truenordic.de. **Dort darf keine Zahl stehen, die vom Dashboard abweicht.** Deshalb nach jeder gelungenen Veröffentlichung (Schritt 5 oben) in derselben Runde:
+1. `dashboard_veroeffentlichen` mit der reduzierten Fassung (Lage, Kennzahlen, offene Punkte, Erledigtes, Objekte; ohne Personennamen und Kontonummern). Kennzahlen und Beträge exakt wie im Dashboard.
+2. `nebenkosten_melden` je Objekt mit `anlage_v`, gebaut **1:1 aus `ergebnisse.anlagev.prognose`**: jede Zeile aus `einnahmen` als `art: "einnahme"`, jede aus `werbungskosten` als `art: "werbungskosten"`, jede aus `ausblick` als `art: "info"` (nicht in der Summe). Betrag und Quelle (`hinweis`) unverändert übernehmen, nur die Formularzeile ergänzen. Mehrere Dashboard-Posten dürfen in einer Formularzeile zusammenstehen; die Summe der Zeile ist dann die Summe der Posten, die Posten stehen im Hinweis.
+   - Zuordnung (Formular 2025): Miete fremd Z. 15/Kz 01, Miete an Angehörige Z. 19/Kz 03, laufende Umlagen Z. 20/Kz 04 bzw. Z. 22/Kz 05, Nachzahlungen Umlagen Z. 21/Kz 11 bzw. Z. 23/Kz 12, AfA Gebäude Z. 35/Kz 30, AfA bewegliche Güter Z. 45/Kz 60, Schuldzinsen Z. 48/Kz 33, Geldbeschaffungskosten Z. 51/Kz 34, Erhaltungsaufwand Z. 55/Kz 36, umgelegte Kosten (Grundsteuer, Hausgeld umlagefähig, Heizung, vorgestreckte Mieterkosten) Z. 75/Kz 52, nicht umgelegte Kosten (Verwaltung, Kontoführung) Z. 78/Kz 48, sonstige Z. 82/Kz 49.
+3. Gegenprüfung vor dem Melden: Summe Einnahmen, Summe Werbungskosten und Überschuss/Verlust müssen auf den Cent den Werten im Dashboard entsprechen. Weicht etwas ab, erst `dashboard.json` korrigieren, dann beides melden – nie nur eine Seite.
+Die übrigen Felder von `nebenkosten_melden` (Kosten, Kauf, Verwaltung) bei jedem Aufruf vollständig mitgeben, weil der Aufruf die bisherigen Angaben ersetzt.
+
 ## Einheitliche Begriffe für Forderungen
 Überall gleich formulieren – in Daten, Kontext-Sätzen, Entwürfen und Erklärungen:
 - **offene Forderung** – der Mieter schuldet es, die Rechnung ist noch nicht raus
