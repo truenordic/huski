@@ -1,4 +1,4 @@
-# HusKI – der kluge Helfer für dein Haus
+# HusKI – der kluge Helfer für Ihr Haus
 
 HusKI ist ein Plugin für Claude, mit dem private Vermieter in Deutschland ihre Wohn- und Gewerbeimmobilien verwalten. Ein geführtes Interview richtet alles ein, auch per Sprache: Ablageordner, Objektakte aus den Mietverträgen, HusKI-Dashboard und automatische Aufgaben.
 

@@ -21,7 +21,7 @@ Das Beispiel in `templates/dashboard.html` ist die verbindliche Referenz. Kurzfo
   `aufgaben[]` (`titel`, `faellig`, `status` offen|wartet|erledigt, `prioritaet` hoch|normal, optional `mieter`, `agent`),
   `fristen[]` (`titel`, `datum`, optional `mieter`), `neue_belege`,
   `beteiligte[]` (`rolle`, `name`, `zuletzt`), optional `weg` (`verwaltung`, `letzte_versammlung`, `protokoll`, `beschluesse[]`: `top`, `titel`, `zustaendig`, `frist`, `status`)
-- Aufgaben tragen `zustaendig`: `ich` | `verwaltung` | `handwerker` | `mieter`. Offene Punkte werden getrennt nach „Bei dir“ und „Wartet auf andere“ gezeigt.
+- Aufgaben tragen `zustaendig`: `ich` | `verwaltung` | `handwerker` | `mieter`. Offene Punkte werden getrennt nach „Bei Ihnen“ und „Wartet auf andere“ gezeigt.
 - `quellen[]`: `name`, `art` (mail|foto|ordner|bank|kalender); E-Mail und Fotos & Scans sind immer getrennte Quellen, `status` **aktiv|ausstehend** (aktiv erst nach erfolgreichem Testabruf), `info` (Weg und welcher Agent die Quelle nutzt; bei „ausstehend“ der nächste Schritt). Mail, Kalender, Fotos und Konto sind Pflichtquellen und stehen immer im Dashboard
 - `agenten[]`: `name` (Funktion, z. B. Postbote; keine Vornamen), `icon` (post|buch|kasse|frist|werkzeug|dialog|schluessel|steuer); immer **acht** Agenten in fester Reihenfolge: Postbote, Buchhalter, Kassenwart, Fristenwächter, Hausmeister, Mieterbetreuer, Mieterwechsel, Steuerfuchs; `je_objekt{ <objekt-id>: { zuletzt, ergebnis } }` (Statuszeile je Objekt; die Gesamtzeile `zuletzt`/`ergebnis` gilt für „Alle Objekte“), `braucht_computer` (true, wenn der Agent auf lokale Dateien oder Apps des Computers zugreift), `zuletzt` (lesbar, z. B. „vor 12 Min.“), `zeitplan` (lesbar mit Uhrzeit, z. B. „täglich um 7:40 Uhr“ – aus der geplanten Aufgabe übernehmen), `naechster_lauf` (JJJJ-MM-TTThh:mm), `rolle`, `aufgaben[]` (2–3 Routinesätze), `rhythmus`, `status` aktiv|geplant|bereit (nach der Einrichtung sind alle acht „aktiv“; „bereit“ nur, wenn geplante Aufgaben nicht verfügbar sind oder der Vermieter einen Agenten ausgeschaltet hat), `letzter_lauf`, `ergebnis`, `quellen[]` (Namen), `liefert[]` (Ergebnis-Schlüssel)
 - `bilanz`: `zeitraum`, `je_objekt{ <objekt-id>: { dokumente, buchungen, entwuerfe, minuten_gespart } }` – je Objekt getrennt aus `LOG.md` gezählt, damit sich die Bilanz mit der Objektauswahl mitfiltert; (vorsichtig geschätzt: ca. 3 Min. je Dokument, 2 je Buchung, 10 je Entwurf; nie übertreiben)
@@ -37,7 +37,7 @@ Ein Vorgang erscheint oft mehrfach: als offener Punkt (`aufgaben`), in der Korre
 - **Kennung vergeben:** Jeder Eintrag zu einem Vorgang bekommt das Feld `vorgang`. Bei Rechnungen an Mieter ist die Kennung die Rechnungsnummer (z. B. `GB23-2026-01`; Objektkürzel, Jahr, laufende Nummer). Für andere Vorgänge eine kurze, sprechende Kennung (z. B. `gb23-fernwaerme-2027`). Betrifft ein Eintrag mehrere Vorgänge, eine Liste: `"vorgang": ["GB23-2026-01", "GB23-2026-02"]`.
 - **Rechnungsnummer im Titel:** Nennt ein Titel eine Rechnungsnummer, muss der Eintrag auch die passende Kennung tragen. Den Betrag im Titel (z. B. „(1.512,66 €)“) nur nennen, wenn er die Gesamtsumme des Vorgangs ist.
 - **Änderung = alle Stellen:** Wird ein Vorgang geändert (aufgeteilt, Betrag korrigiert, versendet, bezahlt, erledigt), alle Einträge mit dieser Kennung suchen und jeden nachziehen: Titel, Betrag, Status, Kontext-Satz. Wird ein Vorgang aufgeteilt (z. B. eine Rechnung in zwei), bekommt jeder Teil eine eigene Kennung, und der alte Eintrag wird überall ersetzt, nicht ergänzt.
-- **Status überall gleich:** Korrespondenz „Entwurf“ gehört zu Forderung `offen`, „von dir versendet“ zu `gestellt`, Zahlungseingang zu `bezahlt` (dann auch den offenen Punkt auf `erledigt`).
+- **Status überall gleich:** Korrespondenz „Entwurf“ gehört zu Forderung `offen`, „von Ihnen versendet“ zu `gestellt`, Zahlungseingang zu `bezahlt` (dann auch den offenen Punkt auf `erledigt`).
 - **Übergang:** Fehlen in einer bestehenden `dashboard.json` noch Kennungen, ergänze sie beim nächsten Lauf an allen Stellen des Vorgangs.
 
 ## Prüfen vor dem Veröffentlichen
@@ -65,15 +65,15 @@ Kein neues Artefakt anlegen, wenn das Aktualisieren scheitert – sonst geht das
 ## Was die Vorlage zeigt
 1. **Kopf** im True-Nordic-Stil (Nordlicht-Himmel, Berge, Logo, HusKI): Begrüßung, Kurzlage, Auswahl **Alle Objekte → Objekt → Mietvertrag**, Mieteingang des Monats
 2. **Monatsbilanz** (dunkles Band): was das Team diesen Monat erledigt hat und die geschätzte Zeitersparnis. Nur echte Zahlen aus `LOG.md`.
-3. **So arbeitet HusKI für dich:** animierter Fluss **Quellen** (aktiv grün / ausstehend mit roter Laterne) → **Agenten** (Funktionsname und eine Statuszeile; Rolle und Routinen erst im Aufriss) → **Ergebnisse** (Name, Anzahl). Antippen hebt Verbindungen hervor und öffnet den Aufriss
+3. **So arbeitet HusKI für Sie:** animierter Fluss **Quellen** (aktiv grün / ausstehend mit roter Laterne) → **Agenten** (Funktionsname und eine Statuszeile; Rolle und Routinen erst im Aufriss) → **Ergebnisse** (Name, Anzahl). Antippen hebt Verbindungen hervor und öffnet den Aufriss
 4. **Aufriss:** feine Aufschlüsselung des angetippten Elements (z. B. Belege nach Kostenart, Nebenkosten je Mieter mit Nachzahlung/Guthaben, Anlage V je Objekt, Routineaufgaben eines Agenten)
 5. **Gerade passiert:** Live-Protokoll der letzten Aktionen mit Agent und Zeit
 6. **Auf einen Blick:** offene Punkte, Fristen 60 Tage, Rückstand, neue Belege – gefiltert nach Auswahl
-7. **Deine Objekte** bzw. **Mietverträge** bzw. **Mietvertrag** (je nach Auswahlebene)
+7. **Ihre Objekte** bzw. **Mietverträge** bzw. **Mietvertrag** (je nach Auswahlebene)
 8. **Offene Punkte** und **Mieteingänge**
 
 ## Frag HusKI
-Unten rechts sitzt der Knopf **„Frag HusKI“** mit Mikrofon. Er öffnet ein kleines Fenster mit Schnellfragen und einem Eingabefeld; ein Klick öffnet Claude mit der Frage und dem aktuellen Bezug (alle Objekte, ein Objekt oder ein Mietvertrag). Dort sprichst du per Sprachmodus weiter. (Echte Sprache direkt im Dashboard ist für den HusKI-Dienst vorgesehen.)
+Unten rechts sitzt der Knopf **„Frag HusKI“** mit Mikrofon. Er öffnet ein kleines Fenster mit Schnellfragen und einem Eingabefeld; ein Klick öffnet Claude mit der Frage und dem aktuellen Bezug (alle Objekte, ein Objekt oder ein Mietvertrag). Dort spricht der Vermieter per Sprachmodus weiter. (Echte Sprache direkt im Dashboard ist für den HusKI-Dienst vorgesehen.)
 
 ## Belege: Monat oder ganzes Jahr
 `ergebnisse.belege.eintraege` enthält alle Belege des Wirtschaftsjahres (nicht nur den laufenden Monat). Das Dashboard zeigt standardmäßig den laufenden Monat und schaltet auf „Ganzes Jahr“ um, gruppiert nach Monaten. Die Zahl im Fluss ist die des laufenden Monats.
@@ -108,10 +108,10 @@ Zu jeder errechneten Zahl gehört eine kurze, aufklappbare Erklärung „So ist 
 ## Ergebnis „Mietkonto“ (Schlüssel `monat`): kompakt statt Monatsliste
 `ergebnisse.monat` heißt „Mietkonto <Jahr>“ und enthält je Objekt und Monat einen Eintrag:
 `{"objekt": "...", "monat": "JJJJ-MM", "status": "belegt|erwartet", "posten": [["Miete Familie Berg", 980, "ein"], ["Hausgeld", 213, "aus"], …], "zu_klaeren": [{"titel": "…", "betrag": 412.30}]}`
-Alle Beträge aus den Kontoauszügen; `erwartet`, solange Zahlungen des Monats noch fehlen. Unklare Posten nicht in `posten`, sondern in `zu_klaeren`. Kosten, die du vorgestreckt hast und die laut Mietvertrag der Mieter trägt (z. B. Strom/Gas, weil der Versorger noch auf dich lief), stehen als Ausgabe in `posten` **und** zusätzlich in `forderungen`: `[{"titel": "…", "betrag": 412.30, "mieter": "…", "status": "offen|gestellt|bezahlt"}]`. Dazu einen offenen Punkt und einen Entwurf der Rechnung an den Mieter anlegen. Steuerlich: Ausgabe im Jahr der Zahlung, die Erstattung ist Einnahme im Jahr des Zahlungseingangs (Anlage V `ausblick`, solange offen). Das Dashboard zeigt daraus drei Kacheln (Einnahmen, Ausgaben, Überschuss), die Posten „Zu klären“, ein Balkendiagramm über zwölf Monate und erst nach Antippen eines Monats dessen Posten – keine lange Monatsliste mehr.
+Alle Beträge aus den Kontoauszügen; `erwartet`, solange Zahlungen des Monats noch fehlen. Unklare Posten nicht in `posten`, sondern in `zu_klaeren`. Kosten, die der Vermieter vorgestreckt hat und die laut Mietvertrag der Mieter trägt (z. B. Strom/Gas, weil der Versorger noch auf ihn lief), stehen als Ausgabe in `posten` **und** zusätzlich in `forderungen`: `[{"titel": "…", "betrag": 412.30, "mieter": "…", "status": "offen|gestellt|bezahlt"}]`. Dazu einen offenen Punkt und einen Entwurf der Rechnung an den Mieter anlegen. Steuerlich: Ausgabe im Jahr der Zahlung, die Erstattung ist Einnahme im Jahr des Zahlungseingangs (Anlage V `ausblick`, solange offen). Das Dashboard zeigt daraus drei Kacheln (Einnahmen, Ausgaben, Überschuss), die Posten „Zu klären“, ein Balkendiagramm über zwölf Monate und erst nach Antippen eines Monats dessen Posten – keine lange Monatsliste mehr.
 
 ## Instandhaltung: jeder Vorgang mit Kontext und Zahlungsstand
-Jeder Eintrag in `ergebnisse.instand` bekommt `kontext`: ein bis zwei Sätze, worum es geht und warum – verständlich ohne Vorwissen (z. B. „Die WEG will das Haus von Gas auf Fernwärme umstellen. Dafür holen du und die Verwaltung Angebote ein; beschlossen wird in der Eigentümerversammlung.“). Bei erledigten Arbeiten zusätzlich `zahlung`: „bezahlt · 18. Nov.“ (aus dem Kontoauszug) oder „offen“, solange die Rechnung nicht bezahlt ist.
+Jeder Eintrag in `ergebnisse.instand` bekommt `kontext`: ein bis zwei Sätze, worum es geht und warum – verständlich ohne Vorwissen (z. B. „Die WEG will das Haus von Gas auf Fernwärme umstellen. Dafür holen Sie und die Verwaltung Angebote ein; beschlossen wird in der Eigentümerversammlung.“). Bei erledigten Arbeiten zusätzlich `zahlung`: „bezahlt · 18. Nov.“ (aus dem Kontoauszug) oder „offen“, solange die Rechnung nicht bezahlt ist.
 
 ## Korrespondenz: nur Offenes, mit Kontext und Inhalt der Antwort
 `ergebnisse.entwuerfe` heißt im Dashboard „Korrespondenz“ und zeigt nur, was noch offen ist (Entwurf zur Freigabe, nicht zugestellt, versendet ohne Antwort). Beantwortetes rutscht zugeklappt unter „Erledigt“.
@@ -121,8 +121,8 @@ Jeder Eintrag in `ergebnisse.instand` bekommt `kontext`: ein bis zwei Sätze, wo
 
 ## Entwürfe: Status ehrlich und mit Kontext
 Jeder Eintrag in `ergebnisse.entwuerfe` hat einen `status`:
-- „Entwurf“ – wartet auf deine Freigabe (gelb)
-- „von dir versendet“ – neutral; dazu `antwort`: z. B. „Antwort erhalten · 13. Dez.“ oder „bestätigt“ (grün). Fehlt `antwort`, zeigt das Dashboard automatisch „noch keine Antwort · seit X T.“, ab sieben Tagen gelb. Bei Mails ohne erwartete Antwort `antwort_erwartet: false` setzen.
+- „Entwurf“ – wartet auf die Freigabe des Vermieters (gelb)
+- „von Ihnen versendet“ – neutral; dazu `antwort`: z. B. „Antwort erhalten · 13. Dez.“ oder „bestätigt“ (grün). Fehlt `antwort`, zeigt das Dashboard automatisch „noch keine Antwort · seit X T.“, ab sieben Tagen gelb. Bei Mails ohne erwartete Antwort `antwort_erwartet: false` setzen.
 - „nicht zugestellt“ – wenn eine Mail zurückkommt (Unzustellbar-Meldung, falsche Adresse). Immer gelb, nie grün; dazu `hinweis` mit dem Grund und dem nächsten Schritt (z. B. „Adresse unbekannt – bitte richtige Mailadresse prüfen“) und einen offenen Punkt anlegen.
 Den Antwortstatus prüft der Postbote bei jedem Lauf im Posteingang nach.
 
@@ -148,13 +148,13 @@ Das Dashboard zeigt unter „Dringend“ nur die fünf wichtigsten Punkte als ku
 4. Das Dashboard neu veröffentlichen (gleiches Artefakt).
 
 ## Testphase: Feedback-Aufgabe
-Solange HusKI in der Testphase ist, gehört `"testphase": {"feedback_faellig": "<Einrichtungsdatum + 14 Tage>", "erledigt": false}` in die `dashboard.json` (oberste Ebene). Das Dashboard zeigt dann unter „Bei dir“ den Punkt „Feedback an True Nordic geben“ (antippen startet `/feedback`) und bei „Frag HusKI“ die Schnellfrage „Feedback zu HusKI geben“. Nach einem Feedback nach Skill `huski-feedback` setze `erledigt` auf `true` und veröffentliche das Dashboard neu.
+Solange HusKI in der Testphase ist, gehört `"testphase": {"feedback_faellig": "<Einrichtungsdatum + 14 Tage>", "erledigt": false}` in die `dashboard.json` (oberste Ebene). Das Dashboard zeigt dann unter „Bei Ihnen“ den Punkt „Feedback an True Nordic geben“ (antippen startet `/feedback`) und bei „Frag HusKI“ die Schnellfrage „Feedback zu HusKI geben“. Nach einem Feedback nach Skill `huski-feedback` setze `erledigt` auf `true` und veröffentliche das Dashboard neu.
 
 ## Lesezeichen
-Beim ersten Anzeigen empfehlen: „Leg dir das Dashboard als Lesezeichen an, dann bist du mit einem Klick da.“ Am Computer ⌘D (Mac) bzw. Strg+D (Windows) auf der geöffneten Seite, auf dem Handy im Browser „Teilen → Zum Home-Bildschirm“. Der Link bleibt dauerhaft gleich.
+Beim ersten Anzeigen empfehlen: „Legen Sie sich das Dashboard als Lesezeichen an, dann sind Sie mit einem Klick da.“ Am Computer ⌘D (Mac) bzw. Strg+D (Windows) auf der geöffneten Seite, auf dem Handy im Browser „Teilen → Zum Home-Bildschirm“. Der Link bleibt dauerhaft gleich.
 
 ## Wortwahl
-HusKI versendet nichts selbst. Statt „versendet“ immer „von dir versendet“ bzw. „Entwurf freigegeben“.
+HusKI versendet nichts selbst. Statt „versendet“ immer „von Ihnen versendet“ bzw. „Entwurf freigegeben“.
 
 ## Gestaltung
 Corporate Design von True Nordic (wie truenordic.de): Schrift Schibsted Grotesk, Tinte `#0C1029`, Nordlicht-Mint `#04D9A6` / `#00876A`, Linien `#E2E7ED`, Flächen `#EEF4F7`, Himmelsverlauf mit Mint, Violett und Blau. Nicht abändern; Änderungen am Design nur im Plugin-Repository.
