@@ -5,9 +5,10 @@
   "description": "HusKI – der kluge Helfer für dein Haus. Verwaltet vermietete Wohn- und Gewerbeimmobilien in Deutschland: Belege, Mieterpost, Zahlungseingänge, Nebenkosten, Fristen, Instandhaltung und Anlage V. Erstellt nur Entwürfe, du gibst frei.",
   "author": {
     "name": "True Nordic UG (haftungsbeschränkt)",
-    "url": "https://true-nordic.de"
+    "url": "https://truenordic.de",
+    "email": "hello@truenordic.de"
   },
-  "homepage": "https://true-nordic.de",
+  "homepage": "https://truenordic.de/huski",
   "license": "SEE LICENSE IN LICENSE",
   "keywords": [
     "immobilien",

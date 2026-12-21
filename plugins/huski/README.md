@@ -23,12 +23,19 @@ HusKI ist ein Plugin für Claude, mit dem private Vermieter in Deutschland ihre 
 - Daten bleiben in der Ablage des Vermieters (Google Drive, OneDrive oder lokaler Ordner). HusKI nutzt nur Konnektoren, die der Vermieter selbst verbindet.
 
 ## Was HusKI liest und sendet
-HusKI liest die Dateien in der freigegebenen Ablage sowie Mails und Kalender über die Konnektoren, die der Vermieter verbindet. Für „Mietrecht aktuell“ ruft HusKI öffentliche Webseiten amtlicher Stellen ab. HusKI sendet keine Daten an eigene Server. Der optionale HusKI-Dienst wird als eigener, separat verbundener Konnektor angebunden.
+- **Liest:** die Dateien in der Ablage, die der Vermieter freigibt, sowie Mails und Kalender über Konnektoren, die der Vermieter selbst verbindet. Für „Mietrecht aktuell“ ruft HusKI öffentliche Webseiten amtlicher Stellen ab.
+- **Sendet ohne HusKI-Dienst:** nichts an Server von True Nordic. Alles bleibt in der Ablage des Vermieters.
+- **Mit dem optionalen HusKI-Dienst** (eigener, separat verbundener Konnektor unter dienst.truenordic.de, Anmeldung per Mail-Code): HusKI überträgt Fristen ohne Personennamen und Beträge für Mail-Erinnerungen, eine verkürzte Dashboard-Übersicht ohne Namen von Mietern sowie Kennzahlen zu Nebenkosten, Kauf, Finanzierung und Anlage V für den Kundenbereich mein.truenordic.de. Über die Eingangsadresse holt HusKI weitergeleitete Mails ab; Inhalte werden dort nicht gespeichert.
+- Datenschutzerklärung: https://truenordic.de/datenschutz.html
 
 ## Beispiele
-- „HusKI einrichten“
-- „Hier ist die Rechnung vom Schornsteinfeger, bitte erfassen.“
-- „Wie stehen die Mieteingänge im Dezember?“
+Zum Ausprobieren ohne eigene Unterlagen liegt im Ordner `beispiel/` ein erfundenes Objekt (Musterweg 7, Essen). Den Ordner `beispiel/Musterweg-7` als Ablage freigeben und zum Beispiel sagen:
+1. „HusKI, lies die Objektakte im Ordner Musterweg-7 und zeig mir die nächsten Fristen.“
+2. „Erfasse die Schornsteinfeger-Rechnung aus dem Eingang und ordne sie zu: umlagefähig oder nicht?“
+3. „Entwirf eine Antwort an Frau Beispiel auf ihre Mängelmeldung zum Wasserhahn.“
+4. „Wann darf ich die Indexmiete für Musterweg 7 wieder anpassen?“
+
+Mit eigenen Unterlagen: „HusKI einrichten“.
 
 ## E-Mail anbinden
 - Gmail und Outlook.com: fertige Konnektoren in Claude.
@@ -39,4 +46,4 @@ HusKI liest die Dateien in der freigegebenen Ablage sowie Mails und Kalender üb
 HusKI ist in der Testphase. Nach etwa zwei Wochen fragt HusKI nach Feedback (`/feedback`); Rückmeldungen gern auch an hello@truenordic.de.
 
 ## Anbieter und Support
-True Nordic UG (haftungsbeschränkt) · https://true-nordic.de · Support: hello@truenordic.de · Datenschutz: siehe „Was HusKI liest und sendet“; Fragen an hello@truenordic.de
+True Nordic UG (haftungsbeschränkt) · https://truenordic.de · Support: hello@truenordic.de · Datenschutz: https://truenordic.de/datenschutz.html
