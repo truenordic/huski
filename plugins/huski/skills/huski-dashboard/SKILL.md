@@ -41,19 +41,18 @@ Ein Vorgang erscheint oft mehrfach: als offener Punkt (`aufgaben`), in der Korre
 - **Übergang:** Fehlen in einer bestehenden `dashboard.json` noch Kennungen, ergänze sie beim nächsten Lauf an allen Stellen des Vorgangs.
 
 ## Prüfen vor dem Veröffentlichen
-Vor **jeder** Veröffentlichung läuft die Prüfung aus dem Plugin:
-```
-python3 "${CLAUDE_PLUGIN_ROOT}/scripts/dashboard_check.py" HusKI/dashboard.json
-```
-Sie sucht je Kennung alle Stellen und meldet Fehler, wenn ein Titel eine Rechnungsnummer ohne passende Kennung nennt, wenn der Status nicht zusammenpasst (z. B. Korrespondenz „Entwurf“, Mietkonto „in Rechnung gestellt“) oder wenn Beträge abweichen (Forderungen, Ausblick Anlage V, Betrag im Titel). Mit `--liste` zeigt sie alle Stellen je Vorgang.
-- **Fehler** (Exit-Code 1): nicht veröffentlichen. Alle genannten Stellen nachziehen und erneut prüfen. Lässt sich ein Fehler nicht aus den Unterlagen klären, veröffentliche nicht und frag den Vermieter gezielt.
+Vor **jeder** Veröffentlichung prüfst du `HusKI/dashboard.json` selbst nach dieser Liste:
+1. Alle Kennungen (`vorgang`) sammeln und je Kennung alle Stellen suchen: `aufgaben`, `ergebnisse.entwuerfe`, `ergebnisse.monat[].forderungen`, `nk.laufend`, Ausblick der Anlage V.
+2. **Titel:** Nennt ein Titel eine Rechnungsnummer, muss der Eintrag die passende Kennung tragen.
+3. **Status:** Korrespondenz „Entwurf“ gehört zu Forderung `offen`, „von Ihnen versendet“ zu `gestellt`, Zahlungseingang zu `bezahlt` und erledigtem offenen Punkt.
+4. **Beträge:** Forderungen, Ausblick der Anlage V und ein Betrag im Titel stimmen je Vorgang auf den Cent überein.
+- **Fehler** (Punkt 2–4 verletzt): nicht veröffentlichen. Alle Stellen nachziehen und erneut prüfen. Lässt sich ein Fehler nicht aus den Unterlagen klären, veröffentliche nicht und frag den Vermieter gezielt.
 - **Hinweise:** kein Hindernis, aber prüfen (z. B. Vorgang steht nur an einer Stelle).
-- Läuft Python nicht, prüfe von Hand nach derselben Liste: Für jede Kennung alle Einträge suchen und Titel, Betrag und Status vergleichen.
 
 ## Automatisch veröffentlichen
 Das Dashboard wird nicht erst auf Zuruf neu gebaut. **Jeder Lauf** – geplante Aufgabe eines Agenten oder Arbeit im Chat – veröffentlicht es am Ende selbst, wenn er `dashboard.json` geändert hat oder dort `dashboard_status.veraltet` auf `true` steht. Hat sich nichts geändert und ist nichts veraltet, wird nicht veröffentlicht.
 1. `HusKI/dashboard.json` **direkt vorher frisch lesen** (ein anderer Agent kann inzwischen geschrieben haben) und die eigenen Änderungen darauf anwenden, nicht eine ältere Kopie zurückschreiben.
-2. Prüfung laufen lassen (`scripts/dashboard_check.py`, siehe oben).
+2. Prüfung nach der Liste oben.
 3. Vorlage `templates/dashboard.html` frisch aus dem installierten Plugin lesen, nur den Datenblock ersetzen, als `HusKI/dashboard.html` speichern und **dasselbe Artefakt** aus `artefakt` (`slug`, `url`) aktualisieren. Eine neue Vorlagenversion wird dabei automatisch übernommen; fehlende Felder ergänzen wie oben beschrieben.
 4. Meldet das Artefakt einen Konflikt (eine neuere Version ist schon online), nichts zusammenführen: `dashboard.json` neu lesen, neu bauen und einmal erneut veröffentlichen. Die Seite entsteht vollständig aus `dashboard.json`, deshalb ist der Neubau immer richtig.
 5. **Gelungen:** `dashboard_status` auf `{"veraltet": false, "veroeffentlicht": "JJJJ-MM-TTThh:mm"}` setzen.
