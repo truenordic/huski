@@ -7,7 +7,7 @@ Diese Datei enthält die feste HTML-Vorlage des HusKI-Dashboards. Verwendung: de
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="huski-vorlage" content="0.9.26">
+<meta name="huski-vorlage" content="0.9.27">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>HusKI · Übersicht</title>
 <meta name="claude:search" content="Vermieter-Dashboard von HusKI für mehrere Immobilien. Zeigt Quellen, acht Agenten und deren Ergebnisse als animierten Fluss, eine Monatsbilanz, ein Live-Protokoll, offene Punkte, WEG-Beschlüsse und Mieteingänge, mit Auswahl nach Objekt und Mietvertrag und einem Knopf Frag HusKI. Im True-Nordic-Design.">
@@ -228,7 +228,7 @@ a.row{color:inherit;text-decoration:none;cursor:pointer}a.row:hover{background:v
 .opb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:4px}.opb .mut{font-size:12.5px}
 .ob{display:inline-flex;align-items:center;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:600;text-decoration:none;color:var(--ink)}
 .ob:hover{border-color:var(--fjord)}.ob.pri{background:var(--fjord);border-color:var(--fjord);color:#fff}
-.runwrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:flex-end}.ob.runall{padding:9px 18px;font-size:14px;white-space:nowrap;box-shadow:0 6px 16px -8px rgba(0,135,106,.7)}.ob.runall:hover{filter:brightness(1.08)}
+.runwrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:flex-end}.ob.runall{padding:9px 18px;font-size:14px;white-space:nowrap;box-shadow:0 6px 16px -8px rgba(0,135,106,.7)}.ob.runall:hover{filter:brightness(1.08)}.ob[role=button]{cursor:pointer;user-select:none}
 @keyframes lvb{0%,100%{opacity:1}50%{opacity:.25}}
 .node.agent.lv-run .dot{background:#f5b301!important;box-shadow:0 0 0 4px rgba(245,179,1,.3)!important;animation:lvb 1s ease-in-out infinite!important}
 .node.agent.lv-wait .dot{background:#f07c00!important;box-shadow:0 0 0 4px rgba(240,124,0,.3)!important;animation:lvb .7s ease-in-out infinite!important}
@@ -2207,7 +2207,7 @@ function isDone(k){const m=marks();return m[k]&&m[k]===D.stand}
 const OPEN=new Set();
 const cl=q=>'https://claude.ai/new?q='+encodeURIComponent(q);
 let MCP=null;try{if(window.claude&&window.claude.use)window.claude.use('mcp').then(m=>{MCP=m}).catch(()=>{})}catch(e){}
-document.addEventListener('click',async e=>{const b=e.target.closest('[data-fire]');if(!b)return;const canUse=!!(window.claude&&window.claude.use);if(!MCP&&!canUse)return;e.preventDefault();e.stopPropagation();if(b.dataset.busy)return;
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-fire]');if(!b)return;e.preventDefault();e.stopPropagation();const canUse=!!(window.claude&&window.claude.use);if(!MCP&&!canUse){window.open(b.dataset.href||b.href,'_blank','noopener');return}e.stopPropagation();if(b.dataset.busy)return;
  if(!MCP){b.textContent='Verbinde …';try{MCP=await Promise.race([window.claude.use('mcp'),new Promise(r=>setTimeout(()=>r(null),5000))])}catch(x){MCP=null}if(!MCP){b.textContent='Direktstart nicht verfügbar – Seite neu laden';setTimeout(applyLive,6000);return}}
  if(trigState(b.dataset.fire)==='laeuft'){const t=b.textContent;b.textContent='Läuft bereits – bitte warten, bis er fertig ist';b.dataset.busy='1';setTimeout(()=>{b.textContent=t;delete b.dataset.busy;applyLive()},5000);return}
  b.dataset.busy='1';const old=b.textContent;b.textContent='Startet …';
@@ -2326,7 +2326,7 @@ function renderMain(){
   </header>
   <section class="sec enter"><div class="sechead"><h2>${esc(D.bilanz.zeitraum)} · für Sie erledigt</h2><small>${obj==='alle'?'alle Objekte':esc(O(obj).kurzname)}</small></div><div class="bil">
     <div class="s"><b>${B.dokumente}</b><span>Dokumente zugeordnet</span></div><div class="s"><b>${B.buchungen}</b><span>Buchungen erfasst</span></div><div class="s"><b>${B.entwuerfe}</b><span>Entwürfe geschrieben</span></div><div class="s"><b>${(B.minuten_gespart/60).toLocaleString('de-DE',{maximumFractionDigits:1})} Std.</b><span>Zeit gespart (geschätzt)</span></div></div></section>
-  <section class="sec"><div class="sechead"><h2>So arbeitet HusKI für Sie</h2><span class="runwrap"><small>${aktiv} von ${D.agenten.length} Agenten aktiv</small><a class="ob pri runall"${D.gesamtlauf_trigger?` data-fire="${esc(D.gesamtlauf_trigger)}"${obj!=='alle'?` data-fire-text="Nur Objekt ${esc(O(obj).kurzname)} bearbeiten."`:''}`:''} target="_blank" rel="noopener" href="${cl('/jetzt – HusKI, jetzt alles erledigen'+(obj!=='alle'?' (nur '+O(obj).kurzname+')':'')+'.')}" title="Alle Agenten jetzt einmal ausführen: erst Post und Konto, dann der Rest">▶ Alles jetzt erledigen</a></span></div>
+  <section class="sec"><div class="sechead"><h2>So arbeitet HusKI für Sie</h2><span class="runwrap"><small>${aktiv} von ${D.agenten.length} Agenten aktiv</small><a class="ob pri runall"${D.gesamtlauf_trigger?` data-fire="${esc(D.gesamtlauf_trigger)}"${obj!=='alle'?` data-fire-text="Nur Objekt ${esc(O(obj).kurzname)} bearbeiten."`:''}`:''} role="button" tabindex="0" ${D.gesamtlauf_trigger?'data-href':'target="_blank" rel="noopener" href'}="${cl('/jetzt – HusKI, jetzt alles erledigen'+(obj!=='alle'?' (nur '+O(obj).kurzname+')':'')+'.')}" title="Alle Agenten jetzt einmal ausführen: erst Post und Konto, dann der Rest">▶ Alles jetzt erledigen</a></span></div>
         <div class="card flow" id="flow"><svg class="net" id="net"></svg>
           <div class="cols" id="cols">
             <div class="colm"><div class="cap">Quellen</div>${D.quellen.map(q=>{const ok=q.status==='aktiv';return `<button class="node ${ok?'':'off'}" data-n="q:${esc(q.name)}">${icon(q.art)}<span class="nl">${esc(q.name)}<span class="qst ${ok?'':'pend'}" style="margin:3px 0 0">${ok?'<span class="dot good"></span>aktiv':LAT+'ausstehend'}</span></span></button>`}).join('')}</div>
@@ -2388,7 +2388,7 @@ function detail(){
   if(t==='a'){const a=D.agenten.find(x=>x.name===k)||{};const offen=objs().flatMap(o=>o.aufgaben.map(x=>({...x,objekt:o.id}))).filter(x=>x.agent===a.name&&fit(x));
     return `<div class="eyebrow">Agent · ${esc(a.rolle)}</div><h3 style="display:flex;align-items:center;gap:12px">${aic(a.icon,30)}${esc(a.name)}</h3><p class="lead">${a.status==='aktiv'?'Aktiv':'Geplant'} · ${a.braucht_computer?'braucht Ihren Computer':'läuft in der Cloud'} · ${esc(AS(a).ergebnis)}</p>
     <div class="eyebrow" style="margin-top:6px">Routineaufgaben</div><ul class="steps">${a.aufgaben.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
-    <div class="eyebrow" style="margin:16px 0 4px">Offene Vorgänge</div>${rows(offen.map(x=>({...x,datum:x.faellig})))}<div class="eyebrow" style="margin:16px 0 4px">Terminierung</div><p class="lead" style="margin:0">${esc(a.zeitplan||a.rhythmus)} · nächster Lauf ${nl(a.naechster_lauf)}${AS(a).zuletzt?' · zuletzt '+esc(AS(a).zuletzt):''}</p><p style="margin:14px 0 0"><a class="ob pri"${a.trigger_id?` data-fire="${esc(a.trigger_id)}"`:''} target="_blank" rel="noopener" href="${cl('HusKI: Agent '+a.name+' jetzt einmal außer der Reihe ausführen'+(obj!=='alle'?' (nur '+O(obj).kurzname+')':'')+'.')}">▶ Jetzt starten</a></p>`}
+    <div class="eyebrow" style="margin:16px 0 4px">Offene Vorgänge</div>${rows(offen.map(x=>({...x,datum:x.faellig})))}<div class="eyebrow" style="margin:16px 0 4px">Terminierung</div><p class="lead" style="margin:0">${esc(a.zeitplan||a.rhythmus)} · nächster Lauf ${nl(a.naechster_lauf)}${AS(a).zuletzt?' · zuletzt '+esc(AS(a).zuletzt):''}</p><p style="margin:14px 0 0"><a class="ob pri"${a.trigger_id?` data-fire="${esc(a.trigger_id)}"`:''} role="button" tabindex="0" ${a.trigger_id?'data-href':'target="_blank" rel="noopener" href'}="${cl('HusKI: Agent '+a.name+' jetzt einmal außer der Reihe ausführen'+(obj!=='alle'?' (nur '+O(obj).kurzname+')':'')+'.')}">▶ Jetzt starten</a></p>`}
   const E=D.ergebnisse[k],L=(E.eintraege||[]).filter(fit);
   let h=`<div class="eyebrow">Ergebnis</div><h3>${esc(E.name)}</h3><p class="lead">${esc(E.unter)}</p>`;
   if(k==='entwuerfe'){const done=e=>e.status==='erledigt'||(!!e.antwort&&e.offen!==true);const op=L.filter(e=>!done(e)).sort((a,b)=>(stc(a.status)==='warn'?0:1)-(stc(b.status)==='warn'?0:1)||(b.datum||'').localeCompare(a.datum||'')),dn=L.filter(done).sort((a,b)=>(b.datum||'').localeCompare(a.datum||''));
