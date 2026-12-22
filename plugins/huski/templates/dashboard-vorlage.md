@@ -7,7 +7,7 @@ Diese Datei enthält die feste HTML-Vorlage des HusKI-Dashboards. Verwendung: de
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="huski-vorlage" content="0.9.27">
+<meta name="huski-vorlage" content="0.9.28">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>HusKI · Übersicht</title>
 <meta name="claude:search" content="Vermieter-Dashboard von HusKI für mehrere Immobilien. Zeigt Quellen, acht Agenten und deren Ergebnisse als animierten Fluss, eine Monatsbilanz, ein Live-Protokoll, offene Punkte, WEG-Beschlüsse und Mieteingänge, mit Auswahl nach Objekt und Mietvertrag und einem Knopf Frag HusKI. Im True-Nordic-Design.">
@@ -228,7 +228,13 @@ a.row{color:inherit;text-decoration:none;cursor:pointer}a.row:hover{background:v
 .opb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:4px}.opb .mut{font-size:12.5px}
 .ob{display:inline-flex;align-items:center;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:600;text-decoration:none;color:var(--ink)}
 .ob:hover{border-color:var(--fjord)}.ob.pri{background:var(--fjord);border-color:var(--fjord);color:#fff}
-.runwrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:flex-end}.ob.runall{padding:9px 18px;font-size:14px;white-space:nowrap;box-shadow:0 6px 16px -8px rgba(0,135,106,.7)}.ob.runall:hover{filter:brightness(1.08)}.ob[role=button]{cursor:pointer;user-select:none}
+.runwrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:flex-end}.ob.runall{padding:9px 18px;font-size:14px;white-space:nowrap;box-shadow:0 6px 16px -8px rgba(0,135,106,.7)}.ob.runall:hover{filter:brightness(1.08)}
+.node.agent .an{display:flex;align-items:center;justify-content:flex-start;gap:8px}
+.node.agent .an .anm{white-space:nowrap}
+.node.agent .ast{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:600;white-space:nowrap}
+.node.agent .ast .lvt:empty{display:none}
+.node.agent .an .pcb{margin-left:auto}
+.node.agent .ar{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.35}.ob[role=button]{cursor:pointer;user-select:none}
 @keyframes lvb{0%,100%{opacity:1}50%{opacity:.25}}
 .node.agent.lv-run .dot{background:#f5b301!important;box-shadow:0 0 0 4px rgba(245,179,1,.3)!important;animation:lvb 1s ease-in-out infinite!important}
 .node.agent.lv-wait .dot{background:#f07c00!important;box-shadow:0 0 0 4px rgba(240,124,0,.3)!important;animation:lvb .7s ease-in-out infinite!important}
@@ -2190,6 +2196,7 @@ const objs=()=>obj==='alle'?D.objekte:D.objekte.filter(o=>o.id===obj);
 const O=id=>D.objekte.find(o=>o.id===id)||{};
 const M=id=>D.objekte.flatMap(o=>o.mieter).find(m=>m.id===id)||{};
 const fit=e=>(obj==='alle'||e.objekt===obj||e.objekt==='alle')&&(mie==='alle'||e.mieter===mie);
+const KURZ=a=>{const x=AS(a);let z=String(x.zuletzt||'').replace(/\s*\(manuell gestartet\)/gi,'').replace(/\s*Uhr/,'').replace(/^(\d+\.\s*\w+\.?),\s*/,'');let e=String(x.ergebnis||'').replace(/^\s*manuell gestartet:\s*/i,'').split(/;\s*/)[0];if(e.length>46)e=e.slice(0,44).replace(/\s+\S*$/,'')+' …';return a.status==='aktiv'&&z?z+' · '+e:e};
 const AS=a=>{const x=obj!=='alle'&&a.je_objekt&&a.je_objekt[obj];return x?{zuletzt:x.zuletzt||a.zuletzt,ergebnis:x.ergebnis}:{zuletzt:a.zuletzt,ergebnis:a.ergebnis}};
 const hour=()=>{const h=new Date().getHours();return h<11?'Guten Morgen':h<18?'Guten Tag':'Guten Abend'};
 const where=e=>[obj==='alle'&&e.objekt&&e.objekt!=='alle'?O(e.objekt).kurzname:'',mie==='alle'&&e.mieter?M(e.mieter).name:''].filter(Boolean).map(esc).join(' · ');
@@ -2222,7 +2229,7 @@ function agentState(a){const g=liveActive()&&LIVE.agenten?LIVE.agenten[a.name]:n
 function applyLive(){try{
  const gl=D.gesamtlauf_trigger?trigState(D.gesamtlauf_trigger):null,lv=liveActive()?LIVE.zustand:null,running=gl==='laeuft'||lv==='laeuft'||lv==='wartet';
  document.querySelectorAll('.node.agent[data-n^="a:"]').forEach(n=>{const a=D.agenten.find(x=>'a:'+x.name===n.dataset.n);if(!a)return;const st=agentState(a);n.classList.toggle('lv-run',st==='laeuft');n.classList.toggle('lv-wait',st==='wartet');n.classList.toggle('lv-err',st==='fehler');n.classList.toggle('lv-done',st==='fertig'&&running);
-  let t=n.querySelector('.lvt');if(st&&!(st==='fertig'&&!running)){if(!t){t=document.createElement('span');t.className='lvt';n.querySelector('.ar')?.appendChild(t)}t.textContent=' · '+LBL[st]}else if(t)t.remove()});
+  const t=n.querySelector('.ast .lvt');if(t)t.textContent=(st&&!(st==='fertig'&&!running))?LBL[st]:''});
  document.querySelectorAll('.runall').forEach(b=>{if(b.dataset.busy)return;b.classList.toggle('lv-run',running);b.textContent=running?'⏳ Läuft …':'▶ Alles jetzt erledigen'});
  let bar=document.getElementById('livebar');const show=running||(liveActive()&&(lv==='fertig'||lv==='fehler'));
  if(show){if(!bar){bar=document.createElement('div');bar.id='livebar';bar.setAttribute('role','status');document.body.appendChild(bar)}
@@ -2330,7 +2337,7 @@ function renderMain(){
         <div class="card flow" id="flow"><svg class="net" id="net"></svg>
           <div class="cols" id="cols">
             <div class="colm"><div class="cap">Quellen</div>${D.quellen.map(q=>{const ok=q.status==='aktiv';return `<button class="node ${ok?'':'off'}" data-n="q:${esc(q.name)}">${icon(q.art)}<span class="nl">${esc(q.name)}<span class="qst ${ok?'':'pend'}" style="margin:3px 0 0">${ok?'<span class="dot good"></span>aktiv':LAT+'ausstehend'}</span></span></button>`}).join('')}</div>
-            <div class="colm ag"><div class="cap">Agenten</div>${D.agenten.map(a=>`<button class="node agent ${a.status!=='aktiv'?'idle':''}" data-n="a:${esc(a.name)}"><div class="an">${aic(a.icon)}${esc(a.name)}${a.braucht_computer?'<span class="pcb" title="läuft nur, wenn Ihr Computer an ist"><svg class="pc" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/></svg></span>':''}</div><div class="ar"><span class="dot ${a.status==='aktiv'?'good':'off'}"></span>${a.status==='aktiv'?esc(AS(a).zuletzt)+' · '+esc(AS(a).ergebnis):esc(AS(a).ergebnis)}</div></button>`).join('')}</div>
+            <div class="colm ag"><div class="cap">Agenten</div>${D.agenten.map(a=>`<button class="node agent ${a.status!=='aktiv'?'idle':''}" data-n="a:${esc(a.name)}"><div class="an">${aic(a.icon)}<span class="anm">${esc(a.name)}</span><span class="ast"><span class="dot ${a.status==='aktiv'?'good':'off'}"></span><b class="lvt"></b></span>${a.braucht_computer?'<span class="pcb" title="läuft nur, wenn Ihr Computer an ist"><svg class="pc" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/></svg></span>':''}</div><div class="ar" title="${esc((AS(a).zuletzt||'')+' · '+(AS(a).ergebnis||''))}">${esc(KURZ(a))}</div></button>`).join('')}</div>
             <div class="colm"><div class="cap">Ergebnisse</div>${Object.entries(D.ergebnisse).map(([k,e])=>`<button class="node out" data-n="e:${k}">${icon('doc')}<span class="nl">${k==='belege'?'Belege':esc(e.name)}<small>${k==='belege'?MN(belCm())+' · '+belCnt().j+' im Jahr':esc(e.unter)}</small></span><span class="cnt">${cnt(k)}</span></button>`).join('')}</div>
           </div>
           <p class="flowhint">Antippen zeigt Verbindungen und den Aufriss darunter. ${D.agenten.some(a=>a.braucht_computer)?`<span class="pcb"><svg class="pc" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/></svg></span> Diese Agenten greifen auf Ihren Computer zu und laufen nur, wenn er an ist und die Claude-App geöffnet ist. Alle anderen arbeiten in der Cloud, auch wenn Ihr Computer aus ist.`:''}</p>
