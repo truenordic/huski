@@ -135,6 +135,8 @@ Erkläre zuerst die Idee: „Ab jetzt arbeitet ein kleines Team für Sie im Hint
 | **Postbote** | Posteingang | täglich: neue Mails, Scans, Fotos lesen und zuordnen (Skill `posteingang`). Startet im **Probebetrieb**: er sortiert vor und meldet, verschiebt aber erst nach 2–4 Wochen selbstständig |
 | **Buchhalter** | Belege, Finanzen & Umsatzsteuer | laufend Belege; am 8. Monatsabschluss; vierteljährlich Darlehen und Zinsbindung; bei Gewerbe mit Option Voranmeldung vorbereiten (Skills `belegerfassung`, `monatsabschluss`, `finanzierung`, `umsatzsteuer`) |
 | **Kassenwart** | Mieteingänge | am 6.: Soll/Ist je Mieter, Entwurf einer Zahlungserinnerung bei Rückstand |
+
+Zusätzlich zum Zeitplan kann der Vermieter jederzeit alles auf einmal anstoßen: „HusKI, jetzt alles erledigen“, `/jetzt` oder der Knopf „Alles jetzt erledigen“ im Dashboard. Dabei holen zuerst Postbote und Kassenwart die Quellen, die Bank mit TAN-Bestätigung durch den Vermieter, danach arbeiten die übrigen Agenten. Einzelne Agenten startet der Knopf „Jetzt starten“ in der Agenten-Ansicht. Bei der Einrichtung einmal kurz erwähnen.
 | **Fristenwächter** | Fristen, Pflichten & Mietrecht | montags: Fristen der nächsten 30 Tage, WEG-Beschlüsse; monatlich Rauchmelder, Heizkosten/CO₂, Verkehrssicherung und Neuerungen im Mietrecht (Skills `betreiberpflichten`, `weg-verwaltung`, `mietrecht-aktuell`) |
 | **Hausmeister** | Instandhaltung | bei Meldung und monatlich: Schäden, Wartungen, Prüftermine (Skill `instandhaltung`) |
 | **Mieterbetreuer** | Korrespondenz | bei Mieterpost: Antwortentwurf (Skill `mieter-korrespondenz`), nie ohne Freigabe |

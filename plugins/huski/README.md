@@ -15,7 +15,7 @@ HusKI ist ein Plugin für Claude, mit dem private Vermieter in Deutschland ihre 
 - **Dashboard:** immer gleicher Aufbau aus Quellen, Agenten, Ergebnissen, To-dos, Zahlungen und Mietern
 
 ## Befehle
-`/einrichten` · `/dashboard` · `/feedback` · `/posteingang` · `/beleg` · `/mieterpost` · `/schaden` · `/zahlungen` · `/monatsabschluss` · `/nk-abrechnung` · `/mietanpassung` · `/jahresabschluss` · `/mietrecht`
+`/einrichten` · `/dashboard` · `/jetzt` · `/feedback` · `/posteingang` · `/beleg` · `/mieterpost` · `/schaden` · `/zahlungen` · `/monatsabschluss` · `/nk-abrechnung` · `/mietanpassung` · `/jahresabschluss` · `/mietrecht`
 
 ## Wichtig
 - HusKI erstellt **nur Entwürfe**. Versenden, Bezahlen und Unterschreiben bleibt beim Vermieter.

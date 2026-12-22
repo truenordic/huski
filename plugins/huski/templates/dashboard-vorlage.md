@@ -228,6 +228,7 @@ a.row{color:inherit;text-decoration:none;cursor:pointer}a.row:hover{background:v
 .opb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:4px}.opb .mut{font-size:12.5px}
 .ob{display:inline-flex;align-items:center;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:600;text-decoration:none;color:var(--ink)}
 .ob:hover{border-color:var(--fjord)}.ob.pri{background:var(--fjord);border-color:var(--fjord);color:#fff}
+.runall{color:var(--fjord);font-weight:600;text-decoration:none;white-space:nowrap}.runall:hover{text-decoration:underline}
 .chip.good{background:var(--good-soft);color:var(--good)}
 .big em.off{font-style:normal;color:var(--crit);font-weight:600}.big .lz{display:block;font-size:12.5px;color:var(--muted);margin-top:4px}
 .tasks{padding:4px 16px}.tk{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--line)}.tasks .tk:first-child{border-top:0}
@@ -2287,7 +2288,7 @@ function renderMain(){
   </header>
   <section class="sec enter"><div class="sechead"><h2>${esc(D.bilanz.zeitraum)} · für Sie erledigt</h2><small>${obj==='alle'?'alle Objekte':esc(O(obj).kurzname)}</small></div><div class="bil">
     <div class="s"><b>${B.dokumente}</b><span>Dokumente zugeordnet</span></div><div class="s"><b>${B.buchungen}</b><span>Buchungen erfasst</span></div><div class="s"><b>${B.entwuerfe}</b><span>Entwürfe geschrieben</span></div><div class="s"><b>${(B.minuten_gespart/60).toLocaleString('de-DE',{maximumFractionDigits:1})} Std.</b><span>Zeit gespart (geschätzt)</span></div></div></section>
-  <section class="sec"><div class="sechead"><h2>So arbeitet HusKI für Sie</h2><small>${aktiv} von ${D.agenten.length} Agenten aktiv</small></div>
+  <section class="sec"><div class="sechead"><h2>So arbeitet HusKI für Sie</h2><small>${aktiv} von ${D.agenten.length} Agenten aktiv · <a class="runall" target="_blank" rel="noopener" href="${cl('/jetzt – HusKI, jetzt alles erledigen'+(obj!=='alle'?' (nur '+O(obj).kurzname+')':'')+'.')}">▶ Alles jetzt erledigen</a></small></div>
         <div class="card flow" id="flow"><svg class="net" id="net"></svg>
           <div class="cols" id="cols">
             <div class="colm"><div class="cap">Quellen</div>${D.quellen.map(q=>{const ok=q.status==='aktiv';return `<button class="node ${ok?'':'off'}" data-n="q:${esc(q.name)}">${icon(q.art)}<span class="nl">${esc(q.name)}<span class="qst ${ok?'':'pend'}" style="margin:3px 0 0">${ok?'<span class="dot good"></span>aktiv':LAT+'ausstehend'}</span></span></button>`}).join('')}</div>
@@ -2349,7 +2350,7 @@ function detail(){
   if(t==='a'){const a=D.agenten.find(x=>x.name===k)||{};const offen=objs().flatMap(o=>o.aufgaben.map(x=>({...x,objekt:o.id}))).filter(x=>x.agent===a.name&&fit(x));
     return `<div class="eyebrow">Agent · ${esc(a.rolle)}</div><h3 style="display:flex;align-items:center;gap:12px">${aic(a.icon,30)}${esc(a.name)}</h3><p class="lead">${a.status==='aktiv'?'Aktiv':'Geplant'} · ${a.braucht_computer?'braucht Ihren Computer':'läuft in der Cloud'} · ${esc(AS(a).ergebnis)}</p>
     <div class="eyebrow" style="margin-top:6px">Routineaufgaben</div><ul class="steps">${a.aufgaben.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
-    <div class="eyebrow" style="margin:16px 0 4px">Offene Vorgänge</div>${rows(offen.map(x=>({...x,datum:x.faellig})))}<div class="eyebrow" style="margin:16px 0 4px">Terminierung</div><p class="lead" style="margin:0">${esc(a.zeitplan||a.rhythmus)} · nächster Lauf ${nl(a.naechster_lauf)}${AS(a).zuletzt?' · zuletzt '+esc(AS(a).zuletzt):''}</p>`}
+    <div class="eyebrow" style="margin:16px 0 4px">Offene Vorgänge</div>${rows(offen.map(x=>({...x,datum:x.faellig})))}<div class="eyebrow" style="margin:16px 0 4px">Terminierung</div><p class="lead" style="margin:0">${esc(a.zeitplan||a.rhythmus)} · nächster Lauf ${nl(a.naechster_lauf)}${AS(a).zuletzt?' · zuletzt '+esc(AS(a).zuletzt):''}</p><p style="margin:14px 0 0"><a class="ob pri" target="_blank" rel="noopener" href="${cl('HusKI: Agent '+a.name+' jetzt einmal außer der Reihe ausführen'+(obj!=='alle'?' (nur '+O(obj).kurzname+')':'')+'.')}">▶ Jetzt starten</a></p>`}
   const E=D.ergebnisse[k],L=(E.eintraege||[]).filter(fit);
   let h=`<div class="eyebrow">Ergebnis</div><h3>${esc(E.name)}</h3><p class="lead">${esc(E.unter)}</p>`;
   if(k==='entwuerfe'){const done=e=>e.status==='erledigt'||(!!e.antwort&&e.offen!==true);const op=L.filter(e=>!done(e)).sort((a,b)=>(stc(a.status)==='warn'?0:1)-(stc(b.status)==='warn'?0:1)||(b.datum||'').localeCompare(a.datum||'')),dn=L.filter(done).sort((a,b)=>(b.datum||'').localeCompare(a.datum||''));
