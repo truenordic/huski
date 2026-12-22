@@ -6,6 +6,12 @@ Gesamtlauf „Jetzt alles erledigen“. Der Vermieter sitzt gerade am Rechner un
 
 Zuerst den Skill `huski-grundregeln` befolgen. Die geplanten Aufgaben bleiben unverändert; dieser Lauf kommt nur zusätzlich.
 
+**Live-Status melden (ab 0.9.24):** Das Dashboard zeigt während des Laufs, wer gerade arbeitet. Dafür schreibt der Lauf seinen Stand in die Datenbank des Dashboard-Artefakts (Slug aus `dashboard.json` → `artefakt.slug`), mit `db_write` auf das Dokument `laeufe/<lauf-id>` (lauf-id = Startzeit, z. B. `2026-12-22T1550`):
+`{"zustand": "laeuft|wartet|fertig|fehler", "schritt": "Schritt 1 von 3", "text": "Postbote holt die Post", "agenten": {"Postbote": "laeuft", "Kassenwart": "offen", …}, "aktualisiert": "<jetzt, ISO mit Zeitzone>"}`
+- Am Start einmal mit `set` anlegen (alle acht Agenten auf `offen`, die nicht laufen sollen auf `fertig` weglassen), danach bei jedem Agentenwechsel mit `merge` und der Version aus dem letzten Schreiben aktualisieren: der laufende Agent `laeuft`, erledigte `fertig`, bei TAN-Wartezeit Kassenwart `wartet` und `zustand: "wartet"` mit Text „Bitte TAN in der Banking-App bestätigen“.
+- Am Ende `zustand: "fertig"` (bzw. `fehler`) und als `text` die Uhrzeit und das Wichtigste in einem Satz.
+- Keine Mieternamen, Beträge oder Kontodaten in diese Meldungen. Scheitert das Schreiben (Werkzeug fehlt, Artefakt ohne Datenbank), den Lauf trotzdem fortsetzen; der Status ist nur eine Anzeige.
+
 **Stufe 1 – Quellen einsammeln (zuerst, nacheinander):**
 1. **Postbote:** Skill `posteingang` ausführen (Postfach, Eingangsadresse mit `post_abholen`, Ordner `_Eingang`).
 2. **Kassenwart, Bankteil:** Wenn eine Bankanbindung verbunden ist, jetzt anmelden. Verlangt die Bank eine TAN, den Vermieter im Chat bitten, sie in seiner Banking-App zu bestätigen, und bis zu 5 Minuten warten. Passwörter oder TAN nie selbst eingeben oder erfragen. Umsätze lesen, danach abmelden. Ohne Bankanbindung oder wenn die Anmeldung scheitert: vorhandene Kontoauszüge (PDF/CSV) in `04_Buchhaltung/<Jahr>/` nehmen und im Bericht sagen, dass die Bank nicht abgefragt wurde.

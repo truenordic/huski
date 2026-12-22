@@ -7,7 +7,7 @@ Diese Datei enthält die feste HTML-Vorlage des HusKI-Dashboards. Verwendung: de
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="huski-vorlage" content="0.9.23">
+<meta name="huski-vorlage" content="0.9.24">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>HusKI · Übersicht</title>
 <meta name="claude:search" content="Vermieter-Dashboard von HusKI für mehrere Immobilien. Zeigt Quellen, acht Agenten und deren Ergebnisse als animierten Fluss, eine Monatsbilanz, ein Live-Protokoll, offene Punkte, WEG-Beschlüsse und Mieteingänge, mit Auswahl nach Objekt und Mietvertrag und einem Knopf Frag HusKI. Im True-Nordic-Design.">
@@ -229,6 +229,15 @@ a.row{color:inherit;text-decoration:none;cursor:pointer}a.row:hover{background:v
 .ob{display:inline-flex;align-items:center;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:600;text-decoration:none;color:var(--ink)}
 .ob:hover{border-color:var(--fjord)}.ob.pri{background:var(--fjord);border-color:var(--fjord);color:#fff}
 .runwrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:flex-end}.ob.runall{padding:9px 18px;font-size:14px;white-space:nowrap;box-shadow:0 6px 16px -8px rgba(0,135,106,.7)}.ob.runall:hover{filter:brightness(1.08)}
+@keyframes lvb{0%,100%{opacity:1}50%{opacity:.25}}
+.node.agent.lv-run .dot{background:#f5b301!important;box-shadow:0 0 0 4px rgba(245,179,1,.3)!important;animation:lvb 1s ease-in-out infinite!important}
+.node.agent.lv-wait .dot{background:#f07c00!important;box-shadow:0 0 0 4px rgba(240,124,0,.3)!important;animation:lvb .7s ease-in-out infinite!important}
+.node.agent.lv-err .dot{background:#d64545!important;animation:none!important}
+.node.agent.lv-run,.node.agent.lv-wait{border-color:#f5b301!important}
+.node.agent .lvt{font-weight:600}.node.agent.lv-wait .lvt{color:#b35900}.node.agent.lv-err .lvt{color:#b32d2d}
+.ob.runall.lv-run{background:#f5b301;border-color:#f5b301;color:#0c1029;animation:lvb 1.6s ease-in-out infinite}
+#livebar{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:60;max-width:min(92vw,640px);padding:11px 18px;border-radius:999px;font:600 14px/1.35 'Schibsted Grotesk',system-ui,sans-serif;color:#0c1029;background:#fff6d6;border:1px solid #f5b301;box-shadow:0 10px 30px -12px rgba(12,16,41,.45)}
+#livebar.wait{background:#ffe9d1;border-color:#f07c00}#livebar.ok{background:#e3f8f0;border-color:#04d9a6}#livebar.err{background:#fde3e3;border-color:#d64545}
 .chip.good{background:var(--good-soft);color:var(--good)}
 .big em.off{font-style:normal;color:var(--crit);font-weight:600}.big .lz{display:block;font-size:12.5px;color:var(--muted);margin-top:4px}
 .tasks{padding:4px 16px}.tk{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--line)}.tasks .tk:first-child{border-top:0}
@@ -2199,9 +2208,30 @@ const OPEN=new Set();
 const cl=q=>'https://claude.ai/new?q='+encodeURIComponent(q);
 let MCP=null;try{if(window.claude&&window.claude.use)window.claude.use('mcp').then(m=>{MCP=m}).catch(()=>{})}catch(e){}
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-fire]');if(!b||!MCP)return;e.preventDefault();e.stopPropagation();if(b.dataset.busy)return;b.dataset.busy='1';const old=b.textContent;b.textContent='Startet …';
- try{const inp={trigger_id:b.dataset.fire};if(b.dataset.fireText)inp.text=b.dataset.fireText;await MCP.callTool('Claude Code Remote','fire_trigger',inp);b.textContent='✓ Gestartet – Bericht kommt als Nachricht'}
+ try{const inp={trigger_id:b.dataset.fire};if(b.dataset.fireText)inp.text=b.dataset.fireText;await MCP.callTool('Claude Code Remote','fire_trigger',inp);b.textContent='✓ Gestartet – Bericht kommt als Nachricht';setTimeout(pollRuns,4000)}
  catch(err){b.textContent='Direktstart nicht möglich – öffne Claude';window.open(b.href,'_blank','noopener')}
  setTimeout(()=>{b.textContent=old;delete b.dataset.busy},7000)},true);
+/* Live-Status (ab 0.9.24): Lauf-Zustand der geplanten Aufgaben + Schrittmeldungen des Gesamtlaufs */
+const RUN={},LBL={laeuft:'läuft …',wartet:'wartet auf Sie',fertig:'fertig',fehler:'Fehler'};let LIVE=null;
+function trigState(id){const r=RUN[id];if(!r)return null;if(/PENDING|RUNNING|QUEUED|STARTING/.test(r.status))return'laeuft';if(/FAIL|ERROR|CANCEL/.test(r.status)&&r.fired_at&&Date.now()-Date.parse(r.fired_at)<6*3600e3)return'fehler';return null}
+function liveActive(){return LIVE&&LIVE.zustand&&LIVE.aktualisiert&&Date.now()-Date.parse(LIVE.aktualisiert)<45*60e3}
+function agentState(a){const g=liveActive()&&LIVE.agenten?LIVE.agenten[a.name]:null;if(g&&g!=='offen')return g;return a.trigger_id?trigState(a.trigger_id):null}
+function applyLive(){try{
+ const gl=D.gesamtlauf_trigger?trigState(D.gesamtlauf_trigger):null,lv=liveActive()?LIVE.zustand:null,running=gl==='laeuft'||lv==='laeuft'||lv==='wartet';
+ document.querySelectorAll('.node.agent[data-n^="a:"]').forEach(n=>{const a=D.agenten.find(x=>'a:'+x.name===n.dataset.n);if(!a)return;const st=agentState(a);n.classList.toggle('lv-run',st==='laeuft');n.classList.toggle('lv-wait',st==='wartet');n.classList.toggle('lv-err',st==='fehler');n.classList.toggle('lv-done',st==='fertig'&&running);
+  let t=n.querySelector('.lvt');if(st&&!(st==='fertig'&&!running)){if(!t){t=document.createElement('span');t.className='lvt';n.querySelector('.ar')?.appendChild(t)}t.textContent=' · '+LBL[st]}else if(t)t.remove()});
+ document.querySelectorAll('.runall').forEach(b=>{if(b.dataset.busy)return;b.classList.toggle('lv-run',running);b.textContent=running?'⏳ Läuft …':'▶ Alles jetzt erledigen'});
+ let bar=document.getElementById('livebar');const show=running||(liveActive()&&(lv==='fertig'||lv==='fehler'));
+ if(show){if(!bar){bar=document.createElement('div');bar.id='livebar';bar.setAttribute('role','status');document.body.appendChild(bar)}
+  const txt=liveActive()?(LIVE.text||''):'',sch=liveActive()&&LIVE.schritt?LIVE.schritt+' · ':'';
+  bar.className=lv==='fertig'?'ok':lv==='fehler'?'err':lv==='wartet'?'wait':'run';
+  bar.textContent=(lv==='fertig'?'✓ HusKI ist fertig · ':lv==='fehler'?'Gesamtlauf mit Fehler · ':'HusKI arbeitet · ')+sch+(txt||'Post und Konto werden geholt …')}
+ else if(bar)bar.remove()}catch(e){}}
+async function pollRuns(){if(!MCP||document.hidden)return;try{const r=await MCP.callTool('Claude Code Remote','list_triggers',{limit:100});let p=r&&r.payload;if(!p||!p.data){const c=(r&&r.content||[]).find(x=>x.type==='text');if(c)try{p=JSON.parse(c.text)}catch(e){}}
+ (p&&p.data||[]).forEach(t=>{if(t.last_run)RUN[t.id]=t.last_run});applyLive()}catch(e){}}
+(async()=>{try{if(!(window.claude&&window.claude.use))return;const db=await window.claude.use('db');if(db)db.collection('laeufe').orderBy('aktualisiert','desc').limit(1).onSnapshot(q=>{LIVE=q.docs&&q.docs[0]?q.docs[0].data():null;applyLive()},()=>{})}catch(e){}})();
+setInterval(()=>{if(MCP)pollRuns()},15000);setInterval(applyLive,2000);setTimeout(()=>{if(MCP)pollRuns()},3000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&MCP)pollRuns()});
 const prio=x=>(isDone(x.k)?9:0)+(days(x.d)<0?0:x.c==='warn'?1:x.l==='Frist'&&days(x.d)<=14?1:2)+days(x.d)/10000;
 function opBtns(x){if(x.fb)return `<a class="ob pri" target="_blank" rel="noopener" href="${FBURL}">🎙 Feedback starten</a><a class="ob" target="_blank" rel="noopener" href="${cl('HusKI: Erinnere mich in einer Woche noch einmal an das Feedback für True Nordic.')}">Später</a>`;const obn=x.o&&O(x.o)?O(x.o).kurzname:'',ref=`„${x.t}“${obn?' ('+obn+')':''}`;return isDone(x.k)
   ?`<button class="ob" data-undo="${esc(x.k)}">Rückgängig</button><span class="mut">HusKI trägt es beim nächsten Speichern ein.</span>`

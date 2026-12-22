@@ -178,3 +178,7 @@ Grundsatz: nordisch ehrlich. Nur zeigen, was wirklich passiert ist; keine erfund
 - Jeder Agent in `agenten[]` trägt `trigger_id` (Kennung seiner geplanten Aufgabe, `trig_…`), oben steht `gesamtlauf_trigger` (geplante Aufgabe „HusKI Gesamtlauf – <Objekt>“ ohne Zeitplan, nur auf Knopfdruck, Ablauf wie Befehl `/jetzt`).
 - Damit die Knöpfe „Alles jetzt erledigen“ und „Jetzt starten“ die Aufgaben direkt starten, braucht das Dashboard-Artefakt die Fähigkeit `mcp` mit dem Konnektor „Claude Code Remote“ und dem Werkzeug `fire_trigger`. Gesamterklärung beim Artefakt: `{"sample":{}, "mcp":{"servers":[{"server":"Claude Code Remote","tools":["fire_trigger"]}]}}` (erst erklären, dann veröffentlichen). Beim ersten Klick fragt Claude den Vermieter einmal um Erlaubnis.
 - Fehlen Kennung oder Fähigkeit, öffnen die Knöpfe wie bisher Claude mit dem fertigen Befehl.
+
+
+## Live-Status (ab Vorlage 0.9.24)
+Das Dashboard fragt alle 15 Sekunden mit `list_triggers` ab, welche geplanten Aufgaben gerade laufen: Die Lampe des Agenten blinkt gelb, rot bei Fehler, der Knopf zeigt „Läuft …“. Den Schritt im Gesamtlauf liest es aus der Sammlung `laeufe` der Artefakt-Datenbank (siehe `/jetzt`). Dafür muss das Artefakt erklären: `{"sample":{}, "db":{}, "mcp":{"servers":[{"server":"Claude Code Remote","tools":["fire_trigger","list_triggers"]}]}}`. Fehlt eine Fähigkeit, zeigt die Seite einfach keinen Live-Status.
