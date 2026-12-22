@@ -7,7 +7,7 @@ Diese Datei enthält die feste HTML-Vorlage des HusKI-Dashboards. Verwendung: de
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="huski-vorlage" content="0.9.24">
+<meta name="huski-vorlage" content="0.9.25">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>HusKI · Übersicht</title>
 <meta name="claude:search" content="Vermieter-Dashboard von HusKI für mehrere Immobilien. Zeigt Quellen, acht Agenten und deren Ergebnisse als animierten Fluss, eine Monatsbilanz, ein Live-Protokoll, offene Punkte, WEG-Beschlüsse und Mieteingänge, mit Auswahl nach Objekt und Mietvertrag und einem Knopf Frag HusKI. Im True-Nordic-Design.">
@@ -2207,10 +2207,13 @@ function isDone(k){const m=marks();return m[k]&&m[k]===D.stand}
 const OPEN=new Set();
 const cl=q=>'https://claude.ai/new?q='+encodeURIComponent(q);
 let MCP=null;try{if(window.claude&&window.claude.use)window.claude.use('mcp').then(m=>{MCP=m}).catch(()=>{})}catch(e){}
-document.addEventListener('click',async e=>{const b=e.target.closest('[data-fire]');if(!b||!MCP)return;e.preventDefault();e.stopPropagation();if(b.dataset.busy)return;b.dataset.busy='1';const old=b.textContent;b.textContent='Startet …';
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-fire]');if(!b)return;const canUse=!!(window.claude&&window.claude.use);if(!MCP&&!canUse)return;e.preventDefault();e.stopPropagation();if(b.dataset.busy)return;
+ if(!MCP){b.textContent='Verbinde …';try{MCP=await Promise.race([window.claude.use('mcp'),new Promise(r=>setTimeout(()=>r(null),5000))])}catch(x){MCP=null}if(!MCP){b.textContent='Direktstart nicht verfügbar – Seite neu laden';setTimeout(applyLive,6000);return}}
+ if(trigState(b.dataset.fire)==='laeuft'){const t=b.textContent;b.textContent='Läuft bereits – bitte warten, bis er fertig ist';b.dataset.busy='1';setTimeout(()=>{b.textContent=t;delete b.dataset.busy;applyLive()},5000);return}
+ b.dataset.busy='1';const old=b.textContent;b.textContent='Startet …';
  try{const inp={trigger_id:b.dataset.fire};if(b.dataset.fireText)inp.text=b.dataset.fireText;await MCP.callTool('Claude Code Remote','fire_trigger',inp);b.textContent='✓ Gestartet – Bericht kommt als Nachricht';setTimeout(pollRuns,4000)}
- catch(err){b.textContent='Direktstart nicht möglich – öffne Claude';window.open(b.href,'_blank','noopener')}
- setTimeout(()=>{b.textContent=old;delete b.dataset.busy},7000)},true);
+ catch(err){b.textContent='Start nicht bestätigt – Status wird geprüft …';setTimeout(pollRuns,3000)}
+ setTimeout(()=>{b.textContent=old;delete b.dataset.busy;applyLive()},7000)},true);
 /* Live-Status (ab 0.9.24): Lauf-Zustand der geplanten Aufgaben + Schrittmeldungen des Gesamtlaufs */
 const RUN={},LBL={laeuft:'läuft …',wartet:'wartet auf Sie',fertig:'fertig',fehler:'Fehler'};let LIVE=null;
 function trigState(id){const r=RUN[id];if(!r)return null;if(/PENDING|RUNNING|QUEUED|STARTING/.test(r.status))return'laeuft';if(/FAIL|ERROR|CANCEL/.test(r.status)&&r.fired_at&&Date.now()-Date.parse(r.fired_at)<6*3600e3)return'fehler';return null}
