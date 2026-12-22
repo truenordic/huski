@@ -7,7 +7,7 @@ Diese Datei enthält die feste HTML-Vorlage des HusKI-Dashboards. Verwendung: de
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="huski-vorlage" content="0.9.22">
+<meta name="huski-vorlage" content="0.9.23">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>HusKI · Übersicht</title>
 <meta name="claude:search" content="Vermieter-Dashboard von HusKI für mehrere Immobilien. Zeigt Quellen, acht Agenten und deren Ergebnisse als animierten Fluss, eine Monatsbilanz, ein Live-Protokoll, offene Punkte, WEG-Beschlüsse und Mieteingänge, mit Auswahl nach Objekt und Mietvertrag und einem Knopf Frag HusKI. Im True-Nordic-Design.">
@@ -2197,6 +2197,11 @@ function setMark(k,v){try{const m=marks();if(v)m[k]=D.stand;else delete m[k];loc
 function isDone(k){const m=marks();return m[k]&&m[k]===D.stand}
 const OPEN=new Set();
 const cl=q=>'https://claude.ai/new?q='+encodeURIComponent(q);
+let MCP=null;try{if(window.claude&&window.claude.use)window.claude.use('mcp').then(m=>{MCP=m}).catch(()=>{})}catch(e){}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-fire]');if(!b||!MCP)return;e.preventDefault();e.stopPropagation();if(b.dataset.busy)return;b.dataset.busy='1';const old=b.textContent;b.textContent='Startet …';
+ try{const inp={trigger_id:b.dataset.fire};if(b.dataset.fireText)inp.text=b.dataset.fireText;await MCP.callTool('Claude Code Remote','fire_trigger',inp);b.textContent='✓ Gestartet – Bericht kommt als Nachricht'}
+ catch(err){b.textContent='Direktstart nicht möglich – öffne Claude';window.open(b.href,'_blank','noopener')}
+ setTimeout(()=>{b.textContent=old;delete b.dataset.busy},7000)},true);
 const prio=x=>(isDone(x.k)?9:0)+(days(x.d)<0?0:x.c==='warn'?1:x.l==='Frist'&&days(x.d)<=14?1:2)+days(x.d)/10000;
 function opBtns(x){if(x.fb)return `<a class="ob pri" target="_blank" rel="noopener" href="${FBURL}">🎙 Feedback starten</a><a class="ob" target="_blank" rel="noopener" href="${cl('HusKI: Erinnere mich in einer Woche noch einmal an das Feedback für True Nordic.')}">Später</a>`;const obn=x.o&&O(x.o)?O(x.o).kurzname:'',ref=`„${x.t}“${obn?' ('+obn+')':''}`;return isDone(x.k)
   ?`<button class="ob" data-undo="${esc(x.k)}">Rückgängig</button><span class="mut">HusKI trägt es beim nächsten Speichern ein.</span>`
@@ -2288,7 +2293,7 @@ function renderMain(){
   </header>
   <section class="sec enter"><div class="sechead"><h2>${esc(D.bilanz.zeitraum)} · für Sie erledigt</h2><small>${obj==='alle'?'alle Objekte':esc(O(obj).kurzname)}</small></div><div class="bil">
     <div class="s"><b>${B.dokumente}</b><span>Dokumente zugeordnet</span></div><div class="s"><b>${B.buchungen}</b><span>Buchungen erfasst</span></div><div class="s"><b>${B.entwuerfe}</b><span>Entwürfe geschrieben</span></div><div class="s"><b>${(B.minuten_gespart/60).toLocaleString('de-DE',{maximumFractionDigits:1})} Std.</b><span>Zeit gespart (geschätzt)</span></div></div></section>
-  <section class="sec"><div class="sechead"><h2>So arbeitet HusKI für Sie</h2><span class="runwrap"><small>${aktiv} von ${D.agenten.length} Agenten aktiv</small><a class="ob pri runall" target="_blank" rel="noopener" href="${cl('/jetzt – HusKI, jetzt alles erledigen'+(obj!=='alle'?' (nur '+O(obj).kurzname+')':'')+'.')}" title="Alle Agenten jetzt einmal ausführen: erst Post und Konto, dann der Rest">▶ Alles jetzt erledigen</a></span></div>
+  <section class="sec"><div class="sechead"><h2>So arbeitet HusKI für Sie</h2><span class="runwrap"><small>${aktiv} von ${D.agenten.length} Agenten aktiv</small><a class="ob pri runall"${D.gesamtlauf_trigger?` data-fire="${esc(D.gesamtlauf_trigger)}"${obj!=='alle'?` data-fire-text="Nur Objekt ${esc(O(obj).kurzname)} bearbeiten."`:''}`:''} target="_blank" rel="noopener" href="${cl('/jetzt – HusKI, jetzt alles erledigen'+(obj!=='alle'?' (nur '+O(obj).kurzname+')':'')+'.')}" title="Alle Agenten jetzt einmal ausführen: erst Post und Konto, dann der Rest">▶ Alles jetzt erledigen</a></span></div>
         <div class="card flow" id="flow"><svg class="net" id="net"></svg>
           <div class="cols" id="cols">
             <div class="colm"><div class="cap">Quellen</div>${D.quellen.map(q=>{const ok=q.status==='aktiv';return `<button class="node ${ok?'':'off'}" data-n="q:${esc(q.name)}">${icon(q.art)}<span class="nl">${esc(q.name)}<span class="qst ${ok?'':'pend'}" style="margin:3px 0 0">${ok?'<span class="dot good"></span>aktiv':LAT+'ausstehend'}</span></span></button>`}).join('')}</div>
@@ -2350,7 +2355,7 @@ function detail(){
   if(t==='a'){const a=D.agenten.find(x=>x.name===k)||{};const offen=objs().flatMap(o=>o.aufgaben.map(x=>({...x,objekt:o.id}))).filter(x=>x.agent===a.name&&fit(x));
     return `<div class="eyebrow">Agent · ${esc(a.rolle)}</div><h3 style="display:flex;align-items:center;gap:12px">${aic(a.icon,30)}${esc(a.name)}</h3><p class="lead">${a.status==='aktiv'?'Aktiv':'Geplant'} · ${a.braucht_computer?'braucht Ihren Computer':'läuft in der Cloud'} · ${esc(AS(a).ergebnis)}</p>
     <div class="eyebrow" style="margin-top:6px">Routineaufgaben</div><ul class="steps">${a.aufgaben.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
-    <div class="eyebrow" style="margin:16px 0 4px">Offene Vorgänge</div>${rows(offen.map(x=>({...x,datum:x.faellig})))}<div class="eyebrow" style="margin:16px 0 4px">Terminierung</div><p class="lead" style="margin:0">${esc(a.zeitplan||a.rhythmus)} · nächster Lauf ${nl(a.naechster_lauf)}${AS(a).zuletzt?' · zuletzt '+esc(AS(a).zuletzt):''}</p><p style="margin:14px 0 0"><a class="ob pri" target="_blank" rel="noopener" href="${cl('HusKI: Agent '+a.name+' jetzt einmal außer der Reihe ausführen'+(obj!=='alle'?' (nur '+O(obj).kurzname+')':'')+'.')}">▶ Jetzt starten</a></p>`}
+    <div class="eyebrow" style="margin:16px 0 4px">Offene Vorgänge</div>${rows(offen.map(x=>({...x,datum:x.faellig})))}<div class="eyebrow" style="margin:16px 0 4px">Terminierung</div><p class="lead" style="margin:0">${esc(a.zeitplan||a.rhythmus)} · nächster Lauf ${nl(a.naechster_lauf)}${AS(a).zuletzt?' · zuletzt '+esc(AS(a).zuletzt):''}</p><p style="margin:14px 0 0"><a class="ob pri"${a.trigger_id?` data-fire="${esc(a.trigger_id)}"`:''} target="_blank" rel="noopener" href="${cl('HusKI: Agent '+a.name+' jetzt einmal außer der Reihe ausführen'+(obj!=='alle'?' (nur '+O(obj).kurzname+')':'')+'.')}">▶ Jetzt starten</a></p>`}
   const E=D.ergebnisse[k],L=(E.eintraege||[]).filter(fit);
   let h=`<div class="eyebrow">Ergebnis</div><h3>${esc(E.name)}</h3><p class="lead">${esc(E.unter)}</p>`;
   if(k==='entwuerfe'){const done=e=>e.status==='erledigt'||(!!e.antwort&&e.offen!==true);const op=L.filter(e=>!done(e)).sort((a,b)=>(stc(a.status)==='warn'?0:1)-(stc(b.status)==='warn'?0:1)||(b.datum||'').localeCompare(a.datum||'')),dn=L.filter(done).sort((a,b)=>(b.datum||'').localeCompare(a.datum||''));
