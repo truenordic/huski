@@ -1,7 +1,7 @@
 {
   "name": "huski",
   "displayName": "HusKI",
-  "version": "0.9.28",
+  "version": "0.9.29",
   "description": "HusKI – der kluge Helfer für Ihr Haus. Verwaltet vermietete Wohn- und Gewerbeimmobilien in Deutschland: Belege, Mieterpost, Zahlungseingänge, Nebenkosten, Fristen, Instandhaltung und Anlage V. Erstellt nur Entwürfe, Sie geben frei.",
   "author": {
     "name": "True Nordic UG (haftungsbeschränkt)",
@@ -20,6 +20,7 @@
     "deutschland"
   ],
   "repository": "https://github.com/truenordic/huski",
+  "icon": "./.claude-plugin/icon.png",
   "privacyPolicyUrl": "https://truenordic.de/datenschutz.html",
   "termsOfServiceUrl": "https://truenordic.de/agb.html",
   "documentationUrl": "https://github.com/truenordic/huski/blob/main/plugins/huski/README.md",
