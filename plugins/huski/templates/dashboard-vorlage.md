@@ -7,7 +7,7 @@ Diese Datei enthält die feste HTML-Vorlage des HusKI-Dashboards. Verwendung: de
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="huski-vorlage" content="0.9.21">
+<meta name="huski-vorlage" content="0.9.22">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>HusKI · Übersicht</title>
 <meta name="claude:search" content="Vermieter-Dashboard von HusKI für mehrere Immobilien. Zeigt Quellen, acht Agenten und deren Ergebnisse als animierten Fluss, eine Monatsbilanz, ein Live-Protokoll, offene Punkte, WEG-Beschlüsse und Mieteingänge, mit Auswahl nach Objekt und Mietvertrag und einem Knopf Frag HusKI. Im True-Nordic-Design.">
@@ -228,7 +228,7 @@ a.row{color:inherit;text-decoration:none;cursor:pointer}a.row:hover{background:v
 .opb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:4px}.opb .mut{font-size:12.5px}
 .ob{display:inline-flex;align-items:center;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:600;text-decoration:none;color:var(--ink)}
 .ob:hover{border-color:var(--fjord)}.ob.pri{background:var(--fjord);border-color:var(--fjord);color:#fff}
-.runall{color:var(--fjord);font-weight:600;text-decoration:none;white-space:nowrap}.runall:hover{text-decoration:underline}
+.runwrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:flex-end}.ob.runall{padding:9px 18px;font-size:14px;white-space:nowrap;box-shadow:0 6px 16px -8px rgba(0,135,106,.7)}.ob.runall:hover{filter:brightness(1.08)}
 .chip.good{background:var(--good-soft);color:var(--good)}
 .big em.off{font-style:normal;color:var(--crit);font-weight:600}.big .lz{display:block;font-size:12.5px;color:var(--muted);margin-top:4px}
 .tasks{padding:4px 16px}.tk{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--line)}.tasks .tk:first-child{border-top:0}
@@ -2288,7 +2288,7 @@ function renderMain(){
   </header>
   <section class="sec enter"><div class="sechead"><h2>${esc(D.bilanz.zeitraum)} · für Sie erledigt</h2><small>${obj==='alle'?'alle Objekte':esc(O(obj).kurzname)}</small></div><div class="bil">
     <div class="s"><b>${B.dokumente}</b><span>Dokumente zugeordnet</span></div><div class="s"><b>${B.buchungen}</b><span>Buchungen erfasst</span></div><div class="s"><b>${B.entwuerfe}</b><span>Entwürfe geschrieben</span></div><div class="s"><b>${(B.minuten_gespart/60).toLocaleString('de-DE',{maximumFractionDigits:1})} Std.</b><span>Zeit gespart (geschätzt)</span></div></div></section>
-  <section class="sec"><div class="sechead"><h2>So arbeitet HusKI für Sie</h2><small>${aktiv} von ${D.agenten.length} Agenten aktiv · <a class="runall" target="_blank" rel="noopener" href="${cl('/jetzt – HusKI, jetzt alles erledigen'+(obj!=='alle'?' (nur '+O(obj).kurzname+')':'')+'.')}">▶ Alles jetzt erledigen</a></small></div>
+  <section class="sec"><div class="sechead"><h2>So arbeitet HusKI für Sie</h2><span class="runwrap"><small>${aktiv} von ${D.agenten.length} Agenten aktiv</small><a class="ob pri runall" target="_blank" rel="noopener" href="${cl('/jetzt – HusKI, jetzt alles erledigen'+(obj!=='alle'?' (nur '+O(obj).kurzname+')':'')+'.')}" title="Alle Agenten jetzt einmal ausführen: erst Post und Konto, dann der Rest">▶ Alles jetzt erledigen</a></span></div>
         <div class="card flow" id="flow"><svg class="net" id="net"></svg>
           <div class="cols" id="cols">
             <div class="colm"><div class="cap">Quellen</div>${D.quellen.map(q=>{const ok=q.status==='aktiv';return `<button class="node ${ok?'':'off'}" data-n="q:${esc(q.name)}">${icon(q.art)}<span class="nl">${esc(q.name)}<span class="qst ${ok?'':'pend'}" style="margin:3px 0 0">${ok?'<span class="dot good"></span>aktiv':LAT+'ausstehend'}</span></span></button>`}).join('')}</div>
