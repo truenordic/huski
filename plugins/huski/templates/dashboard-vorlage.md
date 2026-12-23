@@ -466,7 +466,18 @@ details.more>summary{cursor:pointer;color:var(--fjord);font-weight:600;padding:1
 .bri:last-child{padding-bottom:12px}
 .bri .bd{color:var(--muted)}.bri .bt small{color:var(--muted);font-size:13px;margin-left:8px}.bri .bmm{color:var(--muted)}
 @media(max-width:700px){.bhd{grid-template-columns:minmax(0,1fr) 86px}.bhd span:nth-child(2){display:none}.bmd>summary{grid-template-columns:minmax(0,1fr) 86px}.bmd>summary .bmm{display:none}.bri{grid-template-columns:40px minmax(0,1fr) 76px;padding-left:16px}.bri .bmm{display:none}.bri .bt small{display:block;margin:0}}
-.kv4b .kv{grid-template-columns:repeat(4,minmax(0,1fr))!important}@media(max-width:700px){.kv4b .kv{grid-template-columns:1fr 1fr!important}}</style>
+.kv4b .kv{grid-template-columns:repeat(4,minmax(0,1fr))!important}@media(max-width:700px){.kv4b .kv{grid-template-columns:1fr 1fr!important}}
+.bh .bhs{font-weight:600;margin-left:8px}.bh .bhs2{font-weight:400;font-size:14px;color:var(--muted);margin-left:8px}
+.fplain .ford2{background:none!important;border:0!important;border-radius:0!important;padding:0!important;margin:0!important}
+.fplain .ford2>.fh{display:none!important}
+.fplain .frh{text-transform:none!important;letter-spacing:0!important;font-size:13.5px!important;color:var(--muted)!important;border-bottom:1px solid #e2e7ed!important}
+.fplain .fr{border-bottom:1px solid #eef1f4!important}
+.fplain .frsum{border-top:1px solid #e2e7ed!important}
+.dv .mbars{height:200px!important;gap:10px!important;margin:8px 0 6px!important}
+.dv .mb .bb{gap:3px}
+.dv .mleg{margin-bottom:4px}
+.dv .mtab{margin-top:0}.dv .mtab tr:first-child td{border-top:1px solid #e2e7ed}
+@media(max-width:700px){.dv .mbars{height:150px!important;gap:3px!important}.dv .mb small{font-size:11.5px!important}}.mbj{margin-left:auto;border:1px solid #e2e7ed;background:#fff;border-radius:999px;padding:6px 14px;font-size:14px;font-weight:500;color:var(--ink);cursor:pointer}.mbj.on{background:var(--ink);color:#fff;border-color:var(--ink)}.mleg{display:flex;align-items:center;flex-wrap:wrap;gap:14px}.mtab td small{display:block;color:var(--muted);font-size:13px}</style>
 </head>
 <body>
 <!-- HusKI-Dashboard im Corporate Design von True Nordic. Feste Darstellung; Claude ersetzt nur den JSON-Inhalt im Daten-Block. -->
@@ -2633,15 +2644,15 @@ function detail(){
     const ms=[...new Set(L.map(e=>e.monat))].sort(),sum=(e,t)=>(e.posten||[]).filter(p=>p[2]===t).reduce((a,p)=>a+p[1],0);
     const per=ms.map(mk=>{const es=L.filter(e=>e.monat===mk);return {mk,es,ein:es.reduce((a,e)=>a+sum(e,'ein'),0),aus:es.reduce((a,e)=>a+sum(e,'aus'),0),erw:es.some(e=>e.status==='erwartet')}});
     const ei=per.reduce((a,x)=>a+x.ein,0),au=per.reduce((a,x)=>a+x.aus,0),mx=Math.max(1,...per.map(x=>Math.max(x.ein,x.aus)));
-    if(!selMon||!ms.includes(selMon))selMon=ms[ms.length-1];
+    if(!selMon||(selMon!=='jahr'&&!ms.includes(selMon)))selMon=ms[ms.length-1];const JA=selMon==='jahr';
     const kl=L.flatMap(e=>(e.zu_klaeren||[]).map(z=>({...z,monat:e.monat,objekt:e.objekt}))),fo=L.flatMap(e=>(e.forderungen||[]).map(z=>({...z,monat:e.monat,objekt:e.objekt}))).filter(z=>z.status!=='bezahlt');
-    const cur=per.find(x=>x.mk===selMon),MNs=mk=>new Date(mk+'-15').toLocaleDateString('de-DE',{month:'short'}).replace('.','');
-    const pl=t=>cur.es.flatMap(e=>(e.posten||[]).filter(p=>p[2]===t).map(p=>`<tr><td>${esc(p[0])}${obj==='alle'&&D.objekte.length>1?`<small>${esc(O(e.objekt).kurzname)}</small>`:''}</td><td>${t==='aus'?'− ':''}${eur(p[1])}</td></tr>`)).join('');
+    const cur=JA?{mk:'jahr',es:L,ein:ei,aus:au,erw:per.some(x=>x.erw)}:per.find(x=>x.mk===selMon),MNs=mk=>new Date(mk+'-15').toLocaleDateString('de-DE',{month:'short'}).replace('.','');
+    const pl=t=>{if(JA){const ag={};L.forEach(e=>(e.posten||[]).filter(p=>p[2]===t).forEach(p=>{const n=String(p[0]).replace(/\s+(Jan|Feb|Mär|Apr|Mai|Jun|Jul|Aug|Sep|Okt|Nov|Dez)\w*\.?(\s*\d{4})?$/i,'');(ag[n]=ag[n]||{s:0,c:0});ag[n].s+=p[1];ag[n].c++}));return Object.entries(ag).sort((a,b)=>b[1].s-a[1].s).map(([n,v])=>`<tr><td>${esc(n)}<small>${v.c} ${v.c===1?'Buchung':'Buchungen'}</small></td><td>${t==='aus'?'− ':''}${eur(v.s)}</td></tr>`).join('')}return cur.es.flatMap(e=>(e.posten||[]).filter(p=>p[2]===t).map(p=>`<tr><td>${esc(p[0])}${obj==='alle'&&D.objekte.length>1?`<small>${esc(O(e.objekt).kurzname)}</small>`:''}</td><td>${t==='aus'?'− ':''}${eur(p[1])}</td></tr>`)).join('')};
     return h+kv([['Einnahmen',eur(ei)],['Ausgaben',eur(au)],['Überschuss',eur(ei-au)]])
-      +(fo.length?`<details class="fodet" open><summary><span>Offene Forderungen: <b>${eur2(fo.reduce((a,z)=>a+z.betrag,0))}</b></span><span class="fot">Aufstellung nach Rechnung</span></summary>${FORD(fo)}</details>`:'')
+      +(fo.length?`<h4 class="bh">Offene Forderungen <span class="bhs">${eur2(fo.reduce((a,z)=>a+z.betrag,0))}</span></h4><div class="fplain">${FORD(fo)}</div>`:'')
       +(kl.length?`<div class="klar"><b>Zu klären · ${kl.length}</b>${kl.map(z=>`<div>${esc(z.titel)}<span>${MN(z.monat)}${obj==='alle'?' · '+esc(O(z.objekt).kurzname):''} · ${eur(z.betrag)}</span></div>`).join('')}</div>`:'')
-      +`<div class="mbars" role="list">${per.map(x=>`<button class="mb${x.mk===selMon?' on':''}${x.erw?' erw':''}" data-mon="${x.mk}" title="${MN(x.mk)}: ${eur(x.ein)} ein, ${eur(x.aus)} aus"><span class="bb"><i class="in" style="height:${x.ein/mx*100}%"></i><i class="out" style="height:${x.aus/mx*100}%"></i></span><small>${MNs(x.mk)}</small></button>`).join('')}</div><div class="mleg"><span><i class="in"></i>Einnahmen</span><span><i class="out"></i>Ausgaben</span><span>Monat antippen für Details</span></div>`
-      +`<table class="tb"><tr><td><b style="font-weight:600">${MN(selMon)} ${selMon.slice(0,4)}</b><small>${cur.erw?'noch nicht vollständig auf dem Konto':'laut Kontoauszug belegt'}</small></td><td></td></tr>${pl('ein')}${pl('aus')}<tr class="sum"><td>Saldo ${MN(selMon)}</td><td style="color:var(--${cur.ein-cur.aus<0?'crit':'good'})">${eur(cur.ein-cur.aus)}</td></tr></table>`}
+      +`<h4 class="bh">Einnahmen und Ausgaben je Monat</h4><div class="mbars" role="list">${per.map(x=>`<button class="mb${x.mk===selMon?' on':''}${x.erw?' erw':''}" data-mon="${x.mk}" title="${MN(x.mk)}: ${eur(x.ein)} ein, ${eur(x.aus)} aus"><span class="bb"><i class="in" style="height:${x.ein/mx*100}%"></i><i class="out" style="height:${x.aus/mx*100}%"></i></span><small>${MNs(x.mk)}</small></button>`).join('')}</div><div class="mleg"><span><i class="in"></i>Einnahmen</span><span><i class="out"></i>Ausgaben</span><span>Monat antippen für Details</span><button class="mbj ${JA?'on':''}" data-mon="jahr">Ganzes Jahr ansehen</button></div>`
+      +`<h4 class="bh">${JA?'Jahr '+ms[0].slice(0,4)+' kumuliert':MN(selMon)+' '+selMon.slice(0,4)} <span class="bhs2">${JA?MN(ms[0])+' bis '+MN(ms[ms.length-1])+(cur.erw?', Dezember noch nicht vollständig':''):cur.erw?'noch nicht vollständig auf dem Konto':'laut Kontoauszug belegt'}</span></h4><table class="tb mtab">${pl('ein')}${pl('aus')}<tr class="sum"><td>Saldo ${JA?'Jahr':MN(selMon)}</td><td style="color:var(--${cur.ein-cur.aus<0?'crit':'good'})">${eur(cur.ein-cur.aus)}</td></tr></table>`}
   if(k==='monat'){const ei=L.reduce((a,e)=>a+e.einnahmen,0),au=L.reduce((a,e)=>a+e.ausgaben,0);
     return h+kv([['Einnahmen',eur(ei)],['Ausgaben',eur(au)],['Überschuss',eur(ei-au)]])+`<table class="tb">${L.map(e=>`<tr><td>${esc(e.titel)}<small>${eur(e.einnahmen)} Einnahmen · ${eur(e.ausgaben)} Ausgaben</small></td><td>${eur(e.einnahmen-e.ausgaben)}</td></tr>`).join('')}<tr class="sum"><td>Überschuss</td><td>${eur(ei-au)}</td></tr></table>`}
   if(k==='nk'&&E.laufend){const LL=E.laufend.filter(fit),yr=D.stand.slice(0,4),curMo=+D.stand.slice(5,7);
