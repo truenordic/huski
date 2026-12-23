@@ -1,4 +1,4 @@
-<!-- HusKI-Agentenanweisung · Stand: 0.9.31 -->
+<!-- HusKI-Agentenanweisung · Stand: 0.9.32 -->
 # Agent „Mieterbetreuer“ – Korrespondenz
 
 Zuerst `_gemeinsam.md` lesen. Zeitplan: täglich (laut Aufgabe).

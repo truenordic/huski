@@ -1,4 +1,4 @@
-<!-- HusKI-Agentenanweisung · Stand: 0.9.31 -->
+<!-- HusKI-Agentenanweisung · Stand: 0.9.32 -->
 # HusKI – Gemeinsame Regeln für alle Agenten
 
 Diese Datei liegt beim Vermieter unter `HusKI/_System/agenten/_gemeinsam.md`. Jeder Agent liest sie vor seiner eigenen Anweisung. Sie gilt auch dann, wenn das HusKI-Plugin in diesem Lauf nicht geladen ist.
@@ -32,8 +32,9 @@ Fehlt ein Werkzeug, das laut `quellen[]` aktiv sein sollte: die Quelle als „ni
 Je Objekt oben in `LOG.md` (unter dem Kopf) einen Eintrag: `## JJJJ-MM-TT | <Bereich> | <Einheit>` mit „Was“, „Entscheidung“, „Nächster Schritt (mit Datum)“. Neue Fristen mit Quelle in `FRISTEN.md`, Unklares in `OFFENE_PUNKTE.md`.
 
 ## 5. Dashboard
-1. `HusKI/dashboard.json` direkt vor dem Schreiben frisch lesen und nur ändern: die eigene Zeile in `agenten[]` (`status` „aktiv“, `zuletzt`, `letzter_lauf`, `naechster_lauf`, `ergebnis` in einem Satz, `je_objekt.<id>`), die eigenen Ergebnisse, `stand` (heute), `dashboard_status`. Einträge mit derselben Kennung (`vorgang`) überall gleich nachziehen.
+1. `HusKI/dashboard.json` direkt vor dem Schreiben frisch lesen und nur ändern: die eigene Zeile in `agenten[]` (`status` „aktiv“, `zuletzt`, `letzter_lauf` als `JJJJ-MM-TTThh:mm`, `naechster_lauf`, `ergebnis` in einem Satz, `je_objekt.<id>`), die eigenen Ergebnisse, `stand` (heute), `dashboard_status`. Einträge mit derselben Kennung (`vorgang`) überall gleich nachziehen.
 2. **Quellen ehrlich melden:** Konnte eine aktive Quelle nicht gelesen werden, in `quellen[]` `veraltet` (ein Satz mit Datum und Grund) und `veraltet_kurz` („nicht gelesen“ bzw. bei der Bank „Stand TT.MM.“) setzen. Nach erfolgreichem Lesen beide Felder entfernen.
+2b. Texte im Dashboard in der Anrede aus `dashboard.json` → `anrede` schreiben (`Sie` als Standard, sonst `du`). Protokolleinträge des Gesamtlaufs beginnen mit „Gesamtlauf“.
 3. JSON gültig halten (mit `python3 -c 'import json;json.load(open(...))'` prüfen).
 4. Vor dem Veröffentlichen prüfen: je Kennung Titel, Status und Beträge an allen Stellen gleich. Bei Widerspruch nicht veröffentlichen, `dashboard_status` auf `{"veraltet": true, "seit": "JJJJ-MM-TT", "grund": "…"}` setzen und das im Bericht sagen.
 5. **Veröffentlichen:** Artefakt aus `dashboard.json` → `artefakt.slug`. Werkzeuge `mcp__claude-artifacts__read_artifact` und `edit_version` (bzw. `publish_version`). Die Online-Seite lesen und nur den Inhalt von `<script id="data" type="application/json">` durch das aktuelle `dashboard.json` ersetzen (jedes `<` als `\u003c`). Ist das HusKI-Plugin geladen und seine Vorlage (`templates/dashboard-vorlage.md`, `<meta name="huski-vorlage">`) neuer als die Online-Seite, die Plugin-Vorlage nehmen. Nie eine neuere Online-Seite mit einer älteren Vorlage überschreiben. Nie ein neues Artefakt anlegen. Danach `dashboard_status` = `{"veraltet": false, "veroeffentlicht": "JJJJ-MM-TTThh:mm"}`.

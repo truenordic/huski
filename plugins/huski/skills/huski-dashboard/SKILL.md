@@ -183,3 +183,10 @@ Grundsatz: nordisch ehrlich. Nur zeigen, was wirklich passiert ist; keine erfund
 
 ## Live-Status (ab Vorlage 0.9.24)
 Das Dashboard fragt alle 15 Sekunden mit `list_triggers` ab, welche geplanten Aufgaben gerade laufen: Die Lampe des Agenten blinkt gelb, rot bei Fehler, der Knopf zeigt „Läuft …“. Den Schritt im Gesamtlauf liest es aus der Sammlung `laeufe` der Artefakt-Datenbank (siehe `/jetzt`). Dafür muss das Artefakt erklären: `{"sample":{}, "db":{}, "mcp":{"servers":[{"server":"Claude Code Remote","tools":["fire_trigger","list_triggers"]}]}}`. Fehlt eine Fähigkeit, zeigt die Seite einfach keinen Live-Status.
+
+## Handy-Ansicht und Anrede (ab Vorlage 0.9.32)
+- Unter etwa 700 px Breite zeigt die Vorlage statt des Flussdiagramms „Ihr Team“: eine Gesamtzeile („7 von 8 Agenten ok“, darunter welcher Agent einen Hinweis hat), aufklappbar zu einer Zeile je Agent mit Ampelpunkt (gelb, wenn die Quelle, die dieser Agent holt, als `veraltet` markiert ist, oder wenn der Agent `warnung: true` trägt), die Quellen in einer Zeile, den Knopf „Alles jetzt erledigen“ und darunter die Ergebnisse als Liste. Am Computer bleibt das Flussdiagramm.
+- `letzter_lauf` immer als `JJJJ-MM-TTThh:mm` (oder `JJJJ-MM-TT`) pflegen; die Vorlage macht daraus „heute 11:03“, „gestern 15:10“ oder „17.12.“.
+- `anrede`: `"Sie"` (Standard) oder `"du"`. Die Vorlage passt ihre eigenen Texte an; Texte in `dashboard.json` (Ergebnisse, Protokoll, Status wie „von Ihnen versendet“) in derselben Anrede schreiben.
+- „Gerade passiert“ fasst Läufe ohne Neues zu einer Zeile zusammen. Protokolltexte des Gesamtlaufs beginnen mit „Gesamtlauf“.
+- Die Statusleiste eines Laufs steht oben, verschwindet 90 Sekunden nach „fertig“ und lässt sich antippen und schließen.
