@@ -13,7 +13,7 @@ Zuerst den Skill `huski-grundregeln` befolgen. Die geplanten Aufgaben bleiben un
 - Keine Mieternamen, Beträge oder Kontodaten in diese Meldungen. Scheitert das Schreiben (Werkzeug fehlt, Artefakt ohne Datenbank), den Lauf trotzdem fortsetzen; der Status ist nur eine Anzeige.
 
 **Stufe 1 – Quellen einsammeln (zuerst, nacheinander):**
-1. **Postbote:** Skill `posteingang` ausführen – **alle** aktiven Quellen: Postfach, Eingangsadresse mit `post_abholen`, Album „HusKI“ der Fotos-App (Skript `fotos_album.py`, braucht den Ordner Bilder) und Ordner `_Eingang`. Im Bericht je Quelle eine Zeile, auch „nicht gelesen – Grund“.
+1. **Postbote:** Skill `posteingang` ausführen – **alle** aktiven Quellen: Postfach, Eingangsadresse mit `post_abholen`, Album „HusKI“ der Fotos-App (Skript `HusKI/_System/fotos_album.py`, braucht den Ordner Bilder) und Ordner `_Eingang`. Im Bericht je Quelle eine Zeile, auch „nicht gelesen – Grund“.
 2. **Kassenwart, Bankteil:** Wenn eine Bankanbindung verbunden ist, jetzt anmelden. Verlangt die Bank eine TAN, den Vermieter im Chat bitten, sie in seiner Banking-App zu bestätigen, und bis zu 5 Minuten warten. Passwörter oder TAN nie selbst eingeben oder erfragen. Umsätze lesen, danach abmelden. Ohne Bankanbindung oder wenn die Anmeldung scheitert: vorhandene Kontoauszüge (PDF/CSV) in `04_Buchhaltung/<Jahr>/` nehmen. **Dann sichtbar machen, dass mit altem Stand gerechnet wird** (siehe Grundregeln, „Bank nicht abgefragt“): im Bericht als erste Zeile unter „Was Sie tun müssen“, in `dashboard.json` bei der Quelle Konto `veraltet` und `veraltet_kurz` setzen.
 
 **Stufe 2 – Verarbeiten (erst wenn Stufe 1 fertig ist):**

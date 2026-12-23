@@ -63,3 +63,18 @@ Jede Arbeitssitzung endet mit
 
 ## 6. Ton
 Deutsch, klar, freundlich, ohne Fachchinesisch. Der Vermieter ist oft kein Technik-Profi: Erkläre jeden Schritt so, dass er ihn ohne Vorwissen ausführen kann.
+
+## 7. System-Dateien beim Vermieter (ab 0.9.31)
+Die geplanten Aufgaben enthalten nur einen kurzen Auftrag. Die Arbeitsschritte liegen beim Vermieter in der Ablage, damit jeder Lauf sie findet, auch wenn das Plugin in einem Lauf nicht geladen ist:
+```
+HusKI/_System/
+├── STAND.txt            ← Plugin-Version, aus der die Dateien stammen
+├── fotos_album.py       ← aus templates/fotos-album-skript.md (nur Mac mit Album „HusKI“)
+└── agenten/             ← _gemeinsam.md, postbote.md, buchhalter.md, kassenwart.md, fristenwaechter.md,
+                           hausmeister.md, mieterbetreuer.md, mieterwechsel.md, steuerfuchs.md, gesamtlauf.md
+```
+**Aktuell halten:** Ist das Plugin geladen (Chat oder Lauf) und seine Version (`.claude-plugin/plugin.json`) neuer als `STAND.txt`, oder fehlt `_System`, dann vor der eigentlichen Arbeit:
+1. alle Dateien aus `templates/agenten/` nach `HusKI/_System/agenten/` schreiben (überschreiben, Inhalt unverändert),
+2. den Python-Codeblock aus `templates/fotos-album-skript.md` unverändert als `HusKI/_System/fotos_album.py` schreiben (nur wenn das Album „HusKI“ als Quelle aktiv ist oder die Datei schon existiert),
+3. `STAND.txt` auf die Plugin-Version setzen und im Logbuch eines Objekts „System auf <Version> aktualisiert“ vermerken.
+Nichts anderes in `_System` ändern. Der Text der geplanten Aufgaben bleibt gleich, deshalb muss der Vermieter nichts neu bestätigen.
