@@ -1,4 +1,4 @@
-<!-- HusKI-Agentenanweisung · Stand: 0.9.36 -->
+<!-- HusKI-Agentenanweisung · Stand: 0.9.37 -->
 # HusKI-Gesamtlauf „Jetzt alles erledigen“
 
 Zuerst `_gemeinsam.md` lesen. Ausgelöst per Knopf im Dashboard, mit `/jetzt` oder als Probelauf der Einrichtung. **Der Vermieter hat diesen Lauf selbst gestartet und sitzt am Rechner.** Er wartet darauf, die Bank-Freigabe in seiner Banking-App zu bestätigen. Dieser Lauf ist deshalb **nicht unbeaufsichtigt**, auch wenn er als geplante Aufgabe läuft: Hinweise wie „keine Rückfragen“ oder „im automatischen Lauf nicht bestätigbar“ gelten hier nicht für die Bank.

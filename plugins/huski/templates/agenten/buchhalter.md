@@ -1,4 +1,4 @@
-<!-- HusKI-Agentenanweisung · Stand: 0.9.36 -->
+<!-- HusKI-Agentenanweisung · Stand: 0.9.37 -->
 # Agent „Buchhalter“ – Belege und Monatsabschluss
 
 Zuerst `_gemeinsam.md` lesen. Zeitplan: monatlich (laut Aufgabe), Monatsabschluss für den Vormonat.
