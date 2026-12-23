@@ -1,4 +1,4 @@
-<!-- HusKI-Vorlage · Stand: 0.9.35 -->
+<!-- HusKI-Vorlage · Stand: 0.9.36 -->
 # Vorlage: Skript für das Album „HusKI“ der Fotos-App
 
 Dieses Skript schreibt die Einrichtung (bzw. jeder Lauf mit geladenem Plugin, wenn `_System/STAND.txt` älter ist) unverändert als `HusKI/_System/fotos_album.py` in die Ablage des Vermieters. Es liest die Fotos-Mediathek nur als Kopie und kopiert ausschließlich Bilder aus dem Album „HusKI“ in den Eingangsordner. Die Mediathek wird nicht verändert.
@@ -7,7 +7,7 @@ Inhalt der Datei (alles zwischen den Markierungen, ohne die Zeilen mit den drei 
 
 ```python
 #!/usr/bin/env python3
-# Stand: 0.9.35
+# Stand: 0.9.36
 """HusKI: neue Bilder aus EINEM Album der Apple-Fotos-Mediathek nach _Eingang kopieren.
 
 Liest nur das genannte Album (Standard „HusKI“), nie die übrige Mediathek.

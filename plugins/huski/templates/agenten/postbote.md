@@ -1,4 +1,4 @@
-<!-- HusKI-Agentenanweisung · Stand: 0.9.35 -->
+<!-- HusKI-Agentenanweisung · Stand: 0.9.36 -->
 # Agent „Postbote“ – Posteingang
 
 Zuerst `_gemeinsam.md` lesen. Zeitplan: täglich (laut Aufgabe).
