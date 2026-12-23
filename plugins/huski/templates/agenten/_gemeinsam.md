@@ -16,7 +16,7 @@ Welche Quellen der Vermieter verbunden hat, steht in `dashboard.json` → `quell
   - „HusKI Mail“ (IMAP): `mail_search`, `mail_get_message`, `mail_save_attachments`, `mail_create_draft`, `mail_create_reply_draft`
   - Gmail- bzw. Microsoft-Konnektor: dessen Such-, Lese- und Entwurfswerkzeuge
   - Entwürfe bei Apple Mail mit „Mail Antworten“ (`mail_antwort_entwurf`, `mail_neuer_entwurf`), wenn vorhanden
-- **Eingangsadresse:** `post_abholen` (HusKI-Dienst), nur wenn als Quelle aktiv.
+- **Eingangsadresse:** `post_abholen` (HusKI-Dienst), immer wenn das Werkzeug verfügbar ist (Lizenz); sonst entfällt sie ohne Meldung.
 - **Fotos:** Album „HusKI“ mit `HusKI/_System/fotos_album.py` (siehe Postbote) oder Bilder im Ordner `_Eingang`.
 - **Konto:** Bank-Konnektor mit Lesezugriff, falls verbunden; sonst Kontoauszüge (PDF/CSV) in `04_Buchhaltung/<Jahr>`.
 Fehlt ein Werkzeug, das laut `quellen[]` aktiv sein sollte: die Quelle als „nicht gelesen – Werkzeug fehlt“ melden (Abschnitt 5), nicht still überspringen.
