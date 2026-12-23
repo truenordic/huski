@@ -494,7 +494,7 @@ details.more>summary{cursor:pointer;color:var(--fjord);font-weight:600;padding:1
 .nkt .xlink{margin-left:8px;min-height:0;padding:0;font-size:14px}
 .nkr2 .mleg{margin-top:6px}
 .nkn{color:var(--muted);font-size:14px;margin:10px 0 0}.nkn.warn{color:var(--warn)}
-.nkt tr.nkx td{padding:0 0 10px;border-bottom:1px solid #eef1f4}.nkxd{background:#f6f8fa;border-radius:10px;padding:10px 14px;font-size:14px}.nkxm{color:var(--muted);margin-bottom:6px}.nkxp{display:flex;justify-content:space-between;gap:16px;padding:3px 0}.nkxs{border-top:1px solid #e2e7ed;margin-top:4px;padding-top:6px;font-weight:600}.nkxb{text-decoration:none!important}</style>
+.nkt tr.nkx td{padding:0 0 10px;border-bottom:1px solid #eef1f4}.nkxd{background:none;border-left:2px solid #e2e7ed;padding:2px 0 2px 14px;margin-left:2px;font-size:14px;color:var(--muted)}.nkxm{color:var(--muted);margin-bottom:4px;text-align:left}.nkxp span:last-child{color:var(--ink)}.nkxs span{color:var(--ink)}.nkxp{display:flex;justify-content:space-between;gap:16px;padding:3px 0}.nkxs{border-top:1px solid #e2e7ed;margin-top:4px;padding-top:6px;font-weight:600}.nkxb{text-decoration:none!important}</style>
 </head>
 <body>
 <!-- HusKI-Dashboard im Corporate Design von True Nordic. Feste Darstellung; Claude ersetzt nur den JSON-Inhalt im Daten-Block. -->
