@@ -402,10 +402,10 @@ details.more>summary{cursor:pointer;color:var(--fjord);font-weight:600;padding:1
 .dvflow .node .dot{flex:0 0 auto}
 .dvflow .node.out .cnt{color:var(--ink)!important;font-size:15px!important;font-weight:600!important}
 .dvflow .node.out .nl small{display:none!important}
-.dvflow svg.net path{stroke:#d5dde4!important;stroke-width:1!important;opacity:.7!important;fill:none}
+.dvflow svg.net path{stroke:#8f9dab!important;stroke-width:1.2!important;opacity:1!important;fill:none}
 .dvflow svg.net circle{display:none!important}
 .dvflow svg.net path.hl{stroke:var(--fjord)!important;stroke-width:2!important;opacity:1!important}
-.dvflow svg.net.dim path:not(.hl){opacity:.25!important}
+.dvflow svg.net.dim path:not(.hl){opacity:.35!important}
 .dvflow .cols.dim .node:not(.hl){opacity:.45}
 .dvflow .node.hl{border-color:var(--fjord)!important}.dvflow .node.sel{box-shadow:0 0 0 2px var(--fjord) inset!important}
 .dvflow .flowhint{color:var(--muted);font-size:14px;margin-top:16px}
@@ -500,7 +500,7 @@ details.more>summary{cursor:pointer;color:var(--fjord);font-weight:600;padding:1
 .dv .row .title{font-weight:600!important;font-size:15.5px!important;color:var(--ink)}
 .dv .row .ktx{color:var(--muted)}
 .dv .avh{margin-top:18px!important}.dv .avh .nkn{margin:8px 0 0}
-</style>
+.dvflow .node.out .nl{white-space:nowrap}.dvflow .cols{grid-template-columns:minmax(0,.8fr) minmax(0,1.55fr) minmax(0,1fr)!important}</style>
 </head>
 <body>
 <!-- HusKI-Dashboard im Corporate Design von True Nordic. Feste Darstellung; Claude ersetzt nur den JSON-Inhalt im Daten-Block. -->
@@ -2586,7 +2586,7 @@ function renderMain(){
             <div class="colm ag"><div class="cap">Agenten</div>${D.agenten.map(a=>`<button class="node agent ${a.status!=='aktiv'?'idle':''}" data-n="a:${esc(a.name)}">${aic(a.icon)}<span class="anm"><b>${esc(a.name)}</b><small>${esc(String(AS(a).ergebnis||'').replace(/^\s*manuell gestartet:\s*/i,''))}</small></span><span class="awh">${esc(WANN(a))}</span>${ADOT(a)==='warn'||ADOT(a)==='crit'?`<span class="dot ${ADOT(a)}"></span>`:''}${a.braucht_computer&&!D.agenten.every(x=>x.braucht_computer)?'<span class="pcb" title="läuft nur, wenn Ihr Computer an ist"><svg class="pc" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/></svg></span>':''}</button>`).join('')}</div>
             <div class="colm"><div class="cap">Ergebnisse</div>${EENT().map(([k,e])=>`<button class="node out" data-n="e:${k}">${icon('doc')}<span class="nl">${esc(EN(k,e))}<small>${k==='belege'?MN(belCm())+' · '+belCnt().j+' im Jahr':esc(e.unter)}</small></span><span class="cnt">${k==='monat'?(jsoll-jist>0?eur(jsoll-jist):foSum>0?eur(foSum):'✓'):cnt(k)}</span></button>`).join('')}</div>
           </div>
-          <p class="flowhint">Antippen zeigt die Wege. ${D.agenten.every(a=>a.braucht_computer)?'Alle Agenten laufen auf Ihrem Computer, solange er an ist und die Claude-App läuft.':D.agenten.some(a=>a.braucht_computer)?'<span class="pcb"><svg class="pc" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/></svg></span> Diese Agenten laufen nur, wenn Ihr Computer an ist und die Claude-App geöffnet ist.':''}</p>
+          <p class="flowhint">Antippen zeigt die Wege. ${D.agenten.every(a=>a.braucht_computer)?'Alle Agenten laufen auf dem Computer, solange er an ist und die Claude-App läuft.':D.agenten.some(a=>a.braucht_computer)?'<span class="pcb"><svg class="pc" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/></svg></span> Diese Agenten laufen nur, wenn Ihr Computer an ist und die Claude-App geöffnet ist.':''}</p>
         </div></div>
       ${/^[qa]:/.test(shown)?`<div class="card det" id="det">${detail()}</div>`:''}
       <div class="sechead"><h2>Alle Agenten</h2><small>antippen für Details</small></div><div class="card mteam tv">${(()=>{const W=D.agenten.filter(a=>ADOT(a)==='warn').length,G=D.agenten.filter(a=>ADOT(a)==='good').length,R=[...D.agenten].sort((a,b)=>(ADOT(b)==='warn')-(ADOT(a)==='warn'));return `<details class="mtall"><summary class="mtsum"><span class="dot ${W?'warn':'good'}"></span><span class="mts"><b>${G} von ${D.agenten.length} Agenten ok</b>${W?`<small>Hinweis: ${D.agenten.filter(a=>ADOT(a)==='warn').map(a=>esc(a.name)).join(', ')}</small>`:''}</span><span class="chev">▾</span></summary>${R.map(a=>`<details class="mta"><summary>${aic(a.icon,28)}<span class="mtn"><b>${esc(a.name)}</b><small>${esc(a.status==='aktiv'?WANN(a)+' · '+KE(a):KE(a))}</small></span><span class="dot ${ADOT(a)}"></span></summary><div class="mtd"><p>${esc(String(AS(a).ergebnis||'').replace(/^\s*manuell gestartet:\s*/i,''))}</p><p class="q">${esc(a.zeitplan||a.rhythmus||'')}${a.braucht_computer?' · braucht Ihren Computer':''}</p>${a.trigger_id?`<a class="ob" data-fire="${esc(a.trigger_id)}" role="button" tabindex="0" data-href="${cl('HusKI, '+a.name+' jetzt ausführen.')}">▶ Jetzt starten</a>`:''}</div></details>`).join('')}</details><div class="mtq">${D.quellen.map(q=>`<span><i class="dot ${q.status!=='aktiv'?'off':q.veraltet?'warn':'good'}"></i>${esc(q.name)}${q.status==='aktiv'&&q.veraltet&&q.veraltet_kurz?' · '+esc(q.veraltet_kurz):''}</span>`).join('')}</div>`})()}</div></section>`
