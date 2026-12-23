@@ -1,4 +1,4 @@
-<!-- HusKI-Agentenanweisung · Stand: 0.9.33 -->
+<!-- HusKI-Agentenanweisung · Stand: 0.9.34 -->
 # Agent „Kassenwart“ – Mieteingänge
 
 Zuerst `_gemeinsam.md` lesen. Zeitplan: monatlich (laut Aufgabe).

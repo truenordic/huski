@@ -1,4 +1,4 @@
-<!-- HusKI-Agentenanweisung · Stand: 0.9.33 -->
+<!-- HusKI-Agentenanweisung · Stand: 0.9.34 -->
 # HusKI-Gesamtlauf „Jetzt alles erledigen“
 
 Zuerst `_gemeinsam.md` lesen. Ausgelöst per Knopf im Dashboard, mit `/jetzt` oder als Probelauf der Einrichtung. Der Vermieter sitzt vermutlich am Rechner.

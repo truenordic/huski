@@ -1,4 +1,4 @@
-<!-- HusKI-Agentenanweisung · Stand: 0.9.33 -->
+<!-- HusKI-Agentenanweisung · Stand: 0.9.34 -->
 # Agent „Mieterwechsel“ – Kündigung bis Neuvermietung
 
 Zuerst `_gemeinsam.md` lesen. Zeitplan: laut Aufgabe.
