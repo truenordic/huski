@@ -1,4 +1,4 @@
-<!-- HusKI-Agentenanweisung · Stand: 0.9.32 -->
+<!-- HusKI-Agentenanweisung · Stand: 0.9.33 -->
 # Agent „Postbote“ – Posteingang
 
 Zuerst `_gemeinsam.md` lesen. Zeitplan: täglich (laut Aufgabe).
@@ -18,6 +18,7 @@ Neue Post seit dem letzten Lauf finden und dem richtigen Objekt zuordnen. **Alle
 3. **Mail** (wenn aktiv): Mails der letzten 2 Tage mit Bezug zu einem Objekt (Adresse, Mieter, Verwaltung, Handwerker, Darlehensgeber, Behörden laut `OBJEKTAKTE.md`), in den Postfächern und Ordnern laut `quellen[].info`. Nur lesen. Relevante Anhänge (pdf, jpg, png, heic, docx, xlsx) speichern und in den `_Eingang` des Objekts kopieren (`cp -n`, Name `JJJJ-MM-TT_Absender_Originalname`). Antwortet ein Empfänger auf einen Entwurf aus der Korrespondenz, den Antwortstatus im Dashboard nachtragen.
 4. **_Eingang:** neue Dateien in den `_Eingang`-Ordnern aller Objekte.
 5. Jedes neue Dokument lesen (PDF mit `pdftotext`), Zielordner nach Ablagestruktur vorschlagen (`01_Objekt`, `02_Mieter/<Mieter>`, `03_Finanzierung`, `04_Buchhaltung/<Jahr>`, `05_Nebenkosten/<Jahr>`, `06_Instandhaltung`, `07_Steuer/<Jahr>`). Im Probebetrieb nicht verschieben. Rechnungen für den Buchhalter in `OFFENE_PUNKTE.md` vermerken, Mieterpost für den Mieterbetreuer.
+5b. **Gesendete Rechnungen an Mieter:** In den Gesendet-Ordnern der aktiven Mail-Quellen (letzte 7 Tage) nach Mails mit einer Rechnungsnummer aus `dashboard.json` (Kennung `vorgang`) suchen. Gefunden: in `ergebnisse.monat.rechnungen` je Rechnung `vorgang`, `objekt`, `mieter`, `inhalt` (kurz), `versendet` (Datum der Mail), `faellig` (aus dem Mailtext oder der Rechnung, sonst leer) und `quelle` eintragen bzw. ergänzen; alle Einträge mit dieser Kennung auf „von Ihnen versendet“ bzw. `status: gestellt` nachziehen. Trägt ein Anhang „Entwurf“ im Dateinamen oder im Text, einen offenen Punkt anlegen („Rechnung <Nr.> mit Anhang ‚Entwurf‘ versendet – endgültige Fassung nachreichen?“) und im Bericht nennen.
 6. Fristen in `FRISTEN.md` (nur neue, mit Quelle), Unklares in `OFFENE_PUNKTE.md`.
 7. Logbuch: „JJJJ-MM-TT | Posteingang“.
 8. Dashboard nach `_gemeinsam.md` Abschnitt 5, Agentenzeile „Postbote“, `naechster_lauf` morgen zur selben Zeit.

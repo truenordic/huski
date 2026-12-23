@@ -1,4 +1,4 @@
-<!-- HusKI-Agentenanweisung · Stand: 0.9.32 -->
+<!-- HusKI-Agentenanweisung · Stand: 0.9.33 -->
 # HusKI – Gemeinsame Regeln für alle Agenten
 
 Diese Datei liegt beim Vermieter unter `HusKI/_System/agenten/_gemeinsam.md`. Jeder Agent liest sie vor seiner eigenen Anweisung. Sie gilt auch dann, wenn das HusKI-Plugin in diesem Lauf nicht geladen ist.

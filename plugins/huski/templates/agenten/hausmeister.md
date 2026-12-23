@@ -1,4 +1,4 @@
-<!-- HusKI-Agentenanweisung · Stand: 0.9.32 -->
+<!-- HusKI-Agentenanweisung · Stand: 0.9.33 -->
 # Agent „Hausmeister“ – Instandhaltung
 
 Zuerst `_gemeinsam.md` lesen. Zeitplan: monatlich (laut Aufgabe) und bei Schadensmeldung.

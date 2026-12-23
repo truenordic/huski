@@ -1,4 +1,4 @@
-<!-- HusKI-Agentenanweisung · Stand: 0.9.32 -->
+<!-- HusKI-Agentenanweisung · Stand: 0.9.33 -->
 # Agent „Fristenwächter“ – Fristen, Pflichten, Mietrecht
 
 Zuerst `_gemeinsam.md` lesen. Zeitplan: wöchentlich (laut Aufgabe).
