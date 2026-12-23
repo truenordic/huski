@@ -331,9 +331,9 @@ details.more>summary{cursor:pointer;color:var(--fjord);font-weight:600;padding:1
 .fold{background:transparent}.fold>summary{list-style:none;cursor:pointer;display:flex;align-items:baseline;gap:12px;padding:12px 0;border-top:1px solid var(--line);min-height:44px}
 .fold>summary::-webkit-details-marker{display:none}.fold>summary span{font-size:19px;font-weight:600}.fold>summary span:before{content:"▸ ";color:var(--fjord)}.fold[open]>summary span:before{content:"▾ "}
 .fold>summary small{color:var(--muted);font-size:14px}
-.isdv header{display:none!important}
+.isdv header{padding:18px clamp(20px,3vw,36px)!important;min-height:0!important}.isdv header h1,.isdv header .lage,.isdv header .hright,.isdv header .mtn{display:none!important}.isdv header .top{margin:0}
 .dv{gap:22px;padding-top:4px}
-.dvbar{position:sticky;top:0;z-index:5;background:var(--paper);padding:10px 0 12px;display:flex;flex-direction:column;gap:10px;border-bottom:1px solid var(--line)}
+.dvbar{position:sticky;top:0;margin-top:-8px;z-index:5;background:var(--paper);padding:10px 0 12px;display:flex;flex-direction:column;gap:10px;border-bottom:1px solid var(--line)}
 .dvback{align-self:flex-start;background:none;border:0;color:var(--fjord);font-weight:600;font-size:16px;padding:6px 0;cursor:pointer;min-height:40px}
 .dvtabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.dvtabs::-webkit-scrollbar{display:none}
 .dvt{flex:0 0 auto;border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font-size:14px;font-weight:500;color:var(--ink);cursor:pointer;min-height:38px}
@@ -424,7 +424,29 @@ details.more>summary{cursor:pointer;color:var(--fjord);font-weight:600;padding:1
 
 @keyframes huskiLn{to{stroke-dashoffset:0}}
 @media(prefers-reduced-motion:reduce){.dvflow svg.net path.hl{animation:none;stroke-dasharray:none;stroke-dashoffset:0}}
-</style>
+
+.bh{font-size:16px;font-weight:600;margin:26px 0 10px;color:var(--ink)}
+.bka{display:flex;flex-direction:column;gap:2px}
+.bk{display:grid;grid-template-columns:minmax(140px,200px) minmax(0,1fr) 96px;align-items:center;gap:16px;border:0;background:none;padding:9px 6px;border-radius:8px;text-align:left;cursor:pointer;font:inherit;color:var(--ink)}
+.bk:hover{background:#f3f7f9}.bk.on{background:#eef6f2}.bk.off{opacity:.45}
+.bkn{font-size:15px;font-weight:500}.bkn small{display:block;font-size:13px;color:var(--muted);font-weight:400}
+.bkb{display:flex;height:14px;background:#f1f4f6;border-radius:7px;overflow:hidden}
+.bkb i,.bkl i{display:block;height:100%}.bkb .u,.bkl .u{background:var(--fjord)}.bkb .w,.bkl .w{background:#8fd3bf}.btab .bkc em.we{color:#3d7f6c}.bkb .r,.bkl .r{background:#b9c4cd}
+.bk b{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.bkl{display:flex;flex-wrap:wrap;gap:18px;align-items:center;font-size:13.5px;color:var(--muted);padding:8px 6px 0}
+.bkl span{display:flex;align-items:center;gap:6px}.bkl i{width:12px;height:12px;border-radius:3px}
+.bkx{border:0;background:none;color:var(--fjord);font-weight:600;font-size:14px;cursor:pointer;padding:0}
+.btab{width:100%;border-collapse:collapse;font-size:15px}
+.btab th{text-align:left;font-weight:500;color:var(--muted);font-size:13.5px;padding:6px 8px;border-bottom:1px solid #e2e7ed}
+.btab th:last-child,.btab td:last-child{text-align:right}
+.btab td{padding:10px 8px;border-bottom:1px solid #eef1f4;vertical-align:top}
+.btab .bm td{font-weight:600;padding-top:18px;border-bottom:1px solid #e2e7ed}
+.btab .bd{color:var(--muted);white-space:nowrap;width:70px;font-variant-numeric:tabular-nums}
+.btab .bkc{color:var(--muted);white-space:nowrap}.btab .bkc em{display:block;font-style:normal;font-size:13px;color:var(--fjord)}
+.btab .ba{white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:500}
+.btab td small{display:block;color:var(--muted);font-size:13px}
+@media(max-width:700px){.bk{grid-template-columns:1fr 80px;gap:4px 10px}.bk .bkb{grid-column:1/-1;grid-row:2}.btab thead{display:none}.btab .bkc{display:none}.btab .bd{width:52px}}
+.dv .det>.eyebrow:first-child{display:none}.dv .kv small{text-transform:none!important;letter-spacing:0!important;font-size:14px!important}</style>
 </head>
 <body>
 <!-- HusKI-Dashboard im Corporate Design von True Nordic. Feste Darstellung; Claude ersetzt nur den JSON-Inhalt im Daten-Block. -->
@@ -2313,7 +2335,7 @@ details.more>summary{cursor:pointer;color:var(--fjord);font-weight:600;padding:1
 (function(){
 const D=JSON.parse(document.getElementById('data').textContent);
 const app=document.getElementById('app');
-let dv=null,DVY=0;let obj='alle',mie='alle',focus=null,shown='e:entwuerfe',selMon=null,belJahr=false;
+let dv=null,DVY=0,belKat=null;let obj='alle',mie='alle',focus=null,shown='e:entwuerfe',selMon=null,belJahr=false;
 const eur=n=>new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(n||0);
 const eur2=n=>new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR',minimumFractionDigits:2,maximumFractionDigits:2}).format(n||0);
 const dtk=s=>s?s.slice(8,10)+'.'+s.slice(5,7)+'.':'';
@@ -2441,7 +2463,7 @@ function opAll(){const act=OPALL.filter(x=>!isDone(x.k)).sort((a,b)=>prio(a)-pri
   const g=[['ich','Bei Ihnen'],['andere','Wartet auf andere']].map(([z,l])=>{const xs=act.filter(x=>(x.z==='ich')===(z==='ich'));return xs.length?`<div class="eyebrow" style="margin:14px 0 6px">${l} · ${xs.length}</div><div class="tasks">${xs.map(opRow).join('')}</div>`:''}).join('');
   opModal(`<h3>Alle offenen Punkte</h3>${g||'<div class="empty">Nichts offen.</div>'}`)}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')opClose()});
-document.addEventListener('click',e=>{const b=e.target.closest('[data-mon]');if(b){selMon=b.dataset.mon;render()}const g=e.target.closest('[data-bel]');if(g){belJahr=g.dataset.bel==='j';render()}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-mon]');if(b){selMon=b.dataset.mon;render()}const g=e.target.closest('[data-bel]');if(g){belJahr=g.dataset.bel==='j';render()}const bk=e.target.closest('[data-bk]');if(bk){belKat=bk.classList.contains('on')?null:(bk.dataset.bk||null);render()}});
 document.addEventListener('click',e=>{
   if(e.target.closest('[data-close]')){opClose();return}
   const d=e.target.closest('[data-done]');if(d){setMark(d.dataset.done,true);const inM=!!e.target.closest('#opm');setTimeout(()=>{render();if(inM){document.getElementById('opm')?.querySelector('h3')?.textContent==='Alle offenen Punkte'?opAll():opClose()}},50);return}
@@ -2567,13 +2589,16 @@ function detail(){
   if(k==='entwuerfe'){const done=e=>e.status==='erledigt'||(!!e.antwort&&e.offen!==true);const op=L.filter(e=>!done(e)).sort((a,b)=>(stc(a.status)==='warn'?0:1)-(stc(b.status)==='warn'?0:1)||(b.datum||'').localeCompare(a.datum||'')),dn=L.filter(done).sort((a,b)=>(b.datum||'').localeCompare(a.datum||''));
     const row=e=>`<div class="row"><div class="body"><div class="title">${esc(e.titel)}</div><div class="meta">${e.status?`<span class="chip ${stc(e.status)}">${esc(e.status)}</span>`:''}${ansChip(e)}${where(e)}</div>${e.kontext||e.hinweis?`<div class="ktx">${esc(e.kontext||e.hinweis)}</div>`:''}${e.antwort?`<div class="ktx ans">${esc(e.antwort)}</div>`:''}</div><div class="side">${dt(e.datum)}</div></div>`;
     return h+(op.length?`<div class="list">${op.map(row).join('')}</div>`:'<div class="empty">Nichts offen – alle Briefe und Mails sind beantwortet.</div>')+(dn.length?`<details class="donebox"><summary>Erledigt · ${dn.length}</summary><div class="list">${dn.map(row).join('')}</div></details>`:'')}
-  if(k==='belege'){const curM=(D.objekte[0]?.zahlungen?.monat)||D.stand.slice(0,7);const LM=belJahr?L:L.filter(e=>(e.datum||'').startsWith(curM));
-    const tg=`<div class="seg"><button class="${belJahr?'':'on'}" data-bel="m">${MN(curM)}</button><button class="${belJahr?'on':''}" data-bel="j">Ganzes Jahr ${curM.slice(0,4)}</button></div>`;
-    const sumA=LM.reduce((a,e)=>a+e.betrag,0),umA=LM.filter(e=>/umlagefähig/.test(e.kostenart)).reduce((a,e)=>a+e.betrag,0);
-    if(belJahr){const g={};LM.forEach(e=>(g[(e.datum||'').slice(0,7)]=g[(e.datum||'').slice(0,7)]||[]).push(e));
-      return h+tg+kv([['Belege',LM.length],['Summe',eur(sumA)],['umlagefähig',eur(umA)]])+`<table class="tb">${Object.keys(g).sort().reverse().map(mk=>`<tr><td><b style="font-weight:600">${MN(mk)}</b>${g[mk].sort((a,b)=>b.datum.localeCompare(a.datum)).map(e=>`<small>${dt(e.datum)} · ${esc(e.titel)}${obj==='alle'?' · '+esc(O(e.objekt).kurzname):''} · ${eur(e.betrag)}</small>`).join('')}</td><td>${eur(g[mk].reduce((a,e)=>a+e.betrag,0))}</td></tr>`).join('')}<tr class="sum"><td>Gesamt</td><td>${eur(sumA)}</td></tr></table>`}
-    if(!LM.length)return h+tg+`<div class="empty">Im ${MN(curM)} sind noch keine Belege erfasst.</div>`;
-    h+=tg;L.length=0;LM.forEach(e=>L.push(e));}
+  if(k==='belege'){const yr=(D.objekte[0]?.zahlungen?.monat||D.stand).slice(0,4);const LY=L.filter(e=>(e.datum||'').startsWith(yr));
+    const KN=e=>String(e.kostenart||'Sonstiges').replace(/\s*\(umlagefähig\)/i,'').trim(),UM=e=>/umlagefähig/i.test(e.kostenart||'');const UA=e=>typeof e.umlagefaehig==='number'?e.umlagefaehig:(UM(e)?e.betrag:0),WA=e=>/vorgestreckt|weiterberechnet/i.test(e.kostenart||'')?e.betrag:0;
+    const cats={};LY.forEach(e=>{const n=KN(e);const c=cats[n]=cats[n]||{n,s:0,u:0,w:0,c:0};c.s+=e.betrag;c.c++;c.u+=UA(e);c.w+=WA(e)});
+    const CL=Object.values(cats).sort((x,y)=>y.s-x.s),mx=Math.max(1,...CL.map(c=>c.s));
+    const sumA=LY.reduce((a,e)=>a+e.betrag,0),umA=LY.reduce((a,e)=>a+UA(e),0),anyW=LY.some(e=>WA(e)>0);
+    if(belKat&&!cats[belKat])belKat=null;const LF=belKat?LY.filter(e=>KN(e)===belKat):LY;
+    const bars=`<div class="bka">${CL.map(c=>`<button class="bk ${belKat===c.n?'on':''} ${belKat&&belKat!==c.n?'off':''}" data-bk="${esc(c.n)}"><span class="bkn">${esc(c.n)}<small>${c.c} ${c.c===1?'Beleg':'Belege'}</small></span><span class="bkb"><i class="u" style="width:${c.u/mx*100}%"></i><i class="w" style="width:${c.w/mx*100}%"></i><i class="r" style="width:${(c.s-c.u-c.w)/mx*100}%"></i></span><b>${eur(c.s)}</b></button>`).join('')}<div class="bkl"><span><i class="u"></i>umlagefähig, geht in die Betriebskostenabrechnung</span>${anyW?'<span><i class="w"></i>vorgestreckt, der Mieter erstattet</span>':''}<span><i class="r"></i>tragen Sie selbst</span>${belKat?`<button class="bkx" data-bk="">Filter aufheben</button>`:''}</div></div>`;
+    const g={};LF.forEach(e=>{const m=(e.datum||'').slice(0,7);(g[m]=g[m]||[]).push(e)});
+    const tab=`<table class="btab"><thead><tr><th>Datum</th><th>Beleg</th><th>Kostenart</th><th>Betrag</th></tr></thead>${Object.keys(g).sort().reverse().map(m=>`<tbody><tr class="bm"><td colspan="2">${MN(m)}</td><td class="bkc"></td><td>${eur(g[m].reduce((a,e)=>a+e.betrag,0))}</td></tr>${g[m].sort((x,y)=>y.datum.localeCompare(x.datum)).map(e=>`<tr><td class="bd">${new Date(e.datum).toLocaleDateString('de-DE',{day:'numeric',month:'numeric'})}</td><td>${esc(String(e.titel).replace(/\s·\s/,' – '))}${obj==='alle'&&D.objekte.length>1?`<small>${esc(O(e.objekt).kurzname)}</small>`:''}</td><td class="bkc">${esc(KN(e))}${UA(e)>0?(UA(e)<e.betrag-.005?`<em>davon ${eur(UA(e))} umlagefähig</em>`:'<em>umlagefähig</em>'):WA(e)>0?'<em class="we">Mieter erstattet</em>':''}</td><td class="ba">${eur(e.betrag)}</td></tr>`).join('')}</tbody>`).join('')}</table>`;
+    return h+kv([['Belege',LY.length],['Summe',eur(sumA)],['umlagefähig',eur(umA)]])+`<h4 class="bh">Wofür das Geld ${yr} ausgegeben wurde</h4>`+bars+`<h4 class="bh">${belKat?esc(belKat)+' · '+LF.length+' '+(LF.length===1?'Beleg':'Belege'):'Alle Belege'}</h4>`+(LF.length?tab:'<div class="empty">Keine Belege.</div>')}
   if(k==='belege'){const sum=L.reduce((a,e)=>a+e.betrag,0),um=L.filter(e=>/umlagefähig/.test(e.kostenart)).reduce((a,e)=>a+e.betrag,0);const g={};L.forEach(e=>(g[e.kostenart]=g[e.kostenart]||[]).push(e));
     return h+kv([['Belege',L.length],['Summe',eur(sum)],['umlagefähig',eur(um)]])+`<table class="tb">${Object.entries(g).map(([ka,es])=>`<tr><td><b style="font-weight:600">${esc(ka)}</b>${es.map(e=>`<small>${dt(e.datum)} · ${esc(e.titel)}${obj==='alle'?' · '+esc(O(e.objekt).kurzname):''}</small>`).join('')}</td><td>${eur(es.reduce((a,e)=>a+e.betrag,0))}</td></tr>`).join('')}<tr class="sum"><td>Gesamt</td><td>${eur(sum)}</td></tr></table>`}
   if(k==='monat'&&L.length&&L[0].monat){
