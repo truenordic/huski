@@ -39,6 +39,13 @@ Die Objektakte nennt je Einheit die Nutzungsart: **Wohnen**, **Gewerbe** oder **
 - Dateinamen: `JJJJ-MM-TT_Absender_Thema.ext`
 - Keine Konto-, Karten-, Ausweis- oder Steuernummern in Logbuch, Dashboard oder Nachrichten. Stattdessen „[…]“ oder nur die letzten 4 Stellen.
 
+## 4b. Bank nicht abgefragt – ehrlich sagen
+Kann ein Lauf die Bank nicht abfragen (TAN nicht bestätigt, Anmeldung abgelaufen, unbeaufsichtigter Lauf ohne gültige Sitzung), arbeitet er mit dem letzten bekannten Stand weiter, sagt das aber deutlich:
+- In `dashboard.json` bei der Quelle mit `art: "bank"`: `veraltet` = „Bank nicht abgefragt am <Datum> – Zahlungen nach dem <Datum letzter Umsatz> fehlen noch“, `veraltet_kurz` = „Stand <TT.MM.>“. Das Dashboard zeigt die Quelle dann gelb statt grün.
+- Zahlungsstatus, die davon abhängen (Miete offen, Rechnung unbezahlt), nicht als neue Rückstände melden, sondern mit „(Stand <TT.MM.>)“ versehen.
+- Im Bericht ganz oben: „Bank nicht abgefragt – Zahlungen seit <Datum> fehlen. Beim nächsten Lauf mit Ihnen am Rechner die TAN bestätigen.“
+- Nach der nächsten erfolgreichen Abfrage `veraltet` und `veraltet_kurz` entfernen.
+
 ## 5. Logbuch und Dashboard
 Jede Arbeitssitzung endet mit
 - einem Eintrag in `LOG.md`:

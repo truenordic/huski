@@ -7,7 +7,7 @@ Diese Datei enthält die feste HTML-Vorlage des HusKI-Dashboards. Verwendung: de
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="huski-vorlage" content="0.9.28">
+<meta name="huski-vorlage" content="0.9.30">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>HusKI · Übersicht</title>
 <meta name="claude:search" content="Vermieter-Dashboard von HusKI für mehrere Immobilien. Zeigt Quellen, acht Agenten und deren Ergebnisse als animierten Fluss, eine Monatsbilanz, ein Live-Protokoll, offene Punkte, WEG-Beschlüsse und Mieteingänge, mit Auswahl nach Objekt und Mietvertrag und einem Knopf Frag HusKI. Im True-Nordic-Design.">
@@ -2192,6 +2192,7 @@ schluessel:'<circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l2 2M14 9l2 2"
 steuer:'<path d="M6 3h9l4 4v14H6z"/><path d="M9 16l6-6"/><circle cx="9.5" cy="10.5" r="1.2"/><circle cx="14.5" cy="15.5" r="1.2"/>'};
 const aic=(k,s)=>`<span class="aic"${s?` style="width:${s}px;height:${s}px"`:''}><svg viewBox="0 0 24 24">${AI[k]||AI.post}</svg></span>`;
 const LAT='<svg class="lat" viewBox="0 0 9 12"><rect x="2.5" y="0" width="4" height="1.6" rx=".6" fill="currentColor"/><rect x="1" y="2" width="7" height="8" rx="2" fill="currentColor" opacity=".9"/><rect x="3" y="4" width="3" height="4" rx="1" fill="#FFD9B0"/><rect x="2" y="10.4" width="5" height="1.6" rx=".6" fill="currentColor"/></svg>';
+const QST=q=>q.status!=='aktiv'?LAT+'ausstehend':(q.veraltet?'<span class="dot warn"></span>'+esc(q.veraltet_kurz||'nicht aktuell'):'<span class="dot good"></span>aktiv');
 const objs=()=>obj==='alle'?D.objekte:D.objekte.filter(o=>o.id===obj);
 const O=id=>D.objekte.find(o=>o.id===id)||{};
 const M=id=>D.objekte.flatMap(o=>o.mieter).find(m=>m.id===id)||{};
@@ -2336,7 +2337,7 @@ function renderMain(){
   <section class="sec"><div class="sechead"><h2>So arbeitet HusKI für Sie</h2><span class="runwrap"><small>${aktiv} von ${D.agenten.length} Agenten aktiv</small><a class="ob pri runall"${D.gesamtlauf_trigger?` data-fire="${esc(D.gesamtlauf_trigger)}"${obj!=='alle'?` data-fire-text="Nur Objekt ${esc(O(obj).kurzname)} bearbeiten."`:''}`:''} role="button" tabindex="0" ${D.gesamtlauf_trigger?'data-href':'target="_blank" rel="noopener" href'}="${cl('/jetzt – HusKI, jetzt alles erledigen'+(obj!=='alle'?' (nur '+O(obj).kurzname+')':'')+'.')}" title="Alle Agenten jetzt einmal ausführen: erst Post und Konto, dann der Rest">▶ Alles jetzt erledigen</a></span></div>
         <div class="card flow" id="flow"><svg class="net" id="net"></svg>
           <div class="cols" id="cols">
-            <div class="colm"><div class="cap">Quellen</div>${D.quellen.map(q=>{const ok=q.status==='aktiv';return `<button class="node ${ok?'':'off'}" data-n="q:${esc(q.name)}">${icon(q.art)}<span class="nl">${esc(q.name)}<span class="qst ${ok?'':'pend'}" style="margin:3px 0 0">${ok?'<span class="dot good"></span>aktiv':LAT+'ausstehend'}</span></span></button>`}).join('')}</div>
+            <div class="colm"><div class="cap">Quellen</div>${D.quellen.map(q=>{const ok=q.status==='aktiv';return `<button class="node ${ok?'':'off'}" data-n="q:${esc(q.name)}">${icon(q.art)}<span class="nl">${esc(q.name)}<span class="qst ${ok?'':'pend'}" style="margin:3px 0 0">${QST(q)}</span></span></button>`}).join('')}</div>
             <div class="colm ag"><div class="cap">Agenten</div>${D.agenten.map(a=>`<button class="node agent ${a.status!=='aktiv'?'idle':''}" data-n="a:${esc(a.name)}"><div class="an">${aic(a.icon)}<span class="anm">${esc(a.name)}</span><span class="ast"><span class="dot ${a.status==='aktiv'?'good':'off'}"></span><b class="lvt"></b></span>${a.braucht_computer?'<span class="pcb" title="läuft nur, wenn Ihr Computer an ist"><svg class="pc" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/></svg></span>':''}</div><div class="ar" title="${esc((AS(a).zuletzt||'')+' · '+(AS(a).ergebnis||''))}">${esc(KURZ(a))}</div></button>`).join('')}</div>
             <div class="colm"><div class="cap">Ergebnisse</div>${Object.entries(D.ergebnisse).map(([k,e])=>`<button class="node out" data-n="e:${k}">${icon('doc')}<span class="nl">${k==='belege'?'Belege':esc(e.name)}<small>${k==='belege'?MN(belCm())+' · '+belCnt().j+' im Jahr':esc(e.unter)}</small></span><span class="cnt">${cnt(k)}</span></button>`).join('')}</div>
           </div>
@@ -2389,7 +2390,7 @@ function kv(a){return '<div class="kv">'+a.map(([k,v])=>`<div><small>${k}</small
 function detail(){
   const [t,k]=[shown.slice(0,1),shown.slice(2)];
   if(t==='q'){const q=D.quellen.find(x=>x.name===k)||{},ag=D.agenten.filter(a=>a.quellen.includes(k));const ok=q.status==='aktiv';
-    return `<div class="eyebrow">Quelle</div><h3>${esc(k)}</h3><p class="lead">${esc(q.info)}</p><span class="qst ${ok?'':'pend'}" style="margin:0 0 12px">${ok?'<span class="dot good"></span>aktiv':LAT+'ausstehend'}</span>
+    return `<div class="eyebrow">Quelle</div><h3>${esc(k)}</h3><p class="lead">${esc(q.info)}</p><span class="qst ${ok?'':'pend'}" style="margin:0 0 12px">${QST(q)}</span>${ok&&q.veraltet?`<p class="lead" style="color:var(--warn)">${esc(q.veraltet)}</p>`:''}
     <table class="tb">${ag.map(a=>`<tr><td>${esc(a.name)}<small>${esc(a.rolle)}</small></td><td>nutzt diese Quelle</td></tr>`).join('')}</table>
     ${ok?'':`<p class="lead" style="margin-top:12px">Sagen Sie einfach „HusKI, ${esc(k)} verbinden“. Dann ${ag.length===1?'kann der '+esc(ag[0].name):'können '+ag.map(a=>esc(a.name)).join(' und ')} damit arbeiten.</p>`}`}
   if(t==='a'){const a=D.agenten.find(x=>x.name===k)||{};const offen=objs().flatMap(o=>o.aufgaben.map(x=>({...x,objekt:o.id}))).filter(x=>x.agent===a.name&&fit(x));
