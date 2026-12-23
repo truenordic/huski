@@ -30,3 +30,6 @@ Es gelten die `huski-grundregeln`. Prüfe zuerst in der Objektakte die Nutzungsa
 
 ## Abschluss
 LOG-Eintrag, neue Fristen in `FRISTEN.md`, `dashboard.json` aktualisieren (Skill `huski-dashboard`).
+
+## Dashboard-Archiv
+Nach dem Jahresabschluss die endgültigen Zahlen des Jahres in `HusKI/dashboard.json` unter `archiv.<Jahr>` nachziehen (`ergebnisse.anlagev`, `ergebnisse.nk`, späte Belege), `archiv.<Jahr>.abgeschlossen` auf das Datum des Abschlusses setzen und das Dashboard neu veröffentlichen. Fehlt das Archivjahr noch, zuerst `ergebnisse` des Jahres dorthin kopieren. Nie ein Archivjahr löschen.
