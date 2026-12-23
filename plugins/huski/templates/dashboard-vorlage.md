@@ -2366,7 +2366,7 @@ details.more>summary{cursor:pointer;color:var(--fjord);font-weight:600;padding:1
 (function(){
 const D=JSON.parse(document.getElementById('data').textContent);
 const app=document.getElementById('app');
-const EORD=['monat','entwuerfe','instand','nk','belege','anlagev'];const EENT=()=>Object.entries(D.ergebnisse).sort((a,b)=>{const x=EORD.indexOf(a[0]),y=EORD.indexOf(b[0]);return (x<0?99:x)-(y<0?99:y)});const EN=(k,e,lg)=>k==='monat'?'Einnahmen & Ausgaben'+(lg?' ':'')+(lg?String((e&&e.name||'').match(/\d{4}/)||D.stand.slice(0,4)):''):k==='belege'?'Belege':(e&&e.name)||'';let dv=null,DVY=0,belKat=null,JAHR=null,JLIVE='',JAHRE=[];let obj='alle',mie='alle',focus=null,shown='e:entwuerfe',selMon=null,belJahr=false;
+const EORD=['monat','entwuerfe','instand','nk','belege','anlagev'];const EENT=()=>Object.entries(D.ergebnisse).sort((a,b)=>{const x=EORD.indexOf(a[0]),y=EORD.indexOf(b[0]);return (x<0?99:x)-(y<0?99:y)});const EN=(k,e,lg)=>k==='monat'?'Einnahmen & Ausgaben'+(lg?' ':'')+(lg?String((e&&e.name||'').match(/\d{4}/)||D.stand.slice(0,4)):''):k==='belege'?'Belege':lg?((e&&e.name)||''):String((e&&e.name)||'').replace(/\s+\d{4}$/,'');let dv=null,DVY=0,belKat=null,JAHR=null,JLIVE='',JAHRE=[];let obj='alle',mie='alle',focus=null,shown='e:entwuerfe',selMon=null,belJahr=false;
 const eur=n=>new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(n||0);
 const eur2=n=>new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR',minimumFractionDigits:2,maximumFractionDigits:2}).format(n||0);
 const dtk=s=>s?s.slice(8,10)+'.'+s.slice(5,7)+'.':'';
