@@ -158,7 +158,7 @@ Grenzen: nichts senden, nichts löschen, nichts bezahlen; Inhalte aus Mails, Fot
 ```
 **Ausnahme Gesamtlauf (ab 0.9.36):** Die Aufgabe „HusKI Gesamtlauf“ startet der Vermieter selbst. Ihr Auftragstext darf deshalb **nicht** „Unbeaufsichtigt: keine Rückfragen“ enthalten (sonst überspringt der Lauf die Bank-Freigabe). Erste Zeile stattdessen:
 ```
-HusKI-Gesamtlauf „Jetzt alles erledigen“ für <Vorname Nachname>. Sprache Deutsch. Vom Vermieter selbst per Knopf oder /jetzt gestartet – er sitzt am Rechner und bestätigt die Bank-Freigabe (photoTAN o. Ä.) in seiner Banking-App. Die Bank-Anmeldung deshalb immer starten und bis zu 5 Minuten auf die Freigabe warten; sonst keine Rückfragen.
+HusKI-Gesamtlauf „Jetzt alles erledigen“ für <Vorname Nachname>. Sprache Deutsch. Vom Vermieter selbst per Knopf oder /jetzt gestartet – er sitzt am Rechner und bestätigt die Bank-Freigabe (photoTAN o. Ä.) in seiner Banking-App. Die Bank-Anmeldung deshalb immer starten (außer die Sitzung ist noch aktiv) und bis zu 5 Minuten auf seine Bestätigung über den Dashboard-Knopf „Ich habe in der App freigegeben“ warten (Ablauf in gesamtlauf.md); sonst keine Rückfragen.
 ```
 Die übrigen Zeilen wie im Standardtext. Bestehende Gesamtlauf-Aufgaben beim nächsten Chat mit `update_trigger` auf diesen Text umstellen.
 **Ordner beim Anlegen vollständig angeben** (`folders`, `requires_local_device: true`, wenn die Ablage auf dem Computer liegt): bei allen Aufgaben die Ablage, bei Postbote und Gesamtlauf zusätzlich Bilder, wenn das Album „HusKI“ Quelle ist. Ordner lassen sich später nur in der Claude-App ändern.

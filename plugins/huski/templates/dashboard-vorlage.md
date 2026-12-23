@@ -518,6 +518,7 @@ details.more>summary{cursor:pointer;color:var(--fjord);font-weight:600;padding:1
 .allv2 .due{color:var(--muted);font-weight:500}.allv2 .due.warn{color:var(--warn);font-weight:600}.allv2 .due.crit{color:var(--crit);font-weight:600}
 .dv .chip.good{background:#e6f3ee;color:#0d5c47}.dv .chip.plain{background:#fff;border:1px solid #dde3e9;color:var(--ink)}
 .tkw.open{background:none!important;margin:0!important;padding:0!important}
+#livebar .frg{display:block;margin:10px 0 2px;padding:9px 16px;border-radius:999px;border:0;background:#00876A;color:#fff;font:inherit;font-weight:600;cursor:pointer}#livebar .frg:disabled{opacity:.6}
 </style>
 </head>
 <body>
@@ -2470,16 +2471,16 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-fire
  if(!MCP){b.textContent='Verbinde …';try{MCP=await Promise.race([window.claude.use('mcp'),new Promise(r=>setTimeout(()=>r(null),5000))])}catch(x){MCP=null}if(!MCP){b.textContent='Direktstart nicht verfügbar – Seite neu laden';setTimeout(applyLive,6000);return}}
  if(trigState(b.dataset.fire)==='laeuft'){const t=b.textContent;b.textContent='Läuft bereits – bitte warten, bis er fertig ist';b.dataset.busy='1';setTimeout(()=>{b.textContent=t;delete b.dataset.busy;applyLive()},5000);return}
  b.dataset.busy='1';const old=b.textContent;b.textContent='Startet …';
- try{const inp={trigger_id:b.dataset.fire};if(b.dataset.fireText)inp.text=b.dataset.fireText;await MCP.callTool('Claude Code Remote','fire_trigger',inp);b.textContent='✓ Gestartet – Bericht kommt als Nachricht';setTimeout(pollRuns,4000)}
+ try{const inp={trigger_id:b.dataset.fire};if(b.dataset.fireText)inp.text=b.dataset.fireText;if(b.dataset.fire===D.gesamtlauf_trigger){RSTART=Date.now();applyLive()}await MCP.callTool('Claude Code Remote','fire_trigger',inp);b.textContent='✓ Gestartet – Bericht kommt als Nachricht';setTimeout(pollRuns,4000)}
  catch(err){b.textContent='Start nicht bestätigt – Status wird geprüft …';setTimeout(pollRuns,3000)}
  setTimeout(()=>{b.textContent=old;delete b.dataset.busy;applyLive()},7000)},true);
 /* Live-Status (ab 0.9.24): Lauf-Zustand der geplanten Aufgaben + Schrittmeldungen des Gesamtlaufs */
 const RUN={},LBL={laeuft:'läuft …',wartet:DU?'wartet auf dich':'wartet auf Sie',fertig:'fertig',fehler:'Fehler'};let LIVE=null,DISM=null;
 function trigState(id){const r=RUN[id];if(!r)return null;if(/PENDING|RUNNING|QUEUED|STARTING/.test(r.status))return'laeuft';if(/FAIL|ERROR|CANCEL/.test(r.status)&&r.fired_at&&Date.now()-Date.parse(r.fired_at)<6*3600e3)return'fehler';return null}
-function liveActive(){return LIVE&&LIVE.zustand&&LIVE.aktualisiert&&Date.now()-Date.parse(LIVE.aktualisiert)<45*60e3}
+let DBREF=null,LIVEID=null,RSTART=0,FREIG=0;function runStart(){const r=D.gesamtlauf_trigger&&RUN[D.gesamtlauf_trigger];let s=RSTART;if(r&&r.fired_at&&trigState(D.gesamtlauf_trigger)==='laeuft')s=Math.max(s,Date.parse(r.fired_at));return Date.now()-s<30*60e3?s:0}function liveActive(){if(!(LIVE&&LIVE.zustand&&LIVE.aktualisiert&&Date.now()-Date.parse(LIVE.aktualisiert)<45*60e3))return false;const s=runStart();return !(s&&Date.parse(LIVE.aktualisiert)<s-120e3)}
 function agentState(a){const g=liveActive()&&LIVE.agenten?LIVE.agenten[a.name]:null;if(g&&g!=='offen')return g;return a.trigger_id?trigState(a.trigger_id):null}
 function applyLive(){try{
- const gl=D.gesamtlauf_trigger?trigState(D.gesamtlauf_trigger):null,lv=liveActive()?LIVE.zustand:null,running=gl==='laeuft'||lv==='laeuft'||lv==='wartet';
+ const gl=D.gesamtlauf_trigger?trigState(D.gesamtlauf_trigger):null,lv=liveActive()?LIVE.zustand:null,running=gl==='laeuft'||lv==='laeuft'||lv==='wartet'||(RSTART&&Date.now()-RSTART<90e3);
  document.querySelectorAll('.node.agent[data-n^="a:"]').forEach(n=>{const a=D.agenten.find(x=>'a:'+x.name===n.dataset.n);if(!a)return;const st=agentState(a);n.classList.toggle('lv-run',st==='laeuft');n.classList.toggle('lv-wait',st==='wartet');n.classList.toggle('lv-err',st==='fehler');n.classList.toggle('lv-done',st==='fertig'&&running);
   const t=n.querySelector('.ast .lvt');if(t)t.textContent=(st&&!(st==='fertig'&&!running))?LBL[st]:''});
  document.querySelectorAll('.runall').forEach(b=>{if(b.dataset.busy)return;b.classList.toggle('lv-run',running);b.textContent=running?'⏳ Läuft …':'▶ Alles jetzt erledigen'});
@@ -2487,11 +2488,11 @@ function applyLive(){try{
  if(show){if(!bar){bar=document.createElement('div');bar.id='livebar';bar.setAttribute('role','status');bar.title='Antippen zum Schließen';bar.onclick=()=>{DISM=LIVE&&LIVE.aktualisiert;bar.remove()};document.body.appendChild(bar)}
   const txt=liveActive()?(LIVE.text||''):'',sch=liveActive()&&LIVE.schritt?LIVE.schritt+' · ':'';
   bar.className=lv==='fertig'?'ok':lv==='fehler'?'err':lv==='wartet'?'wait':'run';
-  bar.textContent=(lv==='fertig'?'✓ HusKI ist fertig · ':lv==='fehler'?'Gesamtlauf mit Fehler · ':'HusKI arbeitet · ')+sch+(txt||'Post und Konto werden geholt …')}
+  const fg=lv==='wartet'&&(LIVE.freigabe_bestaetigt||FREIG===LIVEID);const msg=(lv==='fertig'?'✓ HusKI ist fertig · ':lv==='fehler'?'Gesamtlauf mit Fehler · ':lv==='wartet'?'Bank-Freigabe · ':'HusKI arbeitet · ')+(lv==='wartet'?(fg?'Freigabe gemeldet – HusKI meldet sich bei der Bank an …':'Bitte die Anfrage in der Banking-App bestätigen und dann hier klicken.'):sch+(txt||(liveActive()?'Post und Konto werden geholt …':'HusKI startet …')));const key=msg+(lv==='wartet'&&!fg&&DBREF&&LIVEID?'|b':'');if(bar.dataset.k!==key){bar.dataset.k=key;bar.textContent=msg;if(key.endsWith('|b')){const bt=document.createElement('button');bt.className='frg';bt.type='button';bt.textContent='Ich habe in der App freigegeben';bt.onclick=async ev=>{ev.stopPropagation();bt.disabled=true;bt.textContent='Wird gemeldet …';try{await DBREF.doc('laeufe/'+LIVEID).update({freigabe_bestaetigt:true,freigabe_zeit:new Date().toISOString()});FREIG=LIVEID;applyLive()}catch(e){bt.disabled=false;bt.textContent='Nicht gespeichert – bitte noch einmal'}};bar.appendChild(bt)}}}
  else if(bar)bar.remove()}catch(e){}}
 async function pollRuns(){if(!MCP||document.hidden)return;try{const r=await MCP.callTool('Claude Code Remote','list_triggers',{limit:100});let p=r&&r.payload;if(!p||!p.data){const c=(r&&r.content||[]).find(x=>x.type==='text');if(c)try{p=JSON.parse(c.text)}catch(e){}}
  (p&&p.data||[]).forEach(t=>{if(t.last_run)RUN[t.id]=t.last_run});applyLive()}catch(e){}}
-(async()=>{try{if(!(window.claude&&window.claude.use))return;const db=await window.claude.use('db');if(db)db.collection('laeufe').orderBy('aktualisiert','desc').limit(1).onSnapshot(q=>{LIVE=q.docs&&q.docs[0]?q.docs[0].data():null;applyLive()},()=>{})}catch(e){}})();
+(async()=>{try{if(!(window.claude&&window.claude.use))return;const db=await window.claude.use('db');if(db){DBREF=db;db.collection('laeufe').orderBy('aktualisiert','desc').limit(1).onSnapshot(q=>{LIVE=q.docs&&q.docs[0]?q.docs[0].data():null;LIVEID=q.docs&&q.docs[0]?q.docs[0].id:null;applyLive()},()=>{})}}catch(e){}})();
 setInterval(()=>{if(MCP)pollRuns()},15000);setInterval(applyLive,2000);setTimeout(()=>{if(MCP)pollRuns()},3000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&MCP)pollRuns()});
 const prio=x=>(isDone(x.k)?9:0)+(days(x.d)<0?0:x.c==='warn'?1:x.l==='Frist'&&days(x.d)<=14?1:2)+days(x.d)/10000;
