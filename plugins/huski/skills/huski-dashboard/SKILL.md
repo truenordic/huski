@@ -210,3 +210,5 @@ Wartet der Gesamtlauf auf die Bank (`laeufe/<Startzeit>.zustand` = „wartet“)
 - **▾** hinter dem Titel: die Zeile klappt an Ort und Stelle auf (aufgeklappt **▴**). **›**: die Zeile führt in eine andere Ansicht. Ohne Zeichen: nicht klickbar. Gilt in allen Ansichten, am Computer und auf dem Handy; neue aufklappbare Elemente bekommen `<i class="car"></i>` im Titel.
 - Derselbe Betrag steht überall gleich (z. B. Forderungen auf den Cent, Ergebnis Anlage V auf den Cent). Summen auf volle Euro. Negative Beträge mit echtem Minus „−“.
 - Gelb nur für offen, in Rechnung gestellt oder Warnung; Grün nur für erledigt/eingegangen; Statuszeilen ohne Befund grau.
+
+- Schriftgrößen nur aus der Reihe 12 (Diagrammbeschriftung) · 13 (Zusatzinfo) · 14 (Tabellen, Nebentext) · 15 (Listenzeilen) · 16 (Lagesatz) · 18 fett (Abschnittsüberschriften) · 24 (Kennzahlen) · 32/26 (Titel); keine halben Größen. Karten: Radius 20, feine Linie, kein Schatten.
