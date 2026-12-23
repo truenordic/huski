@@ -431,7 +431,7 @@ details.more>summary{cursor:pointer;color:var(--fjord);font-weight:600;padding:1
 .bk:hover{background:#f3f7f9}.bk.on{background:#eef6f2}.bk.off{opacity:.45}
 .bkn{font-size:15px;font-weight:500}.bkn small{display:block;font-size:13px;color:var(--muted);font-weight:400}
 .bkb{display:flex;height:14px;background:#f1f4f6;border-radius:7px;overflow:hidden}
-.bkb i,.bkl i{display:block;height:100%}.bkb .u,.bkl .u{background:var(--fjord)}.bkb .w,.bkl .w{background:#8fd3bf}.btab .bkc em.we{color:#3d7f6c}.bkb .r,.bkl .r{background:#b9c4cd}
+.bkb i,.bkl i{display:block;height:100%}.bkb .u,.bkl .u{background:var(--fjord)}.bkb .w,.bkl .w{background:#e3b65c}.btab .bkc em.we{color:#3d7f6c}.bkb .r,.bkl .r{background:#b9c4cd}
 .bk b{text-align:right;font-weight:600}
 .bkl{display:flex;flex-wrap:wrap;gap:18px;align-items:center;font-size:13.5px;color:var(--muted);padding:8px 6px 0}
 .bkl span{display:flex;align-items:center;gap:6px}.bkl i{width:12px;height:12px;border-radius:3px}
@@ -506,6 +506,18 @@ details.more>summary{cursor:pointer;color:var(--fjord);font-weight:600;padding:1
 .dvflow svg.net path.hl{stroke:var(--fjord)!important;stroke-width:2!important;opacity:1!important}
 .dvflow svg.net.dim path:not(.hl){opacity:.18!important}
 .dvflow .node{border-bottom-color:#cfd7df!important}
+
+/* Angleichung: Aufgaben-Details, Alle offenen Punkte */
+.opd.inl{background:none!important;border-left:2px solid #dde3e9;border-radius:0!important;padding:4px 0 4px 14px!important;margin:0 0 14px 34px!important;gap:8px!important}
+.opd b{text-transform:none!important;letter-spacing:0!important;font-size:14px!important;color:var(--ink)!important;font-weight:600!important}
+.opd p{color:var(--muted)}
+.allv2 .card.tasks{background:#fff!important;border:1px solid #e2e7ed!important;box-shadow:none!important;border-radius:20px!important;padding:6px 24px!important}
+.allv2 .tasks .dl,.dash .tasks .dl{display:none!important}
+.allv2 .sechead h2{font-size:17px!important;font-weight:700!important;text-transform:none!important;letter-spacing:-.01em!important}
+.allv2 .tkw{border-bottom:1px solid #dde3e9}.allv2 .tkw:last-child{border-bottom:0}
+.allv2 .due{color:var(--muted);font-weight:500}.allv2 .due.warn{color:var(--warn);font-weight:600}.allv2 .due.crit{color:var(--crit);font-weight:600}
+.dv .chip.good{background:#e6f3ee;color:#0d5c47}.dv .chip.plain{background:#fff;border:1px solid #dde3e9;color:var(--ink)}
+.tkw.open{background:none!important;margin:0!important;padding:0!important}
 </style>
 </head>
 <body>
@@ -2503,7 +2515,7 @@ function opInline(x){const q=x.q?`${esc(x.q.art)}: ${esc(x.q.titel)}${x.q.datum?
     <div class="opb">${opBtns(x)}</div></div>`}
 function allHtml(){const act=OPALL.filter(x=>!isDone(x.k)).sort((a,b)=>prio(a)-prio(b)),dn=OPALL.filter(x=>isDone(x.k));
   const g=[['ich','Bei Ihnen'],['andere','Wartet auf andere']].map(([z,l])=>{const xs=act.filter(x=>(x.z==='ich')===(z==='ich'));return xs.length?`<section class="sec"><div class="sechead"><h2>${l} · ${xs.length}</h2></div><div class="card tasks">${xs.map(opRow).join('')}</div></section>`:''}).join('');
-  return `<div class="allv"><button class="back" data-back="1">← Zurück zur Übersicht</button><h1 style="font-size:clamp(30px,4vw,44px)">Alle offenen Punkte</h1><p class="brief">${act.length} offen · Kreis antippen = erledigt · Punkt antippen = Details</p>${g||'<div class="empty">Nichts offen. Schön.</div>'}${dn.length?`<section class="sec"><div class="sechead"><h2>Gerade abgehakt · ${dn.length}</h2></div><div class="card tasks">${dn.map(opRow).join('')}</div></section>`:''}</div>`}
+  return `<header class="dvh"><div class="aur"></div><svg class="mtn" viewBox="0 0 1200 70" preserveAspectRatio="none"><path d="M0 70 L0 48 L160 14 L300 50 L430 6 L560 44 L700 18 L840 52 L980 10 L1100 40 L1200 26 L1200 70Z" fill="#dfe8ee"/><path d="M0 70 L0 60 L220 36 L380 62 L560 30 L760 60 L940 34 L1200 58 L1200 70Z" fill="#f3f7f9"/></svg><div><div class="top"><svg viewBox="0 0 120 64"><path d="M60 2 L92 62 H28 Z" fill="#04d9a6"/><path d="M33 12 L5 60 H61 Z M87 12 L59 60 H115 Z" fill="none" stroke="#0c1029" stroke-width="7"/></svg><span class="tn">TRUE NORDIC</span><span class="sep"></span><span class="brand">Hus<b>KI</b></span><span class="eyebrow" style="margin-left:6px">Stand ${dt(D.stand)}</span></div><h1>Alle offenen Punkte</h1></div></header><div class="stack dv allv2"><div class="dvbar"><button class="dvback" data-back="1">‹ Zurück zur Übersicht</button></div>${g||'<div class="empty">Nichts offen. Schön.</div>'}${dn.length?`<section class="sec"><div class="sechead"><h2>Gerade abgehakt · ${dn.length}</h2></div><div class="card tasks">${dn.map(opRow).join('')}</div></section>`:''}</div>`}
 function opList(OP){
   OPALL=OP;const act=OP.filter(x=>!isDone(x.k)).sort((a,b)=>prio(a)-prio(b)),dn=OP.filter(x=>isDone(x.k));
   const top=act.slice(0,matchMedia('(min-width:901px)').matches?8:5),rest=act.length-top.length;
@@ -2636,7 +2648,7 @@ function renderMain(){
   requestAnimationFrame(draw);
 }
 
-const stc=t=>/nicht zugestellt|unzustellbar|fehlgeschlagen|zurückgekommen|abgelehnt|keine Antwort|überfällig/i.test(t)?'warn':/^Entwurf|offen|vergleichen|wartet/i.test(t)?'warn':/versendet|verschickt|gesendet/i.test(t)?'plain':'good';
+const stc=t=>/nicht zugestellt|unzustellbar|fehlgeschlagen|zurückgekommen|abgelehnt|keine Antwort|überfällig/i.test(t)?'warn':/^Entwurf|offen|vergleichen|wartet/i.test(t)?'warn':/erledigt|bezahlt|bestätigt|beantwortet|abgeschlossen|eingegangen/i.test(t)?'good':'plain';
 function ansChip(e){if(e.antwort)return `<span class="chip ${/absage|abgesagt|abgelehnt/i.test(e.antwort)?'plain':'good'}">${/absage|abgesagt|abgelehnt/i.test(e.antwort)?'Absage':'beantwortet'}</span>`;
   if(/versendet|verschickt|gesendet/i.test(e.status||'')&&e.antwort_erwartet!==false){const d=e.datum?days(e.datum):0;return `<span class="chip ${d<=-7?'warn':'plain'}">noch keine Antwort${d<0?' · seit '+(-d)+(-d===1?' Tag':' Tagen'):''}</span>`}return ''}
 function rows(list,side){return list.length?'<div class="list">'+list.map(e=>`<div class="row"><div class="body"><div class="title">${esc(e.titel)}</div><div class="meta">${e.status?`<span class="chip ${stc(e.status)}">${esc(e.status)}</span>`:''}${e.zahlung?`<span class="chip ${/offen|ausstehend/i.test(e.zahlung)?'warn':'good'}">${/offen|ausstehend/i.test(e.zahlung)?'Zahlung offen':esc(e.zahlung)}</span>`:''}${ansChip(e)}${where(e)}${e.hinweis?`<div style="margin-top:4px;color:var(--warn)">${esc(e.hinweis)}</div>`:''}</div>${e.kontext?`<div class="ktx">${esc(e.kontext)}</div>`:''}</div><div class="side">${side?side(e):dt(e.datum)}</div></div>`).join('')+'</div>':'<div class="empty">Für diese Auswahl gibt es hier noch nichts.</div>'}
@@ -2665,7 +2677,7 @@ function detail(){
     if(belKat&&!cats[belKat])belKat=null;const LF=belKat?LY.filter(e=>KN(e)===belKat):LY;
     const bars=`<div class="bka">${CL.map(c=>`<button class="bk ${belKat===c.n?'on':''} ${belKat&&belKat!==c.n?'off':''}" data-bk="${esc(c.n)}"><span class="bkn">${esc(c.n)}<small>${c.c} ${c.c===1?'Beleg':'Belege'}</small></span><span class="bkb"><i class="u" style="width:${c.u/mx*100}%"></i><i class="w" style="width:${c.w/mx*100}%"></i><i class="r" style="width:${(c.s-c.u-c.w)/mx*100}%"></i></span><b>${eur(c.s)}</b></button>`).join('')}<div class="bkl"><span><i class="u"></i>umlagefähig, über die Betriebskostenabrechnung</span>${anyW?'<span><i class="w"></i>vorgestreckt, per eigener Rechnung an den Mieter</span>':''}<span><i class="r"></i>tragen Sie selbst</span>${belKat?`<button class="bkx" data-bk="">Filter aufheben</button>`:''}</div></div>`;
     const g={};LF.forEach(e=>{const m=(e.datum||'').slice(0,7);(g[m]=g[m]||[]).push(e)});const MA=e=>UA(e)+WA(e);const MK=Object.keys(g).sort().reverse();
-    const tab=`<div class="bmon"><div class="bhd"><span>Monat</span><span>trägt der Mieter</span><span>Betrag</span></div>${MK.map((m,mi)=>`<details class="bmd"${mi===0||belKat?' open':''}><summary><span class="bmn">${MN(m)}<small>${g[m].length} ${g[m].length===1?'Beleg':'Belege'}</small></span><span class="bmm">${eur(g[m].reduce((a,e)=>a+MA(e),0))}</span><span class="bms">${eur(g[m].reduce((a,e)=>a+e.betrag,0))}</span></summary>${g[m].sort((x,y)=>y.datum.localeCompare(x.datum)).map(e=>`<div class="bri"><span class="bd">${new Date(e.datum).toLocaleDateString('de-DE',{day:'numeric',month:'numeric'})}</span><span class="bt">${esc(String(e.titel).replace(/\s·\s/,' – '))}<small>${esc(KN(e))}${obj==='alle'&&D.objekte.length>1?' – '+esc(O(e.objekt).kurzname):''}</small></span><span class="bmm">${MA(e)>0?eur(MA(e)):''}</span><span class="bms">${eur(e.betrag)}</span></div>`).join('')}</details>`).join('')}</div>`;
+    const tab=`<div class="bmon"><div class="bhd"><span>Monat</span><span>umlagefähig</span><span>Betrag</span></div>${MK.map((m,mi)=>`<details class="bmd"${mi===0||belKat?' open':''}><summary><span class="bmn">${MN(m)}<small>${g[m].length} ${g[m].length===1?'Beleg':'Belege'}</small></span><span class="bmm">${eur(g[m].reduce((a,e)=>a+UA(e),0))}</span><span class="bms">${eur(g[m].reduce((a,e)=>a+e.betrag,0))}</span></summary>${g[m].sort((x,y)=>y.datum.localeCompare(x.datum)).map(e=>`<div class="bri"><span class="bd">${new Date(e.datum).toLocaleDateString('de-DE',{day:'numeric',month:'numeric'})}</span><span class="bt">${esc(String(e.titel).replace(/\s·\s/,' – '))}<small>${esc(KN(e))}${obj==='alle'&&D.objekte.length>1?' – '+esc(O(e.objekt).kurzname):''}</small></span><span class="bmm">${UA(e)>0?eur(UA(e)):WA(e)>0?'vorgestreckt':''}</span><span class="bms">${eur(e.betrag)}</span></div>`).join('')}</details>`).join('')}</div>`;
     const vgA=LY.reduce((a,e)=>a+WA(e),0);return h+`<div class="kv4b">`+kv([['Belege',LY.length],['Summe',eur(sumA)],['umlagefähig',eur(umA)]].concat(vgA>0?[['vorgestreckt',eur(vgA)]]:[]))+`</div>`+`<h4 class="bh">Wofür das Geld ausgegeben wurde</h4>`+bars+`<h4 class="bh">${belKat?esc(belKat)+' · '+LF.length+' '+(LF.length===1?'Beleg':'Belege'):'Alle Belege'}</h4>`+(LF.length?tab:'<div class="empty">Keine Belege.</div>')}
   if(k==='belege'){const sum=L.reduce((a,e)=>a+e.betrag,0),um=L.filter(e=>/umlagefähig/.test(e.kostenart)).reduce((a,e)=>a+e.betrag,0);const g={};L.forEach(e=>(g[e.kostenart]=g[e.kostenart]||[]).push(e));
     return h+kv([['Belege',L.length],['Summe',eur(sum)],['umlagefähig',eur(um)]])+`<table class="tb">${Object.entries(g).map(([ka,es])=>`<tr><td><b style="font-weight:600">${esc(ka)}</b>${es.map(e=>`<small>${dt(e.datum)} · ${esc(e.titel)}${obj==='alle'?' · '+esc(O(e.objekt).kurzname):''}</small>`).join('')}</td><td>${eur(es.reduce((a,e)=>a+e.betrag,0))}</td></tr>`).join('')}<tr class="sum"><td>Gesamt</td><td>${eur(sum)}</td></tr></table>`}
@@ -2778,4 +2790,5 @@ render();
 </script>
 </body>
 </html>
+
 ~~~~
