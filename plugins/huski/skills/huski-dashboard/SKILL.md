@@ -204,3 +204,9 @@ Das Dashboard fragt alle 15 Sekunden mit `list_triggers` ab, welche geplanten Au
 
 ## Bank-Freigabe im Gesamtlauf (ab 0.9.36)
 Wartet der Gesamtlauf auf die Bank (`laeufe/<Startzeit>.zustand` = „wartet“), zeigt die Statusleiste oben den Knopf **„Ich habe in der App freigegeben“**. Der Klick schreibt `freigabe_bestaetigt: true` (und `freigabe_zeit`) in dasselbe Dokument; erst danach schließt der Lauf die Bank-Anmeldung genau einmal ab. Die Sitzung bleibt danach bis zu 10 Stunden aktiv, weitere Läufe des Tages brauchen keine neue Freigabe. Nach dem Druck auf „Alles jetzt erledigen“ blendet die Leiste ältere Läufe aus und zeigt „HusKI startet …“, bis der neue Lauf seinen Status schreibt.
+
+
+## Klick-Zeichen und Zahlenformat (ab 0.9.36)
+- **▾** hinter dem Titel: die Zeile klappt an Ort und Stelle auf (aufgeklappt **▴**). **›**: die Zeile führt in eine andere Ansicht. Ohne Zeichen: nicht klickbar. Gilt in allen Ansichten, am Computer und auf dem Handy; neue aufklappbare Elemente bekommen `<i class="car"></i>` im Titel.
+- Derselbe Betrag steht überall gleich (z. B. Forderungen auf den Cent, Ergebnis Anlage V auf den Cent). Summen auf volle Euro. Negative Beträge mit echtem Minus „−“.
+- Gelb nur für offen, in Rechnung gestellt oder Warnung; Grün nur für erledigt/eingegangen; Statuszeilen ohne Befund grau.
