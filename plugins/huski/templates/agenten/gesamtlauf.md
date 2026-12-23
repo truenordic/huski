@@ -11,7 +11,7 @@ Stand in die Datenbank des Dashboard-Artefakts schreiben (`artefakt.slug` aus `d
 - keine Namen, Beträge oder Kontodaten; scheitert ein Schreiben, einmal wiederholen, sonst ohne Status weiter
 
 ## Ablauf
-- **Stufe 1 – Quellen, nacheinander:** Postbote nach `postbote.md` (alle aktiven Quellen), dann Bank nach `kassenwart.md` Schritt 2.
+- **Stufe 1 – Quellen, nacheinander:** Postbote nach `postbote.md` (alle aktiven Quellen), dann Bank nach `kassenwart.md` Schritt 2. Im Gesamtlauf sitzt der Vermieter am Rechner: die Bank-Anmeldung deshalb **immer starten** und ihn sofort per Nachricht um die Freigabe bitten, auch wenn die letzte Abfrage erst kurz her ist. Erst wenn nach 5 Minuten keine Freigabe kommt, den letzten Stand übernehmen und die Quelle gelb markieren.
 - **Stufe 2 – Verarbeiten, je Objekt:** Kassenwart (Soll/Ist), Buchhalter (neue Belege; Monatsabschluss nur, wenn der Vormonat fehlt), Mieterbetreuer, Fristenwächter, Hausmeister – jeweils nach ihrer Datei in `_System/agenten/`.
 - **Stufe 3 – nur wenn fällig:** Steuerfuchs und Mieterwechsel, wenn ihr letzter Lauf laut `dashboard.json` länger als einen Monat zurückliegt oder der Auslöser es ausdrücklich verlangt.
 
