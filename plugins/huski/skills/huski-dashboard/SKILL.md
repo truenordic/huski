@@ -212,3 +212,4 @@ Wartet der Gesamtlauf auf die Bank (`laeufe/<Startzeit>.zustand` = „wartet“)
 - Gelb nur für offen, in Rechnung gestellt oder Warnung; Grün nur für erledigt/eingegangen; Statuszeilen ohne Befund grau.
 
 - Schriftgrößen nur aus der Reihe 12 (Diagrammbeschriftung) · 13 (Zusatzinfo) · 14 (Tabellen, Nebentext) · 15 (Listenzeilen) · 16 (Lagesatz) · 18 fett (Abschnittsüberschriften) · 24 (Kennzahlen) · 32/26 (Titel); keine halben Größen. Karten: Radius 20, feine Linie, kein Schatten.
+- Eine Fluchtlinie: Am Computer beginnen alle Inhalte (Kopf, Zeilen außerhalb der Karten, Zurück-Link, Tabs, Fußzeile, Karteninhalte) 32 px innerhalb der Kartenkante; auf dem Handy Karteninhalt und Kopf 20 px.

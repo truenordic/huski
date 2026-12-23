@@ -557,6 +557,18 @@ body .plk,body .plk span{font-size:13px!important}
 body .mb small,body .mbars small{font-size:12px!important}
 body .nkh b,body .tth b,body .mts b,body .ttb b{font-size:15px!important}
 body .grid2 .sechead h2,body .sec .sechead h2{font-size:18px!important;font-weight:700!important}
+
+/* Eine Fluchtlinie (0.9.36): Inhalte außerhalb und innerhalb der Karten beginnen am Computer 32 px, auf dem Handy 20 px innerhalb der Kartenkante */
+@media(min-width:901px){
+ body header,body header.dvh{padding-left:32px!important;padding-right:32px!important}
+ body .sline{padding-left:32px!important;padding-right:32px!important}
+ body .dvbar{padding-left:32px!important;padding-right:32px!important;box-sizing:border-box}
+ body .dvbar .dvtabs{padding-left:0!important;padding-right:0!important}
+ body .foot{padding-left:36px!important;padding-right:36px!important}
+ body .card.tteam.tv1{padding:18px 32px!important}
+ body .allv2 .card.tasks{padding:6px 32px!important}
+}
+@media(max-width:900px){body .card.det{padding:22px 20px!important}}
 </style>
 </head>
 <body>
