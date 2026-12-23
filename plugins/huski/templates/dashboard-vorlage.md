@@ -519,6 +519,7 @@ details.more>summary{cursor:pointer;color:var(--fjord);font-weight:600;padding:1
 .dv .chip.good{background:#e6f3ee;color:#0d5c47}.dv .chip.plain{background:#fff;border:1px solid #dde3e9;color:var(--ink)}
 .tkw.open{background:none!important;margin:0!important;padding:0!important}
 #livebar .frg{display:block;margin:10px 0 2px;padding:9px 16px;border-radius:999px;border:0;background:#00876A;color:#fff;font:inherit;font-weight:600;cursor:pointer}#livebar .frg:disabled{opacity:.6}
+@media(max-width:900px){.grid2{display:flex!important;flex-direction:column;gap:32px!important}.grid2 .card.mres{margin-top:0!important}.grid2 .tasks .more,.grid2 .tasks .allbtn{margin-bottom:6px}}
 </style>
 </head>
 <body>
