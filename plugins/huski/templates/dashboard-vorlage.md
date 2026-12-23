@@ -2256,7 +2256,7 @@ const DK='huski-erledigt';
 function marks(){try{return JSON.parse(localStorage.getItem(DK)||'{}')}catch(e){return {}}}
 function setMark(k,v){try{const m=marks();if(v)m[k]=D.stand;else delete m[k];localStorage.setItem(DK,JSON.stringify(m))}catch(e){}}
 function isDone(k){const m=marks();return m[k]&&m[k]===D.stand}
-const OPEN=new Set();let FLOWOPEN=matchMedia('(min-width:701px)').matches;
+const OPEN=new Set();const DESK=()=>matchMedia('(min-width:701px)').matches;let FLOWOPEN=DESK();addEventListener('resize',()=>{const fw=document.getElementById('flowwrap');if(fw&&DESK()&&!fw.open){fw.open=true}});
 function TELLINK(root){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),ns=[];while(w.nextNode()){const n=w.currentNode;if(/(0\d{2,5}[ \/-]?\d{3,}(?:[ -]?\d{2,})*)/.test(n.nodeValue)&&!n.parentElement.closest('a,button,select,textarea,script,style'))ns.push(n)}ns.forEach(n=>{const f=document.createDocumentFragment();n.nodeValue.split(/(0\d{2,5}[ \/-]?\d{3,}(?:[ -]?\d{2,})*)/).forEach((s,i)=>{if(i%2){const a=document.createElement('a');a.href='tel:'+s.replace(/[^\d+]/g,'');a.textContent=s;a.className='tel';f.appendChild(a)}else f.appendChild(document.createTextNode(s))});n.parentNode.replaceChild(f,n)})}
 const cl=q=>'https://claude.ai/new?q='+encodeURIComponent(q);
 let MCP=null;try{if(window.claude&&window.claude.use)window.claude.use('mcp').then(m=>{MCP=m}).catch(()=>{})}catch(e){}
@@ -2413,7 +2413,7 @@ function renderMain(){
   <div class="foot"><span>HusKI erstellt Entwürfe. Versenden, Bezahlen und Unterschreiben bleibt bei Ihnen.<br>Tipp: Legen Sie sich diese Seite als Lesezeichen an (⌘D bzw. Strg+D), auf dem Handy über „Zum Home-Bildschirm“. Der Link bleibt immer gleich.</span><span>Hus<b style="color:var(--nord)">KI</b> ${esc(document.querySelector('meta[name="huski-vorlage"]')?.content?'Version '+document.querySelector('meta[name="huski-vorlage"]').content:'')} · True Nordic</span></div>`;
 
   if(DU)app.innerHTML=DUIFY(app.innerHTML);
-  {const fw=document.getElementById('flowwrap');if(fw){if(FLOWOPEN)fw.open=true;fw.addEventListener('toggle',()=>{FLOWOPEN=fw.open;requestAnimationFrame(draw)})}}
+  {const fw=document.getElementById('flowwrap');if(fw){if(FLOWOPEN||DESK())fw.open=true;fw.addEventListener('toggle',()=>{FLOWOPEN=fw.open;requestAnimationFrame(draw)})}}
   TELLINK(app);
   const sO=document.getElementById('selO');sO.onchange=e=>{obj=e.target.value;mie='alle';render()};
   const sM=document.getElementById('selM');if(sM)sM.onchange=e=>{mie=e.target.value;render()};
