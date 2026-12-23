@@ -384,7 +384,47 @@ details.more>summary{cursor:pointer;color:var(--fjord);font-weight:600;padding:1
  .fab{width:52px!important;height:52px!important;padding:0!important;border-radius:50%!important;justify-content:center;right:20px!important;bottom:20px!important}.fab .t{display:none!important}
  .foot{border-top:0!important}
 }
-@media(max-width:900px){.hc{display:none}}@media(min-width:901px){.dv .det{border:1px solid #e2e7ed!important;box-shadow:none!important;border-radius:20px!important;padding:28px 32px!important}.dv .det>.eyebrow:first-child{display:none}.dv .det h3{font-size:24px;font-weight:600;letter-spacing:-.01em}.dv .kv small{text-transform:none!important;letter-spacing:0!important;font-size:14px!important}.dv .dvbar{border-bottom:0}}</style>
+@media(max-width:900px){.hc{display:none}}@media(min-width:901px){.dv .det{border:1px solid #e2e7ed!important;box-shadow:none!important;border-radius:20px!important;padding:28px 32px!important}.dv .det>.eyebrow:first-child{display:none}.dv .det h3{font-size:24px;font-weight:600;letter-spacing:-.01em}.dv .kv small{text-transform:none!important;letter-spacing:0!important;font-size:14px!important}.dv .dvbar{border-bottom:0}}
+/* 0.9.35 Flussdiagramm ruhig */
+.dvflow .flow{background:#fff!important;border:1px solid #e2e7ed!important;box-shadow:none!important;border-radius:20px!important;padding:26px 30px 18px!important}
+.dvflow .cols{grid-template-columns:minmax(0,.85fr) minmax(0,1.6fr) minmax(0,.9fr)!important;column-gap:64px!important;align-items:start!important}
+.dvflow .colm{display:flex!important;flex-direction:column;gap:8px}
+.dvflow .colm.ag{display:flex!important;grid-template-columns:none!important}
+.dvflow .cap{text-transform:none!important;letter-spacing:0!important;font-size:15px!important;font-weight:600!important;color:var(--ink)!important;margin:0 0 6px!important;text-align:left!important}
+.dvflow .node{background:#fff!important;border:1px solid #e2e7ed!important;box-shadow:none!important;border-radius:10px!important;padding:10px 12px!important;min-height:48px;gap:10px!important;align-items:center}
+.dvflow .node svg:first-child{flex:0 0 auto;opacity:.75}
+.dvflow .node .nl{flex:1;font-weight:500}
+.dvflow .node .qw{display:block;color:var(--warn);font-weight:600;font-size:13px;margin-top:2px}
+.dvflow .node.agent{display:flex!important;flex-direction:row!important;align-items:flex-start!important;padding:10px 12px!important}
+.dvflow .node.agent .anm{flex:1;min-width:0}.dvflow .node.agent .anm b{display:block;font-weight:600;font-size:14.5px}
+.dvflow .node.agent .anm small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:var(--muted);font-size:13.5px;font-weight:400;line-height:1.35;margin-top:2px}
+.dvflow .node.agent .awh{flex:0 0 auto;color:var(--muted);font-size:13px;white-space:nowrap;margin-left:6px}
+.dvflow .node .dot{flex:0 0 auto}
+.dvflow .node.out .cnt{color:var(--ink)!important;font-size:15px!important;font-weight:600!important}
+.dvflow .node.out .nl small{display:none!important}
+.dvflow svg.net path{stroke:#d5dde4!important;stroke-width:1!important;opacity:.7!important;fill:none}
+.dvflow svg.net circle{display:none!important}
+.dvflow svg.net path.hl{stroke:var(--fjord)!important;stroke-width:2!important;opacity:1!important}
+.dvflow svg.net.dim path:not(.hl){opacity:.25!important}
+.dvflow .cols.dim .node:not(.hl){opacity:.45}
+.dvflow .node.hl{border-color:var(--fjord)!important}.dvflow .node.sel{box-shadow:0 0 0 2px var(--fjord) inset!important}
+.dvflow .flowhint{color:var(--muted);font-size:14px;margin-top:16px}
+
+/* Flussdiagramm: Listen statt Kästchen */
+.dvflow .cols{align-items:stretch!important;column-gap:72px!important}
+.dvflow .colm{gap:0!important}
+.dvflow .colm:not(.ag)>.node:first-of-type{margin-top:auto}
+.dvflow .colm:not(.ag)>.node:last-of-type{margin-bottom:auto}
+.dvflow .node{background:transparent!important;border:0!important;border-bottom:1px solid #eef1f4!important;border-radius:0!important;padding:12px 6px!important;min-height:46px;transition:background .2s,opacity .2s}
+.dvflow .colm>.node:last-of-type{border-bottom:0!important}
+.dvflow .node.out svg{display:none!important}
+.dvflow .node.agent .anm small{-webkit-line-clamp:3!important}
+.dvflow .node.hl{background:#f1f8f5!important;box-shadow:inset 3px 0 0 var(--fjord)!important}
+.dvflow .node.sel,.dvflow .node:focus{outline:none!important}.dvflow .node.sel{border:0!important;border-bottom:1px solid #eef1f4!important;background:#e6f3ee!important;box-shadow:inset 3px 0 0 var(--fjord)!important}
+
+@keyframes huskiLn{to{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){.dvflow svg.net path.hl{animation:none;stroke-dasharray:none;stroke-dashoffset:0}}
+</style>
 </head>
 <body>
 <!-- HusKI-Dashboard im Corporate Design von True Nordic. Feste Darstellung; Claude ersetzt nur den JSON-Inhalt im Daten-Block. -->
@@ -2459,11 +2499,11 @@ function renderMain(){
     ${dv==='team'?`<section class="sec"><div class="card tteam tv1">${(()=>{const W=D.agenten.filter(a=>ADOT(a)==='warn'),G=D.agenten.filter(a=>ADOT(a)==='good').length;return `<div class="tth"><span class="dot ${W.length?'warn':'good'}"></span><span><b>${G} von ${D.agenten.length} Agenten ok</b>${W.length?`<small>Hinweis: ${W.map(a=>esc(a.name)).join(', ')}</small>`:'<small>Alles läuft</small>'}</span></div>`})()}<a class="ob pri runall trun"${D.gesamtlauf_trigger?` data-fire="${esc(D.gesamtlauf_trigger)}"${obj!=='alle'?` data-fire-text="Nur Objekt ${esc(O(obj).kurzname)} bearbeiten."`:''}`:''} role="button" tabindex="0" ${D.gesamtlauf_trigger?'data-href':'target="_blank" rel="noopener" href'}="${cl('/jetzt – HusKI, jetzt alles erledigen'+(obj!=='alle'?' (nur '+O(obj).kurzname+')':'')+'.')}" title="Alle Agenten jetzt einmal ausführen: erst Post und Konto, dann der Rest">▶ Alles jetzt erledigen</a></div>
       <div class="dvflow"><div class="card flow" id="flow"><svg class="net" id="net"></svg>
           <div class="cols" id="cols">
-            <div class="colm"><div class="cap">Quellen</div>${D.quellen.map(q=>{const ok=q.status==='aktiv';return `<button class="node ${ok?'':'off'}" data-n="q:${esc(q.name)}">${icon(q.art)}<span class="nl">${esc(q.name)}<span class="qst ${ok?'':'pend'}" style="margin:3px 0 0">${QST(q)}</span></span></button>`}).join('')}</div>
-            <div class="colm ag"><div class="cap">Agenten</div>${D.agenten.map(a=>`<button class="node agent ${a.status!=='aktiv'?'idle':''}" data-n="a:${esc(a.name)}"><div class="an">${aic(a.icon)}<span class="anm">${esc(a.name)}</span><span class="ast"><span class="dot ${ADOT(a)}"></span><b class="lvt"></b></span>${a.braucht_computer?'<span class="pcb" title="läuft nur, wenn Ihr Computer an ist"><svg class="pc" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/></svg></span>':''}</div><div class="ar" title="${esc((AS(a).zuletzt||'')+' · '+(AS(a).ergebnis||''))}">${esc(KURZ(a))}</div></button>`).join('')}</div>
+            <div class="colm"><div class="cap">Quellen</div>${D.quellen.map(q=>{const ok=q.status==='aktiv';return `<button class="node ${ok?'':'off'}" data-n="q:${esc(q.name)}">${icon(q.art)}<span class="nl">${esc(q.name)}${ok&&!q.veraltet?'':`<small class="qw">${QST(q)}</small>`}</span></button>`}).join('')}</div>
+            <div class="colm ag"><div class="cap">Agenten</div>${D.agenten.map(a=>`<button class="node agent ${a.status!=='aktiv'?'idle':''}" data-n="a:${esc(a.name)}">${aic(a.icon)}<span class="anm"><b>${esc(a.name)}</b><small>${esc(String(AS(a).ergebnis||'').replace(/^\s*manuell gestartet:\s*/i,''))}</small></span><span class="awh">${esc(WANN(a))}</span>${ADOT(a)==='warn'||ADOT(a)==='crit'?`<span class="dot ${ADOT(a)}"></span>`:''}${a.braucht_computer&&!D.agenten.every(x=>x.braucht_computer)?'<span class="pcb" title="läuft nur, wenn Ihr Computer an ist"><svg class="pc" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/></svg></span>':''}</button>`).join('')}</div>
             <div class="colm"><div class="cap">Ergebnisse</div>${Object.entries(D.ergebnisse).map(([k,e])=>`<button class="node out" data-n="e:${k}">${icon('doc')}<span class="nl">${k==='belege'?'Belege':esc(e.name)}<small>${k==='belege'?MN(belCm())+' · '+belCnt().j+' im Jahr':esc(e.unter)}</small></span><span class="cnt">${k==='monat'?(jsoll-jist>0?eur(jsoll-jist):foSum>0?eur(foSum):'✓'):cnt(k)}</span></button>`).join('')}</div>
           </div>
-          <p class="flowhint">Antippen zeigt Verbindungen und den Aufriss darunter. ${D.agenten.some(a=>a.braucht_computer)?`<span class="pcb"><svg class="pc" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/></svg></span> Diese Agenten greifen auf Ihren Computer zu und laufen nur, wenn er an ist und die Claude-App geöffnet ist. Alle anderen arbeiten in der Cloud, auch wenn Ihr Computer aus ist.`:''}</p>
+          <p class="flowhint">Antippen zeigt die Wege. ${D.agenten.every(a=>a.braucht_computer)?'Alle Agenten laufen auf Ihrem Computer, solange er an ist und die Claude-App läuft.':D.agenten.some(a=>a.braucht_computer)?'<span class="pcb"><svg class="pc" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/></svg></span> Diese Agenten laufen nur, wenn Ihr Computer an ist und die Claude-App geöffnet ist.':''}</p>
         </div></div>
       ${/^[qa]:/.test(shown)?`<div class="card det" id="det">${detail()}</div>`:''}
       <div class="sechead"><h2>Alle Agenten</h2><small>antippen für Details</small></div><div class="card mteam tv">${(()=>{const W=D.agenten.filter(a=>ADOT(a)==='warn').length,G=D.agenten.filter(a=>ADOT(a)==='good').length,R=[...D.agenten].sort((a,b)=>(ADOT(b)==='warn')-(ADOT(a)==='warn'));return `<details class="mtall"><summary class="mtsum"><span class="dot ${W?'warn':'good'}"></span><span class="mts"><b>${G} von ${D.agenten.length} Agenten ok</b>${W?`<small>Hinweis: ${D.agenten.filter(a=>ADOT(a)==='warn').map(a=>esc(a.name)).join(', ')}</small>`:''}</span><span class="chev">▾</span></summary>${R.map(a=>`<details class="mta"><summary>${aic(a.icon,28)}<span class="mtn"><b>${esc(a.name)}</b><small>${esc(a.status==='aktiv'?WANN(a)+' · '+KE(a):KE(a))}</small></span><span class="dot ${ADOT(a)}"></span></summary><div class="mtd"><p>${esc(String(AS(a).ergebnis||'').replace(/^\s*manuell gestartet:\s*/i,''))}</p><p class="q">${esc(a.zeitplan||a.rhythmus||'')}${a.braucht_computer?' · braucht Ihren Computer':''}</p>${a.trigger_id?`<a class="ob" data-fire="${esc(a.trigger_id)}" role="button" tabindex="0" data-href="${cl('HusKI, '+a.name+' jetzt ausführen.')}">▶ Jetzt starten</a>`:''}</div></details>`).join('')}</details><div class="mtq">${D.quellen.map(q=>`<span><i class="dot ${q.status!=='aktiv'?'off':q.veraltet?'warn':'good'}"></i>${esc(q.name)}${q.status==='aktiv'&&q.veraltet&&q.veraltet_kurz?' · '+esc(q.veraltet_kurz):''}</span>`).join('')}</div>`})()}</div></section>`
@@ -2502,6 +2542,7 @@ function renderMain(){
   app.querySelectorAll('[data-dvback]').forEach(b=>b.onclick=()=>backDV());
   app.classList.toggle('isdv',!!dv);if(dv==='team'){const ma=app.querySelector('.mteam.tv .mtall');if(ma)ma.open=true}
   app.querySelectorAll('#cols .node').forEach(b=>b.onclick=()=>{const n=b.dataset.n;if(n.startsWith('e:')){openDV(n);return}focus=focus===n?null:n;shown=n;render();setTimeout(()=>document.getElementById('det')?.scrollIntoView({behavior:'smooth',block:'center'}),30)});
+  app.querySelectorAll('#cols .node').forEach(b=>{b.onmouseenter=()=>{HOV=b.dataset.n;draw()};b.onmouseleave=()=>{HOV=null;draw()}});
   requestAnimationFrame(draw);
 }
 
@@ -2587,7 +2628,7 @@ function detail(){
   return h+rows(L.sort((a,b)=>(b.datum||'').localeCompare(a.datum||'')));
 }
 
-let EDGES=[];
+let EDGES=[],HOV=null;const FOCUSG=()=>focus;
 function draw(){
   const flow=document.getElementById('flow'),svg=document.getElementById('net');if(!flow)return;
   const R=flow.getBoundingClientRect();svg.setAttribute('viewBox',`0 0 ${R.width} ${R.height}`);
@@ -2598,7 +2639,7 @@ function draw(){
     h+=`<path id="p${i}" class="${e.live?'live':''}" d="M${x1},${A.y} C${m},${A.y} ${m},${B.y} ${x2},${B.y}"/>`;
     if(e.live){const dur=(8+((i*7)%10)/2).toFixed(1),b=-((i*2.3)%9).toFixed(1);h+=`<circle class="halo" r="6"><animateMotion dur="${dur}s" repeatCount="indefinite" begin="${b}s"><mpath href="#p${i}"/></animateMotion></circle><circle r="2.6"><animateMotion dur="${dur}s" repeatCount="indefinite" begin="${b}s"><mpath href="#p${i}"/></animateMotion></circle>`}});
   svg.innerHTML=h;
-  const cols=document.getElementById('cols');if(!focus){cols.classList.remove('dim');svg.classList.remove('dim');return}const on=new Set([focus]);
+  const cols=document.getElementById('cols');cols.querySelectorAll('.hl,.sel').forEach(x=>x.classList.remove('hl','sel'));const focus=HOV||FOCUSG();if(!focus){cols.classList.remove('dim');svg.classList.remove('dim');return}const on=new Set([focus]);
   EDGES.forEach(e=>{if(e.f===focus||e.t===focus){on.add(e.f);on.add(e.t);document.getElementById(e.id)?.classList.add('hl')}});
   if(focus.startsWith('q:'))EDGES.forEach(e=>{if(on.has(e.f)&&e.f.startsWith('a:')){on.add(e.t);document.getElementById(e.id)?.classList.add('hl')}});
   if(focus.startsWith('e:'))EDGES.forEach(e=>{if(on.has(e.t)&&e.t.startsWith('a:')){on.add(e.f);document.getElementById(e.id)?.classList.add('hl')}});
