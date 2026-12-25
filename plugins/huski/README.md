@@ -12,7 +12,7 @@ HusKI ist ein Plugin für Claude, mit dem private Vermieter in Deutschland ihre 
 - **Mietanpassung:** prüft und berechnet Index- und Staffelmieten
 - **Steuer:** bereitet die Anlage V als Ausfüllhilfe vor
 - **Mietrecht aktuell:** weist auf relevante Neuerungen hin
-- **Dashboard:** immer gleicher Aufbau aus Quellen, Agenten, Ergebnissen, To-dos, Zahlungen und Mietern
+- **Dashboard:** immer gleicher Aufbau aus Quellen, Helfern, Ergebnissen, To-dos, Zahlungen und Mietern
 
 ## Befehle
 `/einrichten` · `/dashboard` · `/jetzt` · `/feedback` · `/posteingang` · `/beleg` · `/mieterpost` · `/schaden` · `/zahlungen` · `/monatsabschluss` · `/nk-abrechnung` · `/mietanpassung` · `/jahresabschluss` · `/mietrecht`

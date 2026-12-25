@@ -1,8 +1,8 @@
 ---
-description: "Alle HusKI-Agenten jetzt einmal außer der Reihe ausführen – erst Post und Konto, dann der Rest"
+description: "Alle HusKI-Helfer jetzt einmal außer der Reihe ausführen – erst Post und Konto, dann der Rest"
 ---
 
-Gesamtlauf „Jetzt alles erledigen“. Der Vermieter sitzt gerade am Rechner und möchte, dass HusKI einmal alles abarbeitet, unabhängig vom Zeitplan. Wenn in $ARGUMENTS ein Objekt genannt ist, nur dieses Objekt bearbeiten, sonst alle. Wenn ein einzelner Agent genannt ist („Agent Kassenwart jetzt …“), nur diesen ausführen, aber Stufe 1 vorher erledigen, falls er Quelldaten braucht.
+Gesamtlauf „Jetzt alles erledigen“. Der Vermieter sitzt gerade am Rechner und möchte, dass HusKI einmal alles abarbeitet, unabhängig vom Zeitplan. Wenn in $ARGUMENTS ein Objekt genannt ist, nur dieses Objekt bearbeiten, sonst alle. Wenn ein einzelner Agent genannt ist („Helfer Kassenwart jetzt …“ oder „Agent Kassenwart jetzt …“), nur diesen ausführen, aber Stufe 1 vorher erledigen, falls er Quelldaten braucht.
 
 Zuerst den Skill `huski-grundregeln` befolgen. Die geplanten Aufgaben bleiben unverändert; dieser Lauf kommt nur zusätzlich.
 
