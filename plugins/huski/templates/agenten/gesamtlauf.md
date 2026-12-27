@@ -1,4 +1,4 @@
-<!-- HusKI-Agentenanweisung · Stand: 0.9.42 -->
+<!-- HusKI-Agentenanweisung · Stand: 0.9.45 -->
 # HusKI-Gesamtlauf „Jetzt alles erledigen“
 
 Zuerst `_gemeinsam.md` lesen. Ausgelöst per Knopf im Dashboard, mit `/jetzt` oder als Probelauf der Einrichtung. **Der Vermieter hat diesen Lauf selbst gestartet und sitzt am Rechner.** Er wartet darauf, die Bank-Freigabe in seiner Banking-App zu bestätigen. Dieser Lauf ist deshalb **nicht unbeaufsichtigt**, auch wenn er als geplante Aufgabe läuft: Hinweise wie „keine Rückfragen“ oder „im automatischen Lauf nicht bestätigbar“ gelten hier nicht für die Bank.
@@ -22,7 +22,7 @@ Stand in die Datenbank des Dashboard-Artefakts schreiben (`artefakt.slug` aus `d
   6. Umsätze des laufenden und des Vormonats lesen. **Nicht abmelden** – die Sitzung bleibt für weitere Läufe des Tages bestehen und endet von selbst.
   7. Nur in diesen Fällen den letzten Stand übernehmen und die Quelle nach `kassenwart.md` gelb markieren: kein Bank-Konnektor verfügbar, Sicherheitsstopp der Erweiterung, Fehler der Bank, oder nach 5 Minuten kein Klick. In `quellen[].veraltet`, im Ergebnis des Kassenwarts und im Bericht **genau diesen Grund** nennen (z. B. „keine Freigabe innerhalb von 5 Minuten“, „Konnektor nicht erreichbar: <Fehler>“). Die Begründung „im automatischen Lauf nicht bestätigbar“ ist im Gesamtlauf nicht zulässig.
 - **Stufe 2 – Verarbeiten, je Objekt:** Kassenwart (Soll/Ist), Buchhalter (neue Belege; Monatsabschluss nur, wenn der Vormonat fehlt), Mieterbetreuer, Fristenwächter, Hausmeister – jeweils nach ihrer Datei in `_System/agenten/`.
-- **Stufe 3 – nur wenn fällig:** Steuerfuchs und Mieterwechsel, wenn ihr letzter Lauf laut `dashboard.json` länger als einen Monat zurückliegt oder der Auslöser es ausdrücklich verlangt.
+- **Stufe 3 – Anlage V, immer:** Steuerfuchs nach `steuerfuchs.md` – Anlage V des laufenden Jahres mit den Ergebnissen aus Stufe 1 und 2 fortschreiben (neue Zahlungen, bezahlte Forderungen, neue Belege). Mieterwechsel nur, wenn sein letzter Lauf laut `dashboard.json` länger als einen Monat zurückliegt oder der Auslöser es ausdrücklich verlangt.
 
 ## Abschluss
 `dashboard.json` frisch lesen; bei jedem ausgeführten Agenten `zuletzt`, `letzter_lauf`, `ergebnis` (mit „manuell gestartet“), `je_objekt`; `naechster_lauf` unverändert; Quellen nach `_gemeinsam.md` Abschnitt 5 Punkt 2. Logbuch je Objekt „JJJJ-MM-TT | Gesamtlauf“. Dann veröffentlichen (Abschnitt 5) und Live-Status „fertig“.

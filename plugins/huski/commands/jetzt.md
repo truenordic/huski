@@ -23,8 +23,8 @@ Zuerst den Skill `huski-grundregeln` befolgen. Die geplanten Aufgaben bleiben un
 6. **Fristenwächter:** Fristen und Termine prüfen und in den Kalender eintragen.
 7. **Hausmeister:** Schäden, Wartungen und Betreiberpflichten prüfen (Skills `instandhaltung`, `betreiberpflichten`).
 
-**Stufe 3 – nur wenn fällig oder ausdrücklich gewünscht:**
-8. **Steuerfuchs** (Anlage V fortschreiben) und **Mieterwechsel**: nur ausführen, wenn ihr letzter Lauf länger als einen Monat her ist oder der Vermieter es verlangt.
+**Stufe 3 – Anlage V immer, Mieterwechsel nur wenn fällig:**
+8. **Steuerfuchs** (Anlage V des laufenden Jahres mit den neuen Zahlungen und Belegen aus Stufe 1 und 2 fortschreiben) läuft bei jedem Gesamtlauf. **Mieterwechsel** nur, wenn sein letzter Lauf länger als einen Monat her ist oder der Vermieter es verlangt.
 
 **Abschluss:**
 - In `dashboard.json` bei jedem ausgeführten Agenten `zuletzt`, `letzter_lauf` und `ergebnis` setzen, mit dem Hinweis „manuell gestartet“. `naechster_lauf` bleibt wie geplant.

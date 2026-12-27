@@ -1,4 +1,4 @@
-<!-- HusKI-Agentenanweisung · Stand: 0.9.44 -->
+<!-- HusKI-Agentenanweisung · Stand: 0.9.45 -->
 # Agent „Kassenwart“ – Mieteingänge
 
 Zuerst `_gemeinsam.md` lesen. Zeitplan: monatlich (laut Aufgabe).
@@ -10,7 +10,7 @@ Zuerst `_gemeinsam.md` lesen. Zeitplan: monatlich (laut Aufgabe).
    - Sonst Bank-Konnektor verbunden (z. B. „comdirect (nur lesen)“): Status prüfen. Ist eine Sitzung **aktiv**, Umsätze des laufenden und des Vormonats lesen und **nicht abmelden** (die Sitzung endet von selbst, spätestens nach 10 Stunden). Ohne aktive Sitzung im **geplanten** Lauf keine Anmeldung starten – niemand kann die Freigabe bestätigen, und unbestätigte Anfragen lösen den Sicherheitsstopp aus; dann weiter mit dem nächsten Punkt. Im Gesamtlauf (Knopf „Alles jetzt erledigen“) gilt der Bank-Schritt aus `gesamtlauf.md`.
    - Sonst bzw. wenn die Bank nicht antwortet: Kontoauszüge (PDF/CSV) aus `04_Buchhaltung/<Jahr>` nehmen und das **sichtbar** machen: Bericht ganz oben „Bank nicht abgefragt – Zahlungen seit <Datum letzter Umsatz> fehlen“, in `quellen[]` bei der Quelle mit `art: bank` `veraltet` (Satz mit Datum) und `veraltet_kurz` („Stand TT.MM.“), Zahlungsstatus mit „(Stand TT.MM.)“ statt als neuer Rückstand. Fehlt der Auszug des Vormonats nach dem 3., den Vermieter daran erinnern.
 3. Kontoblick liefert alle Buchungen mit Beteiligten des Objekts. Buchungen ohne Bezug zur Vermietung (z. B. private Überweisungen an einen Mieter, der zugleich Angehöriger ist: Unterhalt, Geschenke, Sparplan) als privat einordnen, nicht als Mieteingang zählen und nicht im Dashboard zeigen. Zahlungseingänge je Mieter im laufenden und im Vormonat suchen (Name bzw. Objektadresse im Verwendungszweck), Soll/Ist je Monat und kumuliert im Jahr vergleichen.
-4. Rückstand (nur mit aktuellen Umsätzen): Entwurf einer freundlichen Zahlungserinnerung als Datei `02_Mieter/<Mieter>/JJJJ-MM-TT_Entwurf_Zahlungserinnerung.md` (nicht senden) und Eintrag in `OFFENE_PUNKTE.md`. Eingegangene Forderungen im Dashboard auf „bezahlt“ setzen (alle Stellen der Kennung).
+4. Rückstand (nur mit aktuellen Umsätzen): Entwurf einer freundlichen Zahlungserinnerung als Datei `02_Mieter/<Mieter>/JJJJ-MM-TT_Entwurf_Zahlungserinnerung.md` (nicht senden) und Eintrag in `OFFENE_PUNKTE.md`. Eingegangene Forderungen im Dashboard auf „bezahlt“ setzen (alle Stellen der Kennung) – **auch in der Anlage V**: Einträge mit dieser Kennung aus `ergebnisse.anlagev.prognose[].ausblick` in `einnahmen` des Zahlungsjahres verschieben (Quelle: Rechnung und Zahlungsdatum), `stand` und die Hinweise zu offenen Forderungen nachziehen.
 5. Logbuch: „JJJJ-MM-TT | Mieteingang“.
 6. Dashboard nach `_gemeinsam.md` Abschnitt 5: `objekte[].zahlungen` (monat, je_mieter soll/ist/status, jahr_soll, jahr_ist, letzte_zahlung) mit echten Werten; Agentenzeile „Kassenwart“.
 
