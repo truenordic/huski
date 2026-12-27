@@ -213,3 +213,7 @@ Wartet der Gesamtlauf auf die Bank (`laeufe/<Startzeit>.zustand` = „wartet“)
 
 - Schriftgrößen nur aus der Reihe 12 (Diagrammbeschriftung) · 13 (Zusatzinfo) · 14 (Tabellen, Nebentext) · 15 (Listenzeilen) · 16 (Lagesatz) · 18 fett (Abschnittsüberschriften) · 24 (Kennzahlen) · 32/26 (Titel); keine halben Größen. Karten: Radius 20, feine Linie, kein Schatten.
 - Eine Fluchtlinie: Am Computer beginnen alle Inhalte (Kopf, Zeilen außerhalb der Karten, Zurück-Link, Tabs, Fußzeile, Karteninhalte) 32 px innerhalb der Kartenkante; auf dem Handy Karteninhalt und Kopf 20 px.
+
+
+## Live-Status bei der Bank (ab 0.9.42)
+Läuft die Bank über HusKI Kontoblick, setzt der Gesamtlauf beim Bank-Schritt **nicht** „wartet“ (meist ist keine TAN nötig). Nur wenn Kontoblick eine TAN verlangt, schreibt er `zustand: "wartet"` mit `tan_seite: true`; das Dashboard zeigt dann „TAN erforderlich – bitte auf der Seite in Ihrem Browser eingeben“ ohne Knopf. Der Knopf „Ich habe in der App freigegeben“ erscheint nur noch beim alten Weg ohne Kontoblick.
