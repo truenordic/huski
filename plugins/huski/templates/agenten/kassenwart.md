@@ -1,4 +1,4 @@
-<!-- HusKI-Agentenanweisung · Stand: 0.9.37 -->
+<!-- HusKI-Agentenanweisung · Stand: 0.9.41 -->
 # Agent „Kassenwart“ – Mieteingänge
 
 Zuerst `_gemeinsam.md` lesen. Zeitplan: monatlich (laut Aufgabe).
@@ -6,7 +6,8 @@ Zuerst `_gemeinsam.md` lesen. Zeitplan: monatlich (laut Aufgabe).
 ## Aufgabe
 1. Soll je Mieter und Monat aus `OBJEKTAKTE.md` (Kaltmiete, Vorauszahlungen, Fälligkeit). Nie schätzen.
 2. **Ist ermitteln:**
-   - Bank-Konnektor verbunden: Status prüfen. Ist eine Sitzung **aktiv**, Umsätze des laufenden und des Vormonats lesen und **nicht abmelden** (die Sitzung endet von selbst, spätestens nach 10 Stunden). Ohne aktive Sitzung im **geplanten** Lauf keine Anmeldung starten – niemand kann die Freigabe bestätigen, und unbestätigte Anfragen lösen den Sicherheitsstopp aus; dann weiter mit dem nächsten Punkt. Im Gesamtlauf (Knopf „Alles jetzt erledigen“) gilt der Bank-Schritt aus `gesamtlauf.md`.
+   - **HusKI Kontoblick geladen** (Werkzeuge `kontoblick_*`, bevorzugter Weg): `kontoblick_umsaetze` für den laufenden und den Vormonat mit `unbeaufsichtigt: true` aufrufen (im Gesamtlauf ohne). Kontoblick gibt nur Buchungen zur Immobilie heraus. Antwortet er `bank_wartet_auf_freigabe`, keine Freigabe anstoßen, sondern wie unten „Bank nicht abgefragt“ melden, Grund „Bank verlangt eine TAN – im Gesamtlauf oder Chat abrufen“. Liefert er `ok`, sind die Umsätze aktuell.
+   - Sonst Bank-Konnektor verbunden (z. B. „comdirect (nur lesen)“): Status prüfen. Ist eine Sitzung **aktiv**, Umsätze des laufenden und des Vormonats lesen und **nicht abmelden** (die Sitzung endet von selbst, spätestens nach 10 Stunden). Ohne aktive Sitzung im **geplanten** Lauf keine Anmeldung starten – niemand kann die Freigabe bestätigen, und unbestätigte Anfragen lösen den Sicherheitsstopp aus; dann weiter mit dem nächsten Punkt. Im Gesamtlauf (Knopf „Alles jetzt erledigen“) gilt der Bank-Schritt aus `gesamtlauf.md`.
    - Sonst bzw. wenn die Bank nicht antwortet: Kontoauszüge (PDF/CSV) aus `04_Buchhaltung/<Jahr>` nehmen und das **sichtbar** machen: Bericht ganz oben „Bank nicht abgefragt – Zahlungen seit <Datum letzter Umsatz> fehlen“, in `quellen[]` bei der Quelle mit `art: bank` `veraltet` (Satz mit Datum) und `veraltet_kurz` („Stand TT.MM.“), Zahlungsstatus mit „(Stand TT.MM.)“ statt als neuer Rückstand. Fehlt der Auszug des Vormonats nach dem 3., den Vermieter daran erinnern.
 3. Zahlungseingänge je Mieter im laufenden und im Vormonat suchen (Name bzw. Objektadresse im Verwendungszweck), Soll/Ist je Monat und kumuliert im Jahr vergleichen.
 4. Rückstand (nur mit aktuellen Umsätzen): Entwurf einer freundlichen Zahlungserinnerung als Datei `02_Mieter/<Mieter>/JJJJ-MM-TT_Entwurf_Zahlungserinnerung.md` (nicht senden) und Eintrag in `OFFENE_PUNKTE.md`. Eingegangene Forderungen im Dashboard auf „bezahlt“ setzen (alle Stellen der Kennung).
