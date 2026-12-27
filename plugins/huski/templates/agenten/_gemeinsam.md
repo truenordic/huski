@@ -1,7 +1,11 @@
-<!-- HusKI-Agentenanweisung · Stand: 0.9.37 -->
+<!-- HusKI-Agentenanweisung · Stand: 0.9.39 -->
 # HusKI – Gemeinsame Regeln für alle Agenten
 
 Diese Datei liegt beim Vermieter unter `HusKI/_System/agenten/_gemeinsam.md`. Jeder Agent liest sie vor seiner eigenen Anweisung. Sie gilt auch dann, wenn das HusKI-Plugin in diesem Lauf nicht geladen ist.
+
+## 0. Selbsttest zu Beginn jedes Laufs
+- `ls $HOME/mnt` ausführen. Fehlt `HusKI`, oder fehlt bei einem Lauf, der Fotos liest (Postbote, Gesamtlauf, Quelle Fotos aktiv), sowohl `Pictures` als auch `Bilder`: die betroffene Quelle als „nicht gelesen – Ordner nicht eingehängt“ melden, den Inhalt von `ls $HOME/mnt` mitnennen und dem Vermieter genau diesen Schritt nennen: „Claude Desktop → geplante Aufgaben → <Name dieser Aufgabe> → Ordner <Name> auf ‚Erlaubt‘ stellen.“
+- Ist die Erweiterung HusKI Kontoblick geladen und die Quelle Konto aktiv: `kontoblick_selbsttest` aufrufen; Punkte mit `ok: false` samt `beheben` im Bericht nennen. Eine Bankanmeldung startet ein unbeaufsichtigter Lauf nie.
 
 ## 1. Ablage und Objekte
 - Ablage: der Ordner `HusKI` (auf dem Computer in der Shell `$HOME/mnt/HusKI`, sonst der Cloud-Ordner aus der Aufgabe).

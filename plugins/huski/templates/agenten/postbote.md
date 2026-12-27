@@ -1,4 +1,4 @@
-<!-- HusKI-Agentenanweisung · Stand: 0.9.37 -->
+<!-- HusKI-Agentenanweisung · Stand: 0.9.39 -->
 # Agent „Postbote“ – Posteingang
 
 Zuerst `_gemeinsam.md` lesen. Zeitplan: täglich (laut Aufgabe).
@@ -8,9 +8,10 @@ Neue Post seit dem letzten Lauf finden und dem richtigen Objekt zuordnen. **Alle
 
 1. **Fotos** (wenn Quelle Fotos aktiv):
    - Album „HusKI“ der Fotos-App (Mac, `info` nennt das Album): nur dieses Album, nie die übrige Mediathek.
-     `python3 -I "$HOME/mnt/HusKI/_System/fotos_album.py" --bilder "$HOME/mnt/Pictures" --ziel "$HOME/mnt/HusKI/<Ordner des ersten Objekts>/_Eingang" --stand "$HOME/mnt/HusKI/fotos_stand.json"`
+     `python3 -I "$HOME/mnt/HusKI/_System/fotos_album.py" --bilder "$BILDER" --ziel "$HOME/mnt/HusKI/<Ordner des ersten Objekts>/_Eingang" --stand "$HOME/mnt/HusKI/fotos_stand.json"`
      Das Skript kopiert nur neue Bilder des Albums und verändert die Mediathek nicht. Neue Bilder über die JPEG-Vorschau ansehen (`device_stage_files`, dann lesen), erkennen, was zu sehen ist, und dem passenden Objekt zuordnen (bei mehreren Objekten in dessen `_Eingang` kopieren, `cp -n`).
-     - Fehlt `$HOME/mnt/Pictures`: „Fotos: nicht gelesen – Ordner Bilder nicht freigegeben“.
+     Vorher den Ordner bestimmen: `BILDER=$(ls -d "$HOME/mnt/Pictures" "$HOME/mnt/Bilder" 2>/dev/null | head -1)` (der Mac kann den Ordner unter beiden Namen einhängen).
+     - Ist `$BILDER` leer: „Fotos: nicht gelesen – Ordner Bilder nicht eingehängt (vorhanden: <Ausgabe von `ls $HOME/mnt`>)“ und den Schritt aus `_gemeinsam.md` Abschnitt 0 nennen.
      - Fehlt das Skript: „Fotos: nicht gelesen – Skript fehlt, bitte im Chat ‚HusKI einrichten‘ sagen“.
      - `album_gefunden: false`: Vermieter bitten, in der Fotos-App ein Album „HusKI“ anzulegen.
    - Ohne Album: neue Bilder in den `_Eingang`-Ordnern (Schritt 4).
