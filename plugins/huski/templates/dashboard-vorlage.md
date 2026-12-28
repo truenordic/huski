@@ -7,7 +7,7 @@ Diese Datei enthält die feste HTML-Vorlage des HusKI-Dashboards. Verwendung: de
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="huski-vorlage" content="0.9.47">
+<meta name="huski-vorlage" content="0.9.49">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>HusKI · Übersicht</title>
 <meta name="claude:search" content="Vermieter-Dashboard von HusKI für mehrere Immobilien. Zeigt Quellen, acht Helfer und deren Ergebnisse als animierten Fluss, eine Monatsbilanz, ein Live-Protokoll, offene Punkte, WEG-Beschlüsse und Mieteingänge, mit Auswahl nach Objekt und Mietvertrag und einem Knopf Frag HusKI. Im True-Nordic-Design.">
@@ -2545,7 +2545,7 @@ function applyLive(){try{
  else if(bar)bar.remove()}catch(e){}}
 async function pollRuns(){if(!MCP||document.hidden)return;try{const r=await MCP.callTool('Claude Code Remote','list_triggers',{limit:100});let p=r&&r.payload;if(!p||!p.data){const c=(r&&r.content||[]).find(x=>x.type==='text');if(c)try{p=JSON.parse(c.text)}catch(e){}}
  (p&&p.data||[]).forEach(t=>{if(t.last_run)RUN[t.id]=t.last_run});applyLive()}catch(e){}}
-(async()=>{try{if(!(window.claude&&window.claude.use))return;const db=await window.claude.use('db');if(db){DBREF=db;try{db.collection('aenderungen').where('status','==','neu').onSnapshot(q=>{const R={},L={};(q.docs||[]).map(sn=>sn.data()).sort((a,b)=>(a.zeit||'').localeCompare(b.zeit||'')).forEach(x=>{if(x.art==='erledigt')R[x.key]=1;else if(x.art==='erledigt_zurueck')delete R[x.key];else if(x.art==='verschieben')L[x.key]=x.neu;else if(x.art==='verschieben_zurueck')delete L[x.key];else if(x.art==='feedback')R['testphase-feedback']=1});RDONE=R;RLAT=L;try{render()}catch(e){}},()=>{})}catch(e){}db.collection('laeufe').orderBy('aktualisiert','desc').limit(1).onSnapshot(q=>{LIVE=q.docs&&q.docs[0]?q.docs[0].data():null;LIVEID=q.docs&&q.docs[0]?q.docs[0].id:null;applyLive()},()=>{})}}catch(e){}})();
+(async()=>{try{if(!(window.claude&&window.claude.use))return;const db=await window.claude.use('db');if(db){DBREF=db;try{db.collection('aenderungen').onSnapshot(q=>{const R={},L={},PUB=((D.dashboard_status||{}).veroeffentlicht||'');(q.docs||[]).map(sn=>sn.data()).filter(x=>x&&(x.status==='neu'||(x.status==='übernommen'&&(x.uebernommen||'')>PUB))).sort((a,b)=>(a.zeit||'').localeCompare(b.zeit||'')).forEach(x=>{if(x.art==='erledigt')R[x.key]=1;else if(x.art==='erledigt_zurueck')delete R[x.key];else if(x.art==='verschieben')L[x.key]=x.neu;else if(x.art==='verschieben_zurueck')delete L[x.key];else if(x.art==='feedback')R['testphase-feedback']=1});RDONE=R;RLAT=L;try{render()}catch(e){}},()=>{})}catch(e){}db.collection('laeufe').orderBy('aktualisiert','desc').limit(1).onSnapshot(q=>{LIVE=q.docs&&q.docs[0]?q.docs[0].data():null;LIVEID=q.docs&&q.docs[0]?q.docs[0].id:null;applyLive()},()=>{})}}catch(e){}})();
 setInterval(()=>{if(MCP)pollRuns()},15000);setInterval(applyLive,2000);setTimeout(()=>{if(MCP)pollRuns()},3000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&MCP)pollRuns()});
 const VK2='huski-verschoben';
@@ -2623,7 +2623,7 @@ document.addEventListener('click',e=>{
   const lu=e.target.closest('[data-later-undo]');if(lu){const k=lu.dataset.laterUndo;setLat(k,null);dbSave(Object.assign({art:'verschieben_zurueck',key:k},opRef(k)));render();return}
   const ls=e.target.closest('[data-later-save]');if(ls){const k=ls.dataset.laterSave,inp=document.getElementById('lat-'+k),v=inp&&inp.value;if(!v)return;dbSave(Object.assign({art:'verschieben',key:k,neu:v},opRef(k))).then(ok=>{if(!ok){const h=(document.querySelector('[data-later="'+CSS.escape(k)+'"]')||{}).dataset;hint('Speichern ging hier nicht. Bitte im Chat verschieben.');return}});setLat(k,v);LATOPEN.delete(k);render();hint('Verschoben auf '+fmtD(v)+'. HusKI übernimmt es beim nächsten Lauf.');return}
   if(e.target.closest('[data-fbform]')){fbOpen();return}
-  const d=e.target.closest('[data-done]');if(d){const k=d.dataset.done,hr=d.dataset.href;dbSave(Object.assign({art:'erledigt',key:k},opRef(k))).then(ok=>{if(!ok&&hr)window.open(hr,'_blank','noopener')});setMark(k,true);const inM=!!e.target.closest('#opm');setTimeout(()=>{render();if(inM){document.getElementById('opm')?.querySelector('h3')?.textContent==='Alle offenen Punkte'?opAll():opClose()}},50);return}
+  const d=e.target.closest('[data-done]');if(d){const k=d.dataset.done,hr=d.dataset.href;if(DBREF){dbSave(Object.assign({art:'erledigt',key:k},opRef(k))).then(ok=>{if(!ok)hint('Speichern ging gerade nicht. Bitte noch einmal abhaken.')})}else if(hr){window.open(hr,'_blank','noopener')}setMark(k,true);const inM=!!e.target.closest('#opm');setTimeout(()=>{render();if(inM){document.getElementById('opm')?.querySelector('h3')?.textContent==='Alle offenen Punkte'?opAll():opClose()}},50);return}
   const u=e.target.closest('[data-undo]');if(u){dbSave(Object.assign({art:'erledigt_zurueck',key:u.dataset.undo},opRef(u.dataset.undo)));setMark(u.dataset.undo,false);render();if(e.target.closest('#opm'))opClose();return}
   if(e.target.closest('[data-all]')){allView=true;render();window.scrollTo(0,0);return}
   if(e.target.closest('[data-back]')){allView=false;render();document.getElementById('auf')?.scrollIntoView();return}
