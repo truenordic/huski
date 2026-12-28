@@ -7,7 +7,7 @@ Diese Datei enthält die feste HTML-Vorlage des HusKI-Dashboards. Verwendung: de
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="huski-vorlage" content="0.9.42">
+<meta name="huski-vorlage" content="0.9.43">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>HusKI · Übersicht</title>
 <meta name="claude:search" content="Vermieter-Dashboard von HusKI für mehrere Immobilien. Zeigt Quellen, acht Helfer und deren Ergebnisse als animierten Fluss, eine Monatsbilanz, ein Live-Protokoll, offene Punkte, WEG-Beschlüsse und Mieteingänge, mit Auswahl nach Objekt und Mietvertrag und einem Knopf Frag HusKI. Im True-Nordic-Design.">
@@ -2599,7 +2599,7 @@ function openDV(k){if(!dv)DVY=scrollY;const was=dv;dv=k;if(k.startsWith('e:')){s
 function closeDV(){dv=null;render();requestAnimationFrame(()=>scrollTo(0,DVY))}
 function backDV(){let ok=false;try{if(history.state&&history.state.dv){history.back();ok=true}}catch(e){}if(!ok)closeDV()}
 addEventListener('popstate',e=>{const k=e.state&&e.state.dv;if(k){dv=k;if(k.startsWith('e:'))shown=k;render();scrollTo(0,0)}else if(dv){closeDV()}});
-function render(){renderMain();if(allView){app.innerHTML=allHtml()}}
+const VK='huski-ansicht';let VREST=false;function saveView(){if(!VREST)return;try{sessionStorage.setItem(VK,JSON.stringify({dv,allView,obj,mie,shown,y:scrollY,t:Date.now()}))}catch(e){}}addEventListener('scroll',()=>{clearTimeout(window.__svT);window.__svT=setTimeout(saveView,300)},{passive:true});function restoreView(){let v=null;try{v=JSON.parse(sessionStorage.getItem(VK)||'null')}catch(e){}if(!v||Date.now()-(v.t||0)>6*3600e3)return 0;if(v.obj&&(v.obj==='alle'||D.objekte.some(o=>o.id===v.obj)))obj=v.obj;if(v.mie&&(v.mie==='alle'||D.objekte.some(o=>(o.mieter||[]).some(m=>m.id===v.mie))))mie=v.mie;if(v.shown)shown=v.shown;if(v.dv){dv=v.dv;try{history.replaceState({dv:v.dv},'')}catch(e){}}allView=!!v.allView;return v.y||0}function render(){renderMain();if(allView){app.innerHTML=allHtml()}saveView()}
 function renderMain(){
   if(!D.__live)D.__live=D.ergebnisse;const AR=D.archiv||{};JLIVE=String(D.stand||'').slice(0,4);JAHRE=[JLIVE,...Object.keys(AR).filter(y=>y!==JLIVE&&AR[y]&&AR[y].ergebnisse).sort().reverse()];if(JAHR&&!AR[JAHR])JAHR=null;D.ergebnisse=(dv&&JAHR)?AR[JAHR].ergebnisse:D.__live;
   const os=objs();
@@ -2836,7 +2836,7 @@ $a('asksend').onclick=()=>send($a('askt').value);
 $a('askt').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send($a('askt').value)}};
 document.getElementById('fab').onclick=()=>{const a=document.getElementById('ask');a.hidden?askOpen():a.hidden=true};
 document.getElementById('askx').onclick=()=>document.getElementById('ask').hidden=true;
-render();
+{const y=restoreView();VREST=true;render();if(y)requestAnimationFrame(()=>scrollTo(0,y))}
 })();
 </script>
 </body>
