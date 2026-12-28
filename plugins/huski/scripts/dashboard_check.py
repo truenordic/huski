@@ -206,6 +206,15 @@ def doppelungen(D, fehler, warn):
                 gemeinsam = wa & wb
                 if difflib.SequenceMatcher(None, ta, tb).ratio() > 0.7 or len(gemeinsam) >= 2:
                     warn.append(f"Möglicherweise doppelt: „{a.get('titel')}“ / „{b.get('titel')}“ – prüfen und ggf. zusammenführen.")
+        erledigt = [a for a in o.get("aufgaben", []) if a.get("status") == "erledigt"]
+        generisch = {"zahlun", "rechnu", "abwart", "einhol", "nachfr", "anrufe", "besorg", "prüfen", "klären", "antwor", "termin", "eingeg"}
+        for _, a in offen:
+            ta = norm(a.get("titel")); wa = {w[:6] for w in ta.split() if len(w) > 5}
+            for b in erledigt:
+                tb = norm(b.get("titel")); wb = {w[:6] for w in tb.split() if len(w) > 5}
+                gem = (wa & wb) - generisch
+                if (a.get("mieter") and a.get("mieter") == b.get("mieter") and gem) or len(gem) >= 2 or difflib.SequenceMatcher(None, ta, tb).ratio() > 0.7:
+                    warn.append(f"Neuer Punkt „{a.get('titel')}“ ähnelt dem erledigten „{b.get('titel')}“ (erledigt {b.get('erledigt_am','')}) – prüfen, ob das schon erledigt ist (Unterlagen in der Ablage ansehen).")
 
 
 def main(argv):
