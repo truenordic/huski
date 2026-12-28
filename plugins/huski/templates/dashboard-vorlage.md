@@ -7,7 +7,7 @@ Diese Datei enthält die feste HTML-Vorlage des HusKI-Dashboards. Verwendung: de
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="huski-vorlage" content="0.9.46">
+<meta name="huski-vorlage" content="0.9.47">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>HusKI · Übersicht</title>
 <meta name="claude:search" content="Vermieter-Dashboard von HusKI für mehrere Immobilien. Zeigt Quellen, acht Helfer und deren Ergebnisse als animierten Fluss, eine Monatsbilanz, ein Live-Protokoll, offene Punkte, WEG-Beschlüsse und Mieteingänge, mit Auswahl nach Objekt und Mietvertrag und einem Knopf Frag HusKI. Im True-Nordic-Design.">
@@ -2514,7 +2514,8 @@ const MN=k=>k?new Date(k+'-15').toLocaleDateString('de-DE',{month:'long'}):'';
 const DK='huski-erledigt';
 function marks(){try{return JSON.parse(localStorage.getItem(DK)||'{}')}catch(e){return {}}}
 function setMark(k,v){try{const m=marks();if(v)m[k]=D.stand;else delete m[k];localStorage.setItem(DK,JSON.stringify(m))}catch(e){}}
-function isDone(k){const m=marks();return m[k]&&m[k]===D.stand}
+let RDONE={},RLAT={};
+function isDone(k){const m=marks();return !!(m[k]&&m[k]===D.stand)||!!RDONE[k]}
 const OPEN=new Set();let FLOWOPEN=false;
 function TELLINK(root){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),ns=[];while(w.nextNode()){const n=w.currentNode;if(/(0\d{2,5}[ \/-]?\d{3,}(?:[ -]?\d{2,})*)/.test(n.nodeValue)&&!n.parentElement.closest('a,button,select,textarea,script,style'))ns.push(n)}ns.forEach(n=>{const f=document.createDocumentFragment();n.nodeValue.split(/(0\d{2,5}[ \/-]?\d{3,}(?:[ -]?\d{2,})*)/).forEach((s,i)=>{if(i%2){const a=document.createElement('a');a.href='tel:'+s.replace(/[^\d+]/g,'');a.textContent=s;a.className='tel';f.appendChild(a)}else f.appendChild(document.createTextNode(s))});n.parentNode.replaceChild(f,n)})}
 const cl=q=>'https://claude.ai/new?q='+encodeURIComponent(q);
@@ -2544,13 +2545,13 @@ function applyLive(){try{
  else if(bar)bar.remove()}catch(e){}}
 async function pollRuns(){if(!MCP||document.hidden)return;try{const r=await MCP.callTool('Claude Code Remote','list_triggers',{limit:100});let p=r&&r.payload;if(!p||!p.data){const c=(r&&r.content||[]).find(x=>x.type==='text');if(c)try{p=JSON.parse(c.text)}catch(e){}}
  (p&&p.data||[]).forEach(t=>{if(t.last_run)RUN[t.id]=t.last_run});applyLive()}catch(e){}}
-(async()=>{try{if(!(window.claude&&window.claude.use))return;const db=await window.claude.use('db');if(db){DBREF=db;db.collection('laeufe').orderBy('aktualisiert','desc').limit(1).onSnapshot(q=>{LIVE=q.docs&&q.docs[0]?q.docs[0].data():null;LIVEID=q.docs&&q.docs[0]?q.docs[0].id:null;applyLive()},()=>{})}}catch(e){}})();
+(async()=>{try{if(!(window.claude&&window.claude.use))return;const db=await window.claude.use('db');if(db){DBREF=db;try{db.collection('aenderungen').where('status','==','neu').onSnapshot(q=>{const R={},L={};(q.docs||[]).map(sn=>sn.data()).sort((a,b)=>(a.zeit||'').localeCompare(b.zeit||'')).forEach(x=>{if(x.art==='erledigt')R[x.key]=1;else if(x.art==='erledigt_zurueck')delete R[x.key];else if(x.art==='verschieben')L[x.key]=x.neu;else if(x.art==='verschieben_zurueck')delete L[x.key];else if(x.art==='feedback')R['testphase-feedback']=1});RDONE=R;RLAT=L;try{render()}catch(e){}},()=>{})}catch(e){}db.collection('laeufe').orderBy('aktualisiert','desc').limit(1).onSnapshot(q=>{LIVE=q.docs&&q.docs[0]?q.docs[0].data():null;LIVEID=q.docs&&q.docs[0]?q.docs[0].id:null;applyLive()},()=>{})}}catch(e){}})();
 setInterval(()=>{if(MCP)pollRuns()},15000);setInterval(applyLive,2000);setTimeout(()=>{if(MCP)pollRuns()},3000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&MCP)pollRuns()});
 const VK2='huski-verschoben';
 function lats(){try{return JSON.parse(localStorage.getItem(VK2)||'{}')}catch(e){return {}}}
 function setLat(k,d){try{const m=lats();if(d)m[k]={d,stand:D.stand};else delete m[k];localStorage.setItem(VK2,JSON.stringify(m))}catch(e){}}
-function latD(x){const v=lats()[x.k];return v&&v.stand===D.stand?v.d:null}
+function latD(x){const v=lats()[x.k];return v&&v.stand===D.stand?v.d:(RLAT[x.k]||null)}
 const LATOPEN=new Set();
 function fmtD(d){try{return new Date(d+'T12:00').toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit',year:'numeric'})}catch(e){return d}}
 function laterUi(x,ref){const v=latD(x);if(v)return `<span class="mut">Verschoben auf ${esc(fmtD(v))}. HusKI übernimmt es beim nächsten Lauf.</span><button class="ob" data-later-undo="${esc(x.k)}">Zurücknehmen</button>`;
