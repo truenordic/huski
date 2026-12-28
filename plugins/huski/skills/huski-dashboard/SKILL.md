@@ -156,8 +156,13 @@ Das Dashboard zeigt unter „Dringend“ nur die fünf wichtigsten Punkte als ku
 3. Bei „Später“: nach dem neuen Datum fragen und `faellig` ändern.
 4. Das Dashboard neu veröffentlichen (gleiches Artefakt).
 
+## Knöpfe bleiben auf der Seite (ab Vorlage 0.9.45)
+„✓ Erledigt“, der Kreis zum Abhaken, „Später“ (mit Datumsfeld) und das Feedback-Formular öffnen **keinen** neuen Claude-Tab mehr. Die Seite zeigt die Änderung sofort und speichert sie in der Datenbank des Artefakts (Sammlung `aenderungen`, Felder `art`, `key`, `titel`, `objekt`, `neu`, `antworten`, `zeit`, `status: "neu"`). Der nächste Lauf eines Helfers übernimmt sie nach `templates/agenten/_gemeinsam.md` Abschnitt 5, Schritt 0, in die Ablage, ins Logbuch und in `dashboard.json`. Arbeitest du im Chat am Dashboard, übernimm offene Einträge genauso, bevor du veröffentlichst. Kann die Seite nicht speichern (kein Datenbankzugriff), fällt sie auf den alten Weg zurück und öffnet den Chat mit dem vorformulierten Satz.
+
+**„Mit HusKI besprechen“** öffnet den Claude-Chat des Objekts, wenn in `objekte[]` das Feld `claude_chat` (Link `https://claude.ai/chat/…` oder `https://claude.ai/project/…`) steht, und legt die Frage zum Punkt in die Zwischenablage (Hinweis „Frage kopiert. Im Chat mit ⌘V einfügen und senden.“). Fehlt das Feld, öffnet der Knopf wie bisher einen neuen Chat mit der Frage. Den Link fragt die Einrichtung je Objekt ab („Haben Sie einen Chat oder ein Projekt in Claude für dieses Objekt?“).
+
 ## Testphase: Feedback-Aufgabe
-Solange HusKI in der Testphase ist, gehört `"testphase": {"feedback_faellig": "<Einrichtungsdatum + 14 Tage>", "erledigt": false}` in die `dashboard.json` (oberste Ebene). Das Dashboard zeigt dann unter „Bei Ihnen“ den Punkt „Feedback an True Nordic geben“ (antippen startet `/feedback`) und bei „Frag HusKI“ die Schnellfrage „Feedback zu HusKI geben“. Nach einem Feedback nach Skill `huski-feedback` setze `erledigt` auf `true` und veröffentliche das Dashboard neu.
+Solange HusKI in der Testphase ist, gehört `"testphase": {"feedback_faellig": "<Einrichtungsdatum + 14 Tage>", "erledigt": false}` in die `dashboard.json` (oberste Ebene). Das Dashboard zeigt dann unter „Bei Ihnen“ den Punkt „Feedback an True Nordic geben“ (antippen öffnet das Formular auf der Seite; „Lieber per Sprache im Chat“ startet `/feedback`) und bei „Frag HusKI“ die Schnellfrage „Feedback zu HusKI geben“. Nach einem Feedback nach Skill `huski-feedback` setze `erledigt` auf `true` und veröffentliche das Dashboard neu.
 
 ## Lesezeichen
 Beim ersten Anzeigen empfehlen: „Legen Sie sich das Dashboard als Lesezeichen an, dann sind Sie mit einem Klick da.“ Am Computer ⌘D (Mac) bzw. Strg+D (Windows) auf der geöffneten Seite, auf dem Handy im Browser „Teilen → Zum Home-Bildschirm“. Der Link bleibt dauerhaft gleich.
