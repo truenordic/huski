@@ -7,7 +7,7 @@ Diese Datei enthält die feste HTML-Vorlage des HusKI-Dashboards. Verwendung: de
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="huski-vorlage" content="0.9.45">
+<meta name="huski-vorlage" content="0.9.46">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>HusKI · Übersicht</title>
 <meta name="claude:search" content="Vermieter-Dashboard von HusKI für mehrere Immobilien. Zeigt Quellen, acht Helfer und deren Ergebnisse als animierten Fluss, eine Monatsbilanz, ein Live-Protokoll, offene Punkte, WEG-Beschlüsse und Mieteingänge, mit Auswahl nach Objekt und Mietvertrag und einem Knopf Frag HusKI. Im True-Nordic-Design.">
@@ -2558,7 +2558,7 @@ function laterUi(x,ref){const v=latD(x);if(v)return `<span class="mut">Verschobe
   return `<button class="ob" data-later="${esc(x.k)}"${ref?` data-href="${cl('HusKI: Offenen Punkt '+ref+' bitte verschieben. Frag mich, auf wann.')}"`:''}>Später</button>`}
 async function dbSave(doc){try{if(!DBREF&&window.claude&&window.claude.use){DBREF=await window.claude.use('db')}if(!DBREF)return false;const id=new Date().toISOString().replace(/[:.]/g,'-')+'-'+Math.random().toString(36).slice(2,7);await DBREF.doc('aenderungen/'+id).set(Object.assign({status:'neu',zeit:new Date().toISOString(),dashboard_stand:D.stand},doc));return true}catch(e){return false}}
 function opRef(k){const x=(OPALL||[]).find(y=>y.k===k)||{};return {titel:x.t||'',objekt:x.o||''}}
-const prio=x=>((L=>{if(L)x.d=L})(latD(x)),0)+(isDone(x.k)?9:0)+(days(x.d)<0?0:x.c==='warn'?1:x.l==='Frist'&&days(x.d)<=14?1:2)+days(x.d)/10000;
+const prio=x=>((L=>{if(L)x.d=L})(latD(x)),0)+(isDone(x.k)?1e6:0)+days(x.d);
 function opBtns(x){if(x.fb)return `<button class="ob pri" data-fbform>Feedback geben</button>${laterUi(x)}<a class="ob" target="_blank" rel="noopener" href="${FBURL}">Lieber per Sprache im Chat</a>`;const obn=x.o&&O(x.o)?O(x.o).kurzname:'',ref=`„${x.t}“${obn?' ('+obn+')':''}`;return isDone(x.k)
   ?`<button class="ob" data-undo="${esc(x.k)}">Rückgängig</button><span class="mut">Erledigt. HusKI übernimmt es beim nächsten Lauf in Ihren Ordner.</span>`
   :`<button class="ob pri" data-done="${esc(x.k)}" data-href="${cl('HusKI: Offener Punkt erledigt – '+ref+'. Bitte in der Ablage als erledigt markieren, ins Logbuch eintragen und das Dashboard neu veröffentlichen.')}">✓ Erledigt</button>${laterUi(x,ref)}${(()=>{const q='HusKI: Erklär mir den offenen Punkt '+ref+' und was ich jetzt tun soll.';const ch=x.o&&O(x.o)&&O(x.o).claude_chat;return ch?`<a class="ob" data-talk="${esc(q)}" target="_blank" rel="noopener" href="${esc(ch)}" title="Öffnet den Chat zu ${esc(obn)} – die Frage liegt in der Zwischenablage">Mit HusKI besprechen</a>`:`<a class="ob" target="_blank" rel="noopener" href="${cl(q)}">Mit HusKI besprechen</a>`})()}`}
