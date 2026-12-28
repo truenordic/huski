@@ -141,6 +141,9 @@ Die Hauptzahl im Dashboard ist das kumulierte Mietkonto des laufenden Wirtschaft
 - `letzte_zahlung` – `{"datum": "JJJJ-MM-TT", "betrag": 980, "fuer": "JJJJ-MM"}`; `fuer` ist der Monat, für den die Zahlung gilt. Datum und Betrag immer aus den Kontoauszügen bzw. Umsätzen ablesen (Buchungstag, Verwendungszweck), nicht schätzen
 und auf Ebene `zahlungen`: `kumuliert_seit` (z. B. `2026-01-01`). `soll`, `ist` und `status` beziehen sich weiter auf den aktuellen Monat und erscheinen nur noch als Nebeninfo. Rückstände immer aus dem kumulierten Saldo ableiten, nicht aus dem laufenden Monat.
 
+## Ein Vorgang, ein Punkt (ab 0.9.52)
+Jeder Vorgang steht in der Liste der offenen Punkte genau einmal. Vor dem Anlegen eines Punktes alle Aufgaben, Fristen und WEG-Beschlüsse nach Kennung, Firma, Person und Thema durchsuchen; gibt es den Vorgang, den bestehenden Punkt ändern. Termine (`fristen` mit `art: "termin"`) und Fristen tragen dieselbe `vorgang`-Kennung wie der zugehörige Punkt. Die Prüfung meldet als **Fehler**: zwei offene Punkte mit derselben Kennung und derselben Zuständigkeit, und `stand`, `faellig` oder `datum` mit Uhrzeit (das Dashboard zeigt sonst „in NaN Tagen“). Als **Hinweis** meldet sie ähnliche Titel; jeden Hinweis vor dem Veröffentlichen prüfen.
+
 ## Offene Punkte: immer erklärt, immer abhakbar
 Jede Aufgabe, Frist und jeder WEG-Beschluss im Dashboard braucht neben Titel und Datum diese Felder – sonst ist der Punkt für den Vermieter wertlos:
 - `id` – stabil und eindeutig (z. B. `a-therme-2027`), damit „Erledigt“ den richtigen Punkt trifft
