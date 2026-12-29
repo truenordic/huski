@@ -118,6 +118,7 @@ Kopiere die Vorlagen aus `templates/` (`OBJEKTAKTE.md`, `FRISTEN.md`, `LOG.md`, 
 ## Schritt 6: Unterlagen einlesen und Objektakte füllen
 In Kapitel 1 nur die Mietverträge mit Nachträgen; alles Weitere in Kapitel 3. Bitte um: Mietverträge mit Nachträgen, bei Eigentumswohnungen das letzte Versammlungsprotokoll, Wirtschaftsplan und Hausgeldabrechnung (Skill `weg-verwaltung`), Darlehensverträge, Grundsteuerbescheid, Versicherungspolicen, ggf. Kaufvertrag, Grundrisse, letzte Nebenkostenabrechnung. Begründe die Bitte: Aus diesen Unterlagen lese ich Mieten, Fristen, Kündigungsfristen und Zinsbindungen heraus, damit du nichts mehr verpasst und nichts doppelt eintippen musst. Erkläre dann, wie er sie hochlädt oder in `_Eingang` legt. Fehlt etwas, ist das kein Problem: sag, dass es später nachgereicht werden kann.
 Fülle daraus `OBJEKTAKTE.md`, `FRISTEN.md` und die Mieterordner. Alles Unsichere kommt nach `OFFENE_PUNKTE.md`.
+Mit Lizenz außerdem `HusKI/_System/mein-husKI.json` anlegen bzw. ergänzen: je Objekt Wohnfläche, Bundesland, Betriebskosten als „Ihr Anteil“ aus Wirtschaftsplan oder letzter Abrechnung, eigene Kosten (Verwaltung, Instandhaltung, Rücklage, Kontoführung) und Kaufdaten mit Darlehen (Aufbau siehe Skill `huski-dashboard`, Abschnitt „Mein HusKI“). Daraus melden die Helfer täglich an Mein HusKI.
 **Lies dem Vermieter die wichtigsten Eckdaten je Mieter vor und lass sie bestätigen.** Ein Fehler hier wirkt in allen späteren Schritten nach.
 
 

@@ -1,4 +1,4 @@
-<!-- HusKI-Agentenanweisung · Stand: 0.9.41 -->
+<!-- HusKI-Agentenanweisung · Stand: 0.9.54 -->
 # HusKI – Gemeinsame Regeln für alle Agenten
 
 Diese Datei liegt beim Vermieter unter `HusKI/_System/agenten/_gemeinsam.md`. Jeder Agent liest sie vor seiner eigenen Anweisung. Sie gilt auch dann, wenn das HusKI-Plugin in diesem Lauf nicht geladen ist.
@@ -52,7 +52,11 @@ Je Objekt oben in `LOG.md` (unter dem Kopf) einen Eintrag: `## JJJJ-MM-TT | <Ber
 3. JSON gültig halten (mit `python3 -c 'import json;json.load(open(...))'` prüfen).
 4. Vor dem Veröffentlichen prüfen: je Kennung Titel, Status und Beträge an allen Stellen gleich. Bei Widerspruch nicht veröffentlichen, `dashboard_status` auf `{"veraltet": true, "seit": "JJJJ-MM-TT", "grund": "…"}` setzen und das im Bericht sagen.
 5. **Veröffentlichen:** Artefakt aus `dashboard.json` → `artefakt.slug`. Werkzeuge `mcp__claude-artifacts__read_artifact` und `edit_version` (bzw. `publish_version`). Die Online-Seite lesen und nur den Inhalt von `<script id="data" type="application/json">` durch das aktuelle `dashboard.json` ersetzen (jedes `<` als `\u003c`). Ist das HusKI-Plugin geladen und seine Vorlage (`templates/dashboard-vorlage.md`, `<meta name="huski-vorlage">`) neuer als die Online-Seite, die Plugin-Vorlage nehmen. Nie eine neuere Online-Seite mit einer älteren Vorlage überschreiben. Nie ein neues Artefakt anlegen. Danach `dashboard_status` = `{"veraltet": false, "veroeffentlicht": "JJJJ-MM-TTThh:mm"}`.
-6. Mit Lizenz (HusKI-Dienst verbunden): danach `dashboard_veroeffentlichen` mit der reduzierten Fassung ohne Personennamen, Zahlen exakt wie im Dashboard.
+6. **Mein HusKI vollständig melden (mit Lizenz, HusKI-Dienst verbunden):** Am Ende **jedes** Laufs, auch wenn der Lauf nichts geändert hat und auch wenn das Veröffentlichen in Schritt 5 übersprungen wurde, beides melden, damit mein.truenordic.de mindestens einmal täglich vollständig dem Dashboard entspricht:
+   a. `dashboard_veroeffentlichen` mit der reduzierten Fassung ohne Personennamen (auch nicht in Titeln offener Punkte: „Handwerker“, „Verwaltung“, „Mieter“ statt Namen), Zahlen exakt wie im Dashboard.
+   b. `nebenkosten_melden` für **alle** Objekte in einem Aufruf: `name` = `kurzname` aus `dashboard.json`, feste Angaben (`wohnflaeche_m2`, `bundesland`, `jahr`, `kosten`, `eigen`, `beschlossen`, `kauf`, `anlage_v_objektzeilen`) aus `HusKI/_System/mein-husKI.json`, dazu `anlage_v` 1:1 aus `ergebnisse.anlagev.prognose` des Objekts (Zuordnung über `dashboard_objekt`; Zeilen nach Skill `huski-dashboard`, Abschnitt „Mein HusKI: immer dieselben Zahlen“; `stand` = heute). Vorher gegenprüfen: Summe Einnahmen, Summe Werbungskosten und Ergebnis auf den Cent wie im Dashboard. Personennamen in Hinweisen durch „Mieter“ ersetzen.
+   c. Fehlt `mein-husKI.json` oder ein Objekt darin, `nebenkosten_melden` nicht mit erfundenen Werten aufrufen, sondern im Bericht sagen, welche Angaben fehlen (Wohnfläche, Wirtschaftsplan, Kaufdaten). Ändern sich Wirtschaftsplan, Fläche oder Finanzierung, die Datei aktualisieren.
+   d. Ins Logbuch: „JJJJ-MM-TT | Mein HusKI gemeldet (Übersicht, Anlage V)“ bzw. den Fehler.
 
 ## 6. System aktuell halten
 Ist das HusKI-Plugin in diesem Lauf geladen und hat es eine neuere Version als `HusKI/_System/STAND.txt`, zuerst die Dateien in `_System` aus dem Plugin erneuern (Skill `huski-grundregeln`, Abschnitt 7). Sonst mit den vorhandenen Dateien arbeiten.
