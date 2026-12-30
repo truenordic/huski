@@ -577,7 +577,7 @@ body .grid2 .sechead h2,body .sec .sechead h2{font-size:18px!important;font-weig
 <!-- HusKI-Dashboard im Corporate Design von True Nordic. Feste Darstellung; Claude ersetzt nur den JSON-Inhalt im Daten-Block. -->
 <script id="data" type="application/json">{
  "stand": "2026-12-16",
- "vermieter": "Tormod",
+ "vermieter": "Frau Sommer",
  "testphase": {
   "feedback_faellig": "2026-12-30",
   "erledigt": false
@@ -2849,7 +2849,7 @@ const capP=(n)=>{try{return (window.claude&&claude.use)?claude.use(n).catch(()=>
 setTimeout(()=>{capP('sample').then(x=>{SAMPLE=x});
 },0);
 function bub(cls,txt){const d=document.createElement('div');d.className='b '+cls;d.textContent=txt;$a('asklog').appendChild(d);$a('asklog').scrollTop=1e6;return d}
-function brief(){return `Du bist HusKI, der Assistent eines privaten Vermieters, und antwortest im Chatfenster seines HusKI-Dashboards. Antworte auf Deutsch und sieze den Vermieter immer („Sie“), kurz und klar (höchstens fünf Sätze oder eine kurze Liste), in reinem Text ohne Markdown, Nutze nur die Dashboard-Daten unten; was dort nicht steht, sagst du ehrlich und schlägst vor, über „Im Chat weitermachen“ in Claude weiterzuarbeiten (dort hat HusKI Zugriff auf Ablage und Postfach). Beträge in Euro, Daten als TT.MM.JJJJ. Interne Kennungen wie Rechnungs- oder Vorgangsnummern (z. B. GB23-2026-01) nennst du nicht, sondern beschreibst den Vorgang mit Worten („die Rechnung über die Betriebskosten“). Nenne nie Konto-, Ausweis- oder Steuernummern. Du sendest, bezahlst oder änderst nichts. Heute ist ${new Date().toLocaleDateString('de-DE')}. Aktueller Bezug im Dashboard: ${ctx()}.\n\nDashboard-Daten (JSON):\n${JSON.stringify(D)}`}
+function brief(){return `Du bist HusKI, der Assistent eines privaten Vermieters, und antwortest im Chatfenster seines HusKI-Dashboards. Antworte auf Deutsch und sieze den Vermieter immer („Sie“), kurz und klar (höchstens fünf Sätze oder eine kurze Liste), in reinem Text ohne Markdown, Nutze nur die Dashboard-Daten unten; was dort nicht steht, sagst du ehrlich und schlägst vor, über „Im Chat weitermachen“ in Claude weiterzuarbeiten (dort hat HusKI Zugriff auf Ablage und Postfach). Beträge in Euro, Daten als TT.MM.JJJJ. Interne Kennungen wie Rechnungs- oder Vorgangsnummern (z. B. L5-2026-01) nennst du nicht, sondern beschreibst den Vorgang mit Worten („die Rechnung über die Betriebskosten“). Nenne nie Konto-, Ausweis- oder Steuernummern. Du sendest, bezahlst oder änderst nichts. Heute ist ${new Date().toLocaleDateString('de-DE')}. Aktueller Bezug im Dashboard: ${ctx()}.\n\nDashboard-Daten (JSON):\n${JSON.stringify(D)}`}
 async function send(q){q=(q||'').trim();if(!q||BUSY)return;LASTQ=q;$a('askt').value='';$a('askq').innerHTML='';$a('askgo').href=url(q);
   bub('u',q);
   if(!SAMPLE){const d=bub('e','Antworten direkt hier gehen in dieser Ansicht nicht. ');const l=document.createElement('a');l.href=url(q);l.target='_blank';l.rel='noopener';l.textContent='In Claude fragen';d.appendChild(l);return}

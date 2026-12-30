@@ -20,7 +20,7 @@ import json
 import re
 import sys
 
-# Rechnungs- oder Vorgangsnummern wie GB23-2026-01, L5-2026-3, RE-2026-0042
+# Rechnungs- oder Vorgangsnummern wie L5-2026-01, L5-2026-3, RE-2026-0042
 NR = re.compile(r"\b[A-ZÄÖÜ]{1,6}\d{0,4}-\d{4}-\d{1,4}\b")
 EUR = re.compile(r"(\d{1,3}(?:\.\d{3})+(?:,\d{1,2})?|\d+(?:,\d{1,2})?)\s*€")
 
