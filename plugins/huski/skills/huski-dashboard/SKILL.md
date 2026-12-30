@@ -40,6 +40,15 @@ Ein Vorgang erscheint oft mehrfach: als offener Punkt (`aufgaben`), in der Korre
 - **Status überall gleich:** Korrespondenz „Entwurf“ gehört zu Forderung `offen`, „von Ihnen versendet“ zu `gestellt`, Zahlungseingang zu `bezahlt` (dann auch den offenen Punkt auf `erledigt`).
 - **Übergang:** Fehlen in einer bestehenden `dashboard.json` noch Kennungen, ergänze sie beim nächsten Lauf an allen Stellen des Vorgangs.
 
+## Zahlungseingang: jeden Bericht nachziehen
+Das Dashboard hat genau diese Berichte, die eine Zahlung zeigen. Geht Geld zu einer Forderung ein, werden **alle** in derselben Runde nachgezogen, nie nur der Status:
+1. **Mietkonto:** Forderung auf `bezahlt` **und** im Monat des Zahlungseingangs (Buchungstag) je Position eine Einnahme in `posten` mit der Kennung als viertem Element: `["Vorauszahlung Familie Berg", 1380, "ein", "L5-2026-01"]`. Gleichen Titel wie die laufenden Zahlungen verwenden, damit „Ganzes Jahr“ sie in einer Zeile zusammenfasst.
+2. **Anlage V:** Einträge mit der Kennung aus `ausblick` in `einnahmen` des Zahlungsjahres verschieben (Kennung als viertes Element, Quelle mit Zahlungsdatum).
+3. **Betriebskosten:** `forderung_status` auf `bezahlt` (das Dashboard zeigt dann „Per Rechnung nachgezahlt“ und zählt den Betrag zu „Gezahlt bis heute“).
+4. **Korrespondenz** und **offene Punkte** der Kennung auf erledigt, Protokoll-Eintrag.
+5. **Mein HusKI:** nach dem Veröffentlichen `dashboard_veroeffentlichen` und `nebenkosten_melden` (siehe unten).
+Die Prüfung meldet einen Fehler, wenn einer dieser Berichte fehlt oder einen anderen Betrag zeigt.
+
 ## Prüfen vor dem Veröffentlichen
 Vor **jeder** Veröffentlichung prüfst du `HusKI/dashboard.json` selbst nach dieser Liste:
 1. Alle Kennungen (`vorgang`) sammeln und je Kennung alle Stellen suchen: `aufgaben`, `ergebnisse.entwuerfe`, `ergebnisse.monat[].forderungen`, `nk.laufend`, Ausblick der Anlage V.

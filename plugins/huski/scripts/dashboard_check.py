@@ -217,6 +217,74 @@ def doppelungen(D, fehler, warn):
                     warn.append(f"Neuer Punkt „{a.get('titel')}“ ähnelt dem erledigten „{b.get('titel')}“ (erledigt {b.get('erledigt_am','')}) – prüfen, ob das schon erledigt ist (Unterlagen in der Ablage ansehen).")
 
 
+def zahlungseingaenge(D, fehler, warn):
+    """Bezahlt = in jedem Bericht nachgezogen.
+
+    Steht eine Forderung im Mietkonto auf „bezahlt“, muss der Eingang in allen
+    Berichten stehen, die ihn zeigen:
+      1. Mietkonto: Einnahme in `posten` mit der Kennung als viertem Element
+         (["Titel", Betrag, "ein", "<Kennung>"]), Summe = bezahlte Forderungen.
+      2. Anlage V: Kennung in `einnahmen` (nicht mehr in `ausblick`), gleiche Summe.
+      3. Betriebskosten: Eintrag mit der Kennung in `nk.laufend` hat
+         `forderung_status` „bezahlt“.
+      4. Korrespondenz und offene Punkte zur Kennung sind erledigt.
+    Umgekehrt: Steht ein Bericht schon auf „bezahlt“, die Forderung aber nicht,
+    ist der Eingang nur halb nachgezogen.
+    """
+    E = D.get("ergebnisse", {})
+    ford, ein = {}, {}
+    for m in (E.get("monat") or {}).get("eintraege", []):
+        for f in m.get("forderungen", []) or []:
+            for k in kennungen(f.get("vorgang")):
+                ford.setdefault(k, []).append(f)
+        for po in m.get("posten", []) or []:
+            if len(po) > 3 and po[2] == "ein":
+                for k in kennungen(po[3]):
+                    ein[k] = round(ein.get(k, 0) + float(po[1]), 2)
+    av_ein, av_aus = {}, {}
+    for p in (E.get("anlagev") or {}).get("prognose", []) or []:
+        for z in p.get("einnahmen", []) or []:
+            if len(z) > 3:
+                for k in kennungen(z[3]):
+                    av_ein[k] = round(av_ein.get(k, 0) + float(z[1]), 2)
+        for z in p.get("ausblick", []) or []:
+            k3 = z.get("vorgang") if isinstance(z, dict) else (z[3] if len(z) > 3 else None)
+            b = z.get("betrag") if isinstance(z, dict) else z[1]
+            for k in kennungen(k3):
+                av_aus[k] = round(av_aus.get(k, 0) + float(b or 0), 2)
+    nk = {}
+    for n in (E.get("nk") or {}).get("laufend", []) or []:
+        for k in kennungen(n.get("vorgang")):
+            nk[k] = n
+
+    for k, fs in sorted(ford.items()):
+        bez = [f for f in fs if f.get("status") == "bezahlt"]
+        if not bez:
+            if nk.get(k, {}).get("forderung_status") == "bezahlt" or k in av_ein or k in ein:
+                fehler.append(f"{k}: Ein Bericht zeigt den Eingang schon (Betriebskosten, Anlage V oder Mietkonto-Einnahme), "
+                              f"die Forderung im Mietkonto steht aber noch nicht auf „bezahlt“. Alle Stellen auf denselben Stand bringen.")
+            continue
+        if len(bez) < len(fs):
+            warn.append(f"{k}: nur ein Teil der Forderungen ist bezahlt ({len(bez)} von {len(fs)}). Prüfen, ob die Rechnung vollständig beglichen ist.")
+        summe = round(sum(float(f.get("betrag") or 0) for f in bez), 2)
+        if k not in ein:
+            fehler.append(f"{k}: Forderung bezahlt ({de(summe)}), aber im Mietkonto fehlt die Einnahme. Im Monat des Zahlungseingangs "
+                          f"je Position einen Posten [\"Titel\", Betrag, \"ein\", \"{k}\"] ergänzen (Buchungstag aus dem Kontoauszug).")
+        elif abs(ein[k] - summe) > 0.01:
+            fehler.append(f"{k}: Mietkonto-Einnahmen {de(ein[k])}, bezahlte Forderungen {de(summe)}.")
+        if k in av_aus:
+            fehler.append(f"{k}: bezahlt, steht in der Anlage V aber noch im Ausblick ({de(av_aus[k])}). In die Einnahmen des Zahlungsjahres verschieben.")
+        if k not in av_ein:
+            fehler.append(f"{k}: bezahlt, fehlt aber in den Einnahmen der Anlage V (Kennung als viertes Element).")
+        elif abs(av_ein[k] - summe) > 0.01:
+            fehler.append(f"{k}: Anlage V Einnahmen {de(av_ein[k])}, bezahlte Forderungen {de(summe)}.")
+        if k in nk and nk[k].get("forderung_status") != "bezahlt":
+            fehler.append(f"{k}: bezahlt, im Bericht Betriebskosten steht die Forderung aber auf „{nk[k].get('forderung_status')}“. Auf „bezahlt“ setzen.")
+        for e in (E.get("entwuerfe") or {}).get("eintraege", []):
+            if k in kennungen(e.get("vorgang")) and (e.get("offen") or "entwurf" in str(e.get("status", "")).lower()):
+                warn.append(f"{k}: bezahlt, aber die Korrespondenz „{e.get('titel')}“ ist noch offen.")
+
+
 def main(argv):
     if len(argv) < 2:
         print(__doc__)
@@ -229,6 +297,7 @@ def main(argv):
     S, G, fehler, warn = pruefe(D)
     datumsfelder(D, fehler)
     doppelungen(D, fehler, warn)
+    zahlungseingaenge(D, fehler, warn)
     if "--liste" in argv:
         for k, ss in sorted(G.items()):
             print(f"\nVorgang {k}")
