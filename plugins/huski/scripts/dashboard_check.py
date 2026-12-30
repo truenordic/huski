@@ -10,6 +10,8 @@ Aufruf:
     python3 dashboard_check.py HusKI/dashboard.json
     python3 dashboard_check.py HusKI/dashboard.html      (liest den Datenblock)
     python3 dashboard_check.py HusKI/dashboard.json --liste   (zeigt alle Stellen je Vorgang)
+    python3 dashboard_check.py HusKI/dashboard.json --html HusKI/dashboard.html
+        (prüft zusätzlich, ob das Skript der fertigen Seite fehlerfrei startet; braucht Node.js)
 
 Ergebnis: Exit-Code 0 = in Ordnung, 1 = Fehler gefunden (nicht veröffentlichen),
 2 = Datei nicht lesbar. Nur Python-Standardbibliothek.
@@ -285,6 +287,35 @@ def zahlungseingaenge(D, fehler, warn):
                 warn.append(f"{k}: bezahlt, aber die Korrespondenz „{e.get('titel')}“ ist noch offen.")
 
 
+def seite_pruefen(pfad, fehler, warn):
+    """Fertige Seite: Skripte auf Syntaxfehler prüfen (sonst bleibt das Dashboard leer)."""
+    import shutil, subprocess, tempfile
+    try:
+        h = open(pfad, encoding="utf-8").read()
+    except OSError as e:
+        fehler.append(f"Seite {pfad} nicht lesbar: {e}")
+        return
+    if '<script id="data" type="application/json">' not in h:
+        fehler.append("Seite: Datenblock <script id=\"data\"> fehlt.")
+    else:
+        try:
+            json.loads(re.search(r'<script id="data" type="application/json">(.*?)</script>', h, re.S).group(1))
+        except Exception as e:  # noqa: BLE001
+            fehler.append(f"Seite: Datenblock ist kein gültiges JSON ({e}).")
+    js = [m.group(1) for m in re.finditer(r'<script(?![^>]*type="application/(?:json|ld\+json)")[^>]*>(.*?)</script>', h, re.S)]
+    node = shutil.which("node")
+    if not node:
+        warn.append("Seite: Node.js fehlt, Skripte nicht geprüft. Vor dem Veröffentlichen die Seite einmal öffnen und prüfen, dass sie nicht leer ist.")
+        return
+    for i, code in enumerate(js, 1):
+        with tempfile.NamedTemporaryFile("w", suffix=".js", delete=False, encoding="utf-8") as f:
+            f.write(code)
+        r = subprocess.run([node, "--check", f.name], capture_output=True, text=True)
+        if r.returncode != 0:
+            zeile = next((l for l in r.stderr.splitlines() if "Error" in l), r.stderr.strip()[:200])
+            fehler.append(f"Seite: Skript {i} hat einen Syntaxfehler ({zeile}). Das Dashboard bliebe leer – Vorlage prüfen, nicht veröffentlichen.")
+
+
 def main(argv):
     if len(argv) < 2:
         print(__doc__)
@@ -298,6 +329,8 @@ def main(argv):
     datumsfelder(D, fehler)
     doppelungen(D, fehler, warn)
     zahlungseingaenge(D, fehler, warn)
+    if "--html" in argv and argv.index("--html") + 1 < len(argv):
+        seite_pruefen(argv[argv.index("--html") + 1], fehler, warn)
     if "--liste" in argv:
         for k, ss in sorted(G.items()):
             print(f"\nVorgang {k}")

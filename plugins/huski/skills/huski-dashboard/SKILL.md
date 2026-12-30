@@ -57,6 +57,7 @@ Vor **jeder** Veröffentlichung prüfst du `HusKI/dashboard.json` selbst nach di
 4. **Beträge:** Forderungen, Ausblick der Anlage V und ein Betrag im Titel stimmen je Vorgang auf den Cent überein.
 - **Fehler** (Punkt 2–4 verletzt): nicht veröffentlichen. Alle Stellen nachziehen und erneut prüfen. Lässt sich ein Fehler nicht aus den Unterlagen klären, veröffentliche nicht und frag den Vermieter gezielt.
 - **Hinweise:** kein Hindernis, aber prüfen (z. B. Vorgang steht nur an einer Stelle).
+5. **Fertige Seite:** Nach dem Bauen prüfen, dass das Skript der Seite fehlerfrei startet, sonst bleibt das Dashboard leer. Wenn Python und Node.js verfügbar sind: `python3 scripts/dashboard_check.py HusKI/dashboard.json --html HusKI/dashboard.html` (Skript aus dem Plugin-Ordner). Sonst die Seite einmal öffnen und nachsehen, dass Inhalte erscheinen. Meldet die Prüfung einen Syntaxfehler: nicht veröffentlichen, sondern True Nordic per `/feedback` informieren.
 
 ## Automatisch veröffentlichen
 Das Dashboard wird nicht erst auf Zuruf neu gebaut. **Jeder Lauf** – geplante Aufgabe eines Agenten oder Arbeit im Chat – veröffentlicht es am Ende selbst, wenn er `dashboard.json` geändert hat oder dort `dashboard_status.veraltet` auf `true` steht. Hat sich nichts geändert und ist nichts veraltet, wird nicht veröffentlicht.
